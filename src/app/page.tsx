@@ -8,6 +8,7 @@ import Interactive3DShowcase from '@/components/Interactive3DShowcase';
 import EditorialMoodsSection from '@/components/EditorialMoodsSection';
 import EditorialCollectionsSection from '@/components/EditorialCollectionsSection';
 import EditorialStoriesAndTrends from '@/components/EditorialStoriesAndTrends';
+import ScrollReveal from '@/components/ScrollReveal';
 import ProductCard from '@/components/ProductCard';
 import ProductDetailModal from '@/components/ProductDetailModal';
 import CartDrawer from '@/components/CartDrawer';
@@ -222,200 +223,73 @@ export default function HomePage() {
         {/* 2. Store Content in Clean Editorial Theme */}
         <div id="store-content" className="relative z-10 bg-[#FAF9F6]">
           {/* Editorial Six Moods Archways + Fanned Tilted Cards */}
-          <EditorialMoodsSection
-            categories={categories}
-            products={products}
-            onSelectCategory={(slug) => setSelectedFilterCategory(slug)}
-            onSelectProduct={(p) => setSelectedProduct(p)}
-            lang={lang}
-          />
+          <ScrollReveal>
+            <EditorialMoodsSection
+              categories={categories}
+              products={products}
+              onSelectCategory={(slug) => setSelectedFilterCategory(slug)}
+              onSelectProduct={(p) => setSelectedProduct(p)}
+              lang={lang}
+            />
+          </ScrollReveal>
 
           {/* Interactive Category Realms */}
-          <FolderCategoryNav
-            categories={categories}
-            products={products}
-            onSelectProduct={(p) => setSelectedProduct(p)}
-            onAddToCart={(p) => handleAddToCart(p, 1)}
-            onFilterCatalog={(slug) => setSelectedFilterCategory(slug)}
-            lang={lang}
-          />
+          <ScrollReveal delay={80}>
+            <FolderCategoryNav
+              categories={categories}
+              products={products}
+              onSelectProduct={(p) => setSelectedProduct(p)}
+              onAddToCart={(p) => handleAddToCart(p, 1)}
+              onFilterCatalog={(slug) => setSelectedFilterCategory(slug)}
+              lang={lang}
+            />
+          </ScrollReveal>
 
           {/* Editorial New Arrivals, Best Sellers, Dark Signature Split & Change-Look Spotlight */}
-          <EditorialCollectionsSection
-            products={products}
-            wishlist={wishlist}
-            onToggleWishlist={(id) => {
-              const updated = wishlist.includes(id)
-                ? wishlist.filter((w) => w !== id)
-                : [...wishlist, id];
-              setWishlist(updated);
-              try {
-                localStorage.setItem('hatke_wishlist', JSON.stringify(updated));
-              } catch {
-                // ignore
-              }
-            }}
-            onSelectProduct={(p) => setSelectedProduct(p)}
-            onAddToCart={(p, q) => handleAddToCart(p, q || 1)}
-            onFilterCategory={(slug) => setSelectedFilterCategory(slug)}
-            lang={lang}
-          />
+          <div id="products" className="scroll-mt-20">
+            <ScrollReveal delay={100}>
+              <EditorialCollectionsSection
+                products={products}
+                wishlist={wishlist}
+                onToggleWishlist={(id) => {
+                  const updated = wishlist.includes(id)
+                    ? wishlist.filter((w) => w !== id)
+                    : [...wishlist, id];
+                  setWishlist(updated);
+                  try {
+                    localStorage.setItem('hatke_wishlist', JSON.stringify(updated));
+                  } catch {
+                    // ignore
+                  }
+                }}
+                onSelectProduct={(p) => setSelectedProduct(p)}
+                onAddToCart={(p, q) => handleAddToCart(p, q || 1)}
+                onFilterCategory={(slug) => setSelectedFilterCategory(slug)}
+                lang={lang}
+              />
+            </ScrollReveal>
+          </div>
 
           {/* 3. 3D Interactive Turntable */}
-          <Interactive3DShowcase
-            products={products}
-            onAddToCart={(p) => handleAddToCart(p, 1)}
-            onInstantBuy={(p) => handleBuyNow(p, 1)}
-            onSelectProduct={(p) => setSelectedProduct(p)}
-            lang={lang}
-          />
-
-          {/* 4. Complete Catalog & Filtering Grid */}
-          <section id="products" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
-            {/* Promo Banner Card in Haldi Yellow */}
-            <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-[#FACC15] border-3 border-[#111827] shadow-[5px_5px_0px_#111827] flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative">
-              <div className="max-w-xl z-10">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1F5C3A] text-white text-xs font-black uppercase tracking-wider mb-3 shadow-xs">
-                  <span>✨ {lang === 'ml' ? 'ഈ ആഴ്ചയിലെ പുതിയ കണ്ടെത്തലുകൾ' : 'NEW THIS WEEK'}</span>
-                </div>
-                <h3 className="text-3xl sm:text-4xl font-black text-[#111827] font-hatke-title mb-2">
-                  {lang === 'ml' ? '7 കിടിലൻ അടുക്കള കണ്ടെത്തലുകൾ' : '7 clever kitchen finds this week.'}
-                </h3>
-                <p className="text-sm text-[#111827]/85 font-medium leading-relaxed mb-4">
-                  {lang === 'ml'
-                    ? 'ഓരോ ദിവസത്തെയും ചെറിയ ചെറിയ പ്രശ്നങ്ങൾ പരിഹരിക്കുന്ന വിഭവങ്ങൾ. ഓർഡർ ചെയ്യും മുൻപേ ഡെലിവറി തീയതി അറിയാം.'
-                    : 'Every find solves a small daily problem: kitchen, desk, car, kids. Your delivery date, shown before you pay.'}
-                </p>
-                <button
-                  onClick={() => {
-                    setSelectedFilterCategory('kitchen');
-                    document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="desi-btn hatke-btn-black text-xs px-6 py-3 cursor-pointer uppercase tracking-wider"
-                >
-                  <ShoppingBag className="w-4 h-4 text-[#FACC15]" />
-                  <span>{lang === 'ml' ? 'ഇപ്പോൾ കാണുക' : 'Shop Kitchen Finds'}</span>
-                </button>
-              </div>
-
-              {/* Product Preview Tile */}
-              <div className="relative w-44 h-44 sm:w-56 sm:h-56 rounded-2xl bg-white border-2 border-[#111827] p-4 flex items-center justify-center shadow-[3px_3px_0px_#111827] shrink-0 rotate-3 hover:rotate-0 transition-transform">
-                <img
-                  src="/categories/kitchen-cookware.jpg"
-                  alt="Clever Kitchen Find"
-                  className="w-full h-full object-contain drop-shadow-md"
-                />
-                <div className="absolute -bottom-2 -left-2 px-2.5 py-0.5 rounded-full bg-[#1F5C3A] text-white text-[10px] font-black border border-[#111827] shadow-xs">
-                  ₹299 onwards
-                </div>
-              </div>
-            </div>
-
-            {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-              <div>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1F5C3A] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-white text-xs font-black uppercase tracking-wider mb-2">
-                  <Grid className="w-3.5 h-3.5 text-[#FACC15]" />
-                  <span>{lang === 'ml' ? 'സമ്പൂർണ്ണ കാറ്റലോഗ്' : 'CURATED DESI BAZAAR'}</span>
-                </div>
-                <h2 className="text-3xl sm:text-5xl font-black text-[#111827] font-hatke-title">
-                  {lang === 'ml' ? 'അല്പം ഹട്കെ, തികച്ചും ഉപകാരം' : 'Thoda hatke, poora useful.'}
-                </h2>
-              </div>
-
-              {/* Filter and Sort Controls */}
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  onClick={() => setOnly3D(!only3D)}
-                  className={`px-3.5 py-2 rounded-full text-xs font-black border-2 border-[#111827] transition-all flex items-center gap-1.5 cursor-pointer ${
-                    only3D
-                      ? 'bg-[#1F5C3A] text-white shadow-[2px_2px_0px_#111827]'
-                      : 'bg-[#FFFFFF] text-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#FAF9F6]'
-                  }`}
-                >
-                  <Eye className="w-3.5 h-3.5 text-[#FACC15]" />
-                  <span>3D Ready Only</span>
-                </button>
-
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as any)}
-                  className="bg-[#FFFFFF] border-2 border-[#111827] rounded-full px-4 py-2 text-xs font-black text-[#111827] shadow-[2px_2px_0px_#111827] focus:outline-none cursor-pointer"
-                >
-                  <option value="featured">Featured / Hatke Pick</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                  <option value="rating">Highest Rated</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Category Filter Pills in Haldi Yellow & White */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-4 scrollbar-none mb-8">
-              <button
-                onClick={() => setSelectedFilterCategory('all')}
-                className={`px-4 py-2 rounded-full text-xs font-black border-2 border-[#111827] whitespace-nowrap transition-all cursor-pointer ${
-                  selectedFilterCategory === 'all'
-                    ? 'bg-[#FACC15] text-[#111827] shadow-[2.5px_2.5px_0px_#111827]'
-                    : 'bg-[#FFFFFF] text-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#FAF9F6]'
-                }`}
-              >
-                All Finds ({products.length})
-              </button>
-              {categories.map((c) => (
-                <button
-                  key={c.id}
-                  onClick={() => setSelectedFilterCategory(c.slug)}
-                  className={`px-4 py-2 rounded-full text-xs font-black border-2 border-[#111827] whitespace-nowrap transition-all cursor-pointer ${
-                    selectedFilterCategory === c.slug
-                      ? 'bg-[#FACC15] text-[#111827] shadow-[2.5px_2.5px_0px_#111827]'
-                      : 'bg-[#FFFFFF] text-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#FAF9F6]'
-                  }`}
-                >
-                  {lang === 'ml' ? c.nameMl : c.name}
-                </button>
-              ))}
-            </div>
-
-            {/* Products Grid */}
-            {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {filteredProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    onSelect={(p) => setSelectedProduct(p)}
-                    onAddToCart={(p) => handleAddToCart(p, 1)}
-                    lang={lang}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-24 bg-[#FFFFFF] rounded-3xl border-2 border-dashed border-[#111827] shadow-[3px_3px_0px_#111827]">
-                <p className="text-[#111827] font-black text-base font-hatke-title">
-                  {lang === 'ml' ? 'ഫിൽട്ടറുകൾക്ക് അനുയോജ്യമായ ഉൽപ്പന്നങ്ങൾ കണ്ടെത്തിയില്ല.' : 'No items match your selected filter or search.'}
-                </p>
-                <button
-                  onClick={() => {
-                    setSelectedFilterCategory('all');
-                    setOnly3D(false);
-                    setSearchQuery('');
-                  }}
-                  className="mt-4 desi-btn hatke-btn-yellow text-xs px-5 py-2 cursor-pointer"
-                >
-                  {lang === 'ml' ? 'ഫിൽട്ടറുകൾ റീസെറ്റ് ചെയ്യുക' : 'Reset Filters'}
-                </button>
-              </div>
-            )}
-          </section>
+          <ScrollReveal delay={100}>
+            <Interactive3DShowcase
+              products={products}
+              onAddToCart={(p) => handleAddToCart(p, 1)}
+              onInstantBuy={(p) => handleBuyNow(p, 1)}
+              onSelectProduct={(p) => setSelectedProduct(p)}
+              lang={lang}
+            />
+          </ScrollReveal>
 
           {/* Editorial Edits, Expanding Reels, Atmospheric Story Carousel & Latest Trends */}
-          <EditorialStoriesAndTrends
-            products={products}
-            onSelectCategory={(slug) => setSelectedFilterCategory(slug)}
-            onSelectProduct={(p) => setSelectedProduct(p)}
-            lang={lang}
-          />
+          <ScrollReveal delay={100}>
+            <EditorialStoriesAndTrends
+              products={products}
+              onSelectCategory={(slug) => setSelectedFilterCategory(slug)}
+              onSelectProduct={(p) => setSelectedProduct(p)}
+              lang={lang}
+            />
+          </ScrollReveal>
 
           {/* 5. Brand Vision Section */}
           <section id="story" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t-2 border-[#111827] scroll-mt-24">

@@ -136,50 +136,52 @@ export default function EditorialMoodsSection({
           </button>
         </div>
 
-        {/* Fanned Cards Strip */}
-        <div className="flex items-center gap-4 sm:gap-5 overflow-x-auto py-8 px-2 scrollbar-none">
-          {fanCards.map((product, idx) => {
-            const isHovered = hoveredFanIdx === idx;
-            return (
-              <div
-                key={product.id}
-                onMouseEnter={() => setHoveredFanIdx(idx)}
-                onMouseLeave={() => setHoveredFanIdx(null)}
-                onClick={() => onSelectProduct(product)}
-                className={`relative shrink-0 w-48 sm:w-56 aspect-[3/4] rounded-2xl overflow-hidden bg-white border-2 border-[#111827]/15 shadow-[0_14px_30px_-10px_rgba(17,24,39,0.2)] cursor-pointer transition-all duration-500 ease-out ${
-                  isHovered
-                    ? 'rotate-0 -translate-y-4 scale-105 z-20 border-[#1F5C3A] shadow-[0_24px_45px_-12px_rgba(31,92,58,0.35)]'
-                    : `${fanRotations[idx % fanRotations.length]} ${fanOffsets[idx % fanOffsets.length]} z-10`
-                }`}
-              >
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-110"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#111827]/85 via-[#111827]/20 to-transparent" />
+        {/* Fanned Cards Smooth Auto-Gliding Marquee Strip */}
+        <div className="overflow-hidden py-8 -mx-4 px-4">
+          <div className="animate-marquee-editorial flex items-center gap-5 sm:gap-7">
+            {[...fanCards, ...fanCards].map((product, idx) => {
+              const isHovered = hoveredFanIdx === idx;
+              return (
+                <div
+                  key={`${product.id}-${idx}`}
+                  onMouseEnter={() => setHoveredFanIdx(idx)}
+                  onMouseLeave={() => setHoveredFanIdx(null)}
+                  onClick={() => onSelectProduct(product)}
+                  className={`relative shrink-0 w-48 sm:w-56 aspect-[3/4] rounded-2xl overflow-hidden bg-white border-2 border-[#111827]/15 shadow-[0_14px_30px_-10px_rgba(17,24,39,0.2)] cursor-pointer transition-all duration-500 ease-out ${
+                    isHovered
+                      ? 'rotate-0 -translate-y-4 scale-105 z-20 border-[#1F5C3A] shadow-[0_24px_45px_-12px_rgba(31,92,58,0.35)]'
+                      : `${fanRotations[idx % fanRotations.length]} ${fanOffsets[idx % fanOffsets.length]} z-10`
+                  }`}
+                >
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-110"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#111827]/85 via-[#111827]/20 to-transparent" />
 
-                {product.badge && (
-                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#111827] text-[10px] font-black uppercase tracking-wider shadow-xs">
-                    {product.badge}
-                  </span>
-                )}
+                  {product.badge && (
+                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#111827] text-[10px] font-black uppercase tracking-wider shadow-xs">
+                      {product.badge}
+                    </span>
+                  )}
 
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white">
-                  <span className="text-[10px] uppercase tracking-wider text-[#FACC15] font-bold block">
-                    {product.category}
-                  </span>
-                  <h3 className="text-sm font-bold leading-snug line-clamp-1">
-                    {lang === 'ml' && product.nameMl ? product.nameMl : product.name}
-                  </h3>
-                  <span className="text-xs font-extrabold text-white/90 mt-0.5 block">
-                    ₹{product.price.toLocaleString('en-IN')}
-                  </span>
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+                    <span className="text-[10px] uppercase tracking-wider text-[#FACC15] font-bold block">
+                      {product.category}
+                    </span>
+                    <h3 className="text-sm font-bold leading-snug line-clamp-1">
+                      {lang === 'ml' && product.nameMl ? product.nameMl : product.name}
+                    </h3>
+                    <span className="text-xs font-extrabold text-white/90 mt-0.5 block">
+                      ₹{product.price.toLocaleString('en-IN')}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
     </div>

@@ -2,7 +2,18 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUp, CheckCircle2, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUp,
+  CheckCircle2,
+  Sparkles,
+  ShieldCheck,
+  Truck,
+  RotateCcw,
+  CreditCard,
+  Mail,
+  MapPin,
+} from 'lucide-react';
 
 interface FooterProps {
   lang?: 'en' | 'ml';
@@ -34,67 +45,106 @@ export default function Footer({ lang = 'en', onSelectCategory }: FooterProps) {
     setTimeout(() => setSubscribed(false), 3500);
   };
 
-  const bottomVisualStrip = [
-    { label: 'Kitchen Craft', image: '/categories/kitchen-cookware.jpg', slug: 'kitchen' },
-    { label: 'Cyber & Tech', image: '/categories/cyber-audio.jpg', slug: 'tech' },
-    { label: 'Kids Corner', image: '/categories/kids-nursery.jpg', slug: 'kids' },
-    { label: 'Home Living', image: '/categories/home-appliances.jpg', slug: 'home' },
-    { label: 'Desi Finds', image: '/products/cookware.jpg', slug: 'all' },
+  const trustPillars = [
+    {
+      Icon: ShieldCheck,
+      title: lang === 'ml' ? '100% ഒറിജിനൽ ഉൽപ്പന്നങ്ങൾ' : '100% Genuine Craft',
+      sub: lang === 'ml' ? 'കൈകൊണ്ട് തിരഞ്ഞെടുത്തവ' : 'Handpicked Desi Quality',
+    },
+    {
+      Icon: Truck,
+      title: lang === 'ml' ? 'കേരള എക്സ്പ്രസ് ഡെലിവറി' : 'Kerala Express SLA',
+      sub: lang === 'ml' ? '24–48 മണിക്കൂറിനുള്ളിൽ' : '24–48 Hr Hub Dispatch',
+    },
+    {
+      Icon: RotateCcw,
+      title: lang === 'ml' ? '7 ദിവസത്തെ ഈസി റിട്ടേൺ' : '7-Day Easy Returns',
+      sub: lang === 'ml' ? 'ലളിതമായ മാറ്റിയെടുക്കൽ' : 'No-Hassle Exchange',
+    },
+    {
+      Icon: CreditCard,
+      title: lang === 'ml' ? 'സുരക്ഷിത UPI & COD' : 'Secure UPI & COD',
+      sub: lang === 'ml' ? 'വിശ്വസ്ത പേയ്‌മെന്റുകൾ' : 'Razorpay & Cash Ready',
+    },
   ];
 
   return (
-    <footer className="relative w-full bg-[#FFFFFF] border-t-2 border-[#111827]/15 pt-16 overflow-hidden select-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Interactive Footer Grid (Matches 00:34 - 00:36) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12">
-          {/* Left: Giant Editorial Brand Identity */}
-          <div className="lg:col-span-4 space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="font-['Bricolage_Grotesque'] text-5xl sm:text-6xl font-black tracking-tight text-[#1F5C3A]">
+    <footer className="relative w-full bg-[#0E2E1D] text-[#FAF9F6] overflow-hidden select-none">
+      {/* 1. Top Editorial Trust Strip */}
+      <div className="border-b border-white/10 bg-[#143D28]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-5">
+          {trustPillars.map((pillar) => {
+            const IconComp = pillar.Icon;
+            return (
+              <div key={pillar.title} className="flex items-center gap-3 group">
+                <div className="w-10 h-10 rounded-2xl bg-[#0E2E1D] border border-[#FACC15]/30 flex items-center justify-center shrink-0 group-hover:border-[#FACC15] group-hover:scale-105 transition-all">
+                  <IconComp className="w-5 h-5 text-[#FACC15]" />
+                </div>
+                <div>
+                  <h4 className="text-xs font-bold text-white leading-tight">{pillar.title}</h4>
+                  <p className="text-[11px] text-[#94d2a7]/80 mt-0.5">{pillar.sub}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 2. Main Professional Footer Grid */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          {/* Left: Brand Identity */}
+          <div className="lg:col-span-4 space-y-4">
+            <div className="flex items-center gap-2.5">
+              <span className="font-['Bricolage_Grotesque'] text-4xl sm:text-5xl font-black tracking-tight text-white">
                 Hat
                 <span className="inline-block transform rotate-[9deg] text-[#FACC15]">k</span>
                 e
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#111827] text-[10px] font-black uppercase border border-[#111827]">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#111827] text-[10px] font-black uppercase tracking-wider">
                 Desi Mart
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-[#111827]/70 max-w-xs leading-relaxed font-medium">
+
+            <p className="text-xs sm:text-sm text-white/75 max-w-xs leading-relaxed">
               {lang === 'ml'
                 ? 'ദൈനംദിന ഇന്ത്യൻ വീടുകൾക്കായുള്ള ഹട്കെ കണ്ടെത്തലുകൾ. കേരളത്തിൽ നിന്ന് ആരംഭിക്കുന്നു.'
-                : 'Everyday finds, a little different. Crafted for Indian homes, launching first in Kerala.'}
+                : 'Everyday finds, a little different. Crafted for Indian homes with honest prices and real delivery dates.'}
             </p>
-            <button
-              type="button"
-              onClick={handleScrollTop}
-              className="inline-flex items-center gap-1.5 text-xs font-black text-[#1F5C3A] hover:text-[#111827] transition-colors cursor-pointer pt-1"
-            >
-              <ArrowUp className="w-3.5 h-3.5" />
-              <span>{lang === 'ml' ? 'മുകളിലേക്ക്' : 'Back to top'}</span>
-            </button>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-[#94d2a7]">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 border border-white/10">
+                <MapPin className="w-3 h-3 text-[#FACC15]" />
+                Cochin Central Hub, Kerala
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 border border-white/10">
+                <Mail className="w-3 h-3 text-[#FACC15]" />
+                care@hatke.store
+              </span>
+            </div>
           </div>
 
-          {/* Center: Clean 3-Column Navigation Links */}
-          <div className="lg:col-span-5 grid grid-cols-3 gap-6 text-xs">
-            <div className="space-y-2.5">
-              <h4 className="font-black uppercase tracking-wider text-[#111827] text-[11px]">
+          {/* Center: 3 Structured Navigation Columns */}
+          <div className="lg:col-span-4 grid grid-cols-3 gap-6 text-xs">
+            <div className="space-y-3">
+              <h4 className="font-black uppercase tracking-[0.16em] text-[#FACC15] text-[10px]">
                 Shop
               </h4>
-              <ul className="space-y-2 text-[#111827]/70 font-medium">
+              <ul className="space-y-2.5 text-white/75 font-medium">
                 <li>
                   <button
                     type="button"
                     onClick={() => handleCategoryClick('all')}
-                    className="hover:text-[#1F5C3A] hover:underline cursor-pointer"
+                    className="hover:text-[#FACC15] transition-colors cursor-pointer"
                   >
-                    All Products
+                    All Finds
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
                     onClick={() => handleCategoryClick('kitchen')}
-                    className="hover:text-[#1F5C3A] hover:underline cursor-pointer"
+                    className="hover:text-[#FACC15] transition-colors cursor-pointer"
                   >
                     Kitchen &amp; Brass
                   </button>
@@ -103,7 +153,7 @@ export default function Footer({ lang = 'en', onSelectCategory }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => handleCategoryClick('tech')}
-                    className="hover:text-[#1F5C3A] hover:underline cursor-pointer"
+                    className="hover:text-[#FACC15] transition-colors cursor-pointer"
                   >
                     Tech &amp; Audio
                   </button>
@@ -112,124 +162,151 @@ export default function Footer({ lang = 'en', onSelectCategory }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => handleCategoryClick('kids')}
-                    className="hover:text-[#1F5C3A] hover:underline cursor-pointer"
+                    className="hover:text-[#FACC15] transition-colors cursor-pointer"
                   >
                     Kids &amp; Play
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => handleCategoryClick('home')}
+                    className="hover:text-[#FACC15] transition-colors cursor-pointer"
+                  >
+                    Home Living
                   </button>
                 </li>
               </ul>
             </div>
 
-            <div className="space-y-2.5">
-              <h4 className="font-black uppercase tracking-wider text-[#111827] text-[11px]">
-                Policies
+            <div className="space-y-3">
+              <h4 className="font-black uppercase tracking-[0.16em] text-[#FACC15] text-[10px]">
+                Discover
               </h4>
-              <ul className="space-y-2 text-[#111827]/70 font-medium">
+              <ul className="space-y-2.5 text-white/75 font-medium">
                 <li>
-                  <a href="#story" className="hover:text-[#1F5C3A] hover:underline">
+                  <a href="#story" className="hover:text-[#FACC15] transition-colors">
                     Our Story
                   </a>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-[#1F5C3A] hover:underline">
-                    7-Day Returns
+                  <a href="#products" className="hover:text-[#FACC15] transition-colors">
+                    New Arrivals
                   </a>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-[#1F5C3A] hover:underline">
-                    Kerala Express SLA
+                  <a href="#products" className="hover:text-[#FACC15] transition-colors">
+                    Signature Edit
                   </a>
                 </li>
                 <li>
-                  <Link href="/admin" className="hover:text-[#1F5C3A] hover:underline">
-                    Admin Hub
+                  <Link href="/admin" className="hover:text-[#FACC15] transition-colors">
+                    Admin Console
                   </Link>
                 </li>
               </ul>
             </div>
 
-            <div className="space-y-2.5">
-              <h4 className="font-black uppercase tracking-wider text-[#111827] text-[11px]">
-                Support
+            <div className="space-y-3">
+              <h4 className="font-black uppercase tracking-[0.16em] text-[#FACC15] text-[10px]">
+                Policies
               </h4>
-              <ul className="space-y-2 text-[#111827]/70 font-medium">
-                <li>Cochin Central Hub</li>
-                <li>Ernakulam, Kerala</li>
-                <li>care@hatke.store</li>
-                <li className="text-[#1F5C3A] font-bold">WhatsApp Support</li>
+              <ul className="space-y-2.5 text-white/75 font-medium">
+                <li>
+                  <a href="#products" className="hover:text-[#FACC15] transition-colors">
+                    7-Day Returns
+                  </a>
+                </li>
+                <li>
+                  <a href="#products" className="hover:text-[#FACC15] transition-colors">
+                    Shipping SLA
+                  </a>
+                </li>
+                <li>
+                  <a href="#story" className="hover:text-[#FACC15] transition-colors">
+                    Privacy Policy
+                  </a>
+                </li>
+                <li>
+                  <a href="#story" className="hover:text-[#FACC15] transition-colors">
+                    Terms of Use
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
 
-          {/* Right: "Stay updated" Subscription Box */}
-          <div className="lg:col-span-3 space-y-3">
-            <div className="flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#1F5C3A]" />
-              <h4 className="font-bold text-sm text-[#111827]">Stay updated</h4>
-            </div>
-            <p className="text-xs text-[#111827]/65">
-              Get early access to Vishu drops, new finds, and exclusive Kerala bazaar perks.
-            </p>
-
-            <form onSubmit={handleSubscribe} className="flex items-center gap-2">
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email"
-                className="flex-1 min-w-0 bg-[#FAF9F6] border border-[#111827]/20 focus:border-[#1F5C3A] rounded-full px-4 py-2 text-xs text-[#111827] focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="px-4 py-2 rounded-full bg-[#111827] hover:bg-[#1F5C3A] text-white text-xs font-bold transition-colors cursor-pointer shrink-0 flex items-center gap-1"
-              >
-                <span>{subscribed ? 'Joined!' : 'Subscribe'}</span>
-                {!subscribed && <ArrowRight className="w-3 h-3 text-[#FACC15]" />}
-              </button>
-            </form>
-
-            {subscribed && (
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#1F5C3A] animate-fadeIn">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Welcome to the Hatke Bazaar Club!</span>
+          {/* Right: VIP Bazaar Club Subscription Card */}
+          <div className="lg:col-span-4">
+            <div className="p-5 sm:p-6 rounded-3xl bg-[#143D28] border border-white/15 shadow-xl space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#FACC15]">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Stay Updated
+                </span>
+                <span className="text-[10px] font-bold text-[#94d2a7] bg-[#0E2E1D] px-2 py-0.5 rounded-full">
+                  Vishu Club
+                </span>
               </div>
-            )}
+
+              <p className="text-xs text-white/80 leading-relaxed">
+                {lang === 'ml'
+                  ? 'പുതിയ ഉൽപ്പന്നങ്ങളും വിഷു/ഓണം ഓഫറുകളും ആദ്യം അറിയാൻ ചേരൂ.'
+                  : 'Get early access to limited Kerala drops, festive perks, and weekly hatke finds.'}
+              </p>
+
+              <form onSubmit={handleSubscribe} className="flex items-center gap-2 pt-1">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  className="flex-1 min-w-0 bg-[#0E2E1D] border border-white/20 focus:border-[#FACC15] rounded-full px-4 py-2.5 text-xs text-white placeholder:text-white/45 focus:outline-none transition-colors"
+                />
+                <button
+                  type="submit"
+                  className="px-4 py-2.5 rounded-full bg-[#FACC15] hover:bg-white text-[#111827] text-xs font-black transition-all cursor-pointer shrink-0 flex items-center gap-1 shadow-sm"
+                >
+                  <span>{subscribed ? 'Joined!' : 'Join'}</span>
+                  {!subscribed && <ArrowRight className="w-3.5 h-3.5" />}
+                </button>
+              </form>
+
+              {subscribed && (
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#FACC15] animate-fadeIn">
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>Welcome to the Hatke Bazaar Club!</span>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Interactive Curved Editorial Card Strip (Signature Visual from 00:35) */}
-      <div className="w-full px-3 sm:px-6 pt-2 pb-0">
-        <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 items-end">
-          {bottomVisualStrip.map((card, idx) => (
-            <button
-              key={card.label}
-              type="button"
-              onClick={() => handleCategoryClick(card.slug)}
-              className={`group relative rounded-t-3xl overflow-hidden border-2 border-b-0 border-[#111827]/15 hover:border-[#1F5C3A] bg-[#FAF9F6] cursor-pointer transition-all duration-500 ease-out hover:-translate-y-2 shadow-sm hover:shadow-xl ${
-                idx === 4 ? 'hidden sm:block' : ''
-              } ${idx % 2 === 0 ? 'h-28 sm:h-36' : 'h-24 sm:h-32'}`}
-            >
-              <img
-                src={card.image}
-                alt={card.label}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0E2E1D]/85 via-transparent to-transparent" />
-              <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white">
-                <span className="text-[11px] font-bold tracking-wide">{card.label}</span>
-                <ArrowRight className="w-3 h-3 text-[#FACC15] opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all" />
-              </div>
-            </button>
-          ))}
+      {/* 3. Architectural Subtle Brand Watermark Strip */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden pointer-events-none">
+        <div className="text-center font-['Bricolage_Grotesque'] font-black tracking-tighter text-[76px] sm:text-[130px] lg:text-[175px] leading-[0.78] text-white/[0.04] select-none translate-y-3">
+          HAT<span className="inline-block rotate-[9deg] text-[#FACC15]/10">K</span>E HAAT
         </div>
       </div>
 
-      {/* Subtle Bottom Copyright Bar */}
-      <div className="w-full bg-[#0E2E1D] text-[#FAF9F6]/80 py-2.5 px-4 text-center text-[11px] font-medium">
-        © 2026 Hatke Haat • Thoda sale, poora hatke! • Made with love in Kerala
+      {/* 4. Bottom Legal & Back-to-Top Bar */}
+      <div className="border-t border-white/10 bg-[#081D12]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/65">
+          <span>
+            © 2026 Hatke Haat • Thoda sale, poora hatke! • Crafted with love in Kerala
+          </span>
+
+          <button
+            type="button"
+            onClick={handleScrollTop}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-[#FACC15] text-white hover:text-[#111827] border border-white/15 font-bold transition-all cursor-pointer"
+          >
+            <span>{lang === 'ml' ? 'മുകളിലേക്ക്' : 'Back to top'}</span>
+            <ArrowUp className="w-3 h-3" />
+          </button>
+        </div>
       </div>
     </footer>
   );

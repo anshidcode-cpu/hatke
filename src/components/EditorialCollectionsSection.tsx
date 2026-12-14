@@ -36,6 +36,11 @@ export default function EditorialCollectionsSection({
   const bestSellersRef = useRef<HTMLDivElement>(null);
 
   const [addedId, setAddedId] = useState<string | null>(null);
+  // Active product displayed in the big left card of "The Signature Collection"
+  const signatureItems = products.slice(2, 6);
+  const [selectedSignatureIdx, setSelectedSignatureIdx] = useState(0);
+  const activeSignatureProduct = signatureItems[selectedSignatureIdx] || products[0];
+
   // Interactive "Change Look" spotlight state (matches 00:18 - 00:24)
   const spotlightProducts = products.slice(0, 4);
   const [spotlightIdx, setSpotlightIdx] = useState(0);
@@ -58,7 +63,6 @@ export default function EditorialCollectionsSection({
 
   const newArrivals = products.slice(0, 8);
   const bestSellers = [...products].sort((a, b) => b.rating - a.rating).slice(0, 8);
-  const signatureItems = products.slice(2, 6);
   const trendOfDay = products.slice(0, 4);
   const seasonalSpecial = products.slice(4, 8);
 
@@ -271,77 +275,94 @@ export default function EditorialCollectionsSection({
       <section className="w-full bg-[#0E2E1D] text-white py-16 my-8 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left Dramatic Spotlight Card */}
-            <div className="lg:col-span-4 relative rounded-3xl overflow-hidden bg-[#1F5C3A] border border-[#FACC15]/30 aspect-[3/4] flex flex-col justify-end p-7 shadow-2xl group">
-              <img
-                src="/categories/kitchen-cookware.jpg"
-                alt="Hatke Signature Collection"
-                className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#081D12] via-[#081D12]/40 to-transparent" />
-              <div className="relative z-10">
-                <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#FACC15] block mb-2">
-                  {lang === 'ml' ? 'ഹട്കെ പ്രീമിയം' : 'DESI HERITAGE EDITION'}
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-editorial-serif font-bold leading-tight mb-3">
-                  {lang === 'ml' ? 'സിഗ്നേച്ചർ ശേഖരം' : 'The Signature Collection'}
-                </h2>
-                <p className="text-xs text-white/80 mb-5 leading-relaxed">
-                  Handcrafted everyday essentials that blend Kerala heritage with smart utility.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onFilterCategory('all');
-                    document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FACC15] hover:text-white transition-colors cursor-pointer"
-                >
-                  <span>{lang === 'ml' ? 'ശേഖരം കാണുക' : 'View the collection'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+            {/* Left Dramatic Spotlight Card (Updates smoothly when clicking any of the 4 right cards) */}
+            {activeSignatureProduct && (
+              <div
+                key={activeSignatureProduct.id}
+                onClick={() => onSelectProduct(activeSignatureProduct)}
+                className="lg:col-span-4 relative rounded-3xl overflow-hidden bg-[#1F5C3A] border-2 border-[#FACC15]/50 aspect-[3/4] flex flex-col justify-end p-7 shadow-2xl group cursor-pointer animate-fadeIn"
+              >
+                <img
+                  src={activeSignatureProduct.image}
+                  alt={activeSignatureProduct.name}
+                  className="absolute inset-0 w-full h-full object-contain bg-[#FAF9F6] p-8 group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#081D12] via-[#081D12]/55 to-transparent" />
+                <div className="relative z-10">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#FACC15] block mb-1.5">
+                    {activeSignatureProduct.category} • ₹{activeSignatureProduct.price.toLocaleString('en-IN')}
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-editorial-serif font-bold leading-tight mb-1.5">
+                    {lang === 'ml' && activeSignatureProduct.nameMl
+                      ? activeSignatureProduct.nameMl
+                      : activeSignatureProduct.name}
+                  </h2>
+                  <p className="text-xs text-white/85 mb-4 leading-relaxed line-clamp-2">
+                    {lang === 'ml' && activeSignatureProduct.descriptionMl
+                      ? activeSignatureProduct.descriptionMl
+                      : activeSignatureProduct.description}
+                  </p>
+                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FACC15] group-hover:text-white transition-colors">
+                    <span>{lang === 'ml' ? 'പ്രൊഡക്റ്റ് കാണുക' : 'Inspect Full Product'}</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </div>
               </div>
-            </div>
+            )}
 
-            {/* Right Product Cards with Warm Yellow Action Bars */}
+            {/* Right 4 Curated Highlight Cards (Click to preview in the big left card) */}
             <div className="lg:col-span-8">
               <div className="flex items-center justify-between mb-5">
                 <h3 className="text-xl sm:text-2xl font-editorial-serif font-semibold text-[#FAF9F6]">
                   {lang === 'ml' ? 'തിരഞ്ഞെടുത്ത വിഭവങ്ങൾ' : 'Curated Highlights'}
                 </h3>
-                <span className="text-xs text-[#94d2a7]">Swipe or click to inspect →</span>
+                <span className="text-xs text-[#94d2a7]">
+                  {lang === 'ml' ? 'വലുതായി കാണാൻ കാർഡിൽ ക്ലിക്ക് ചെയ്യുക →' : 'Click any card to preview →'}
+                </span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                {signatureItems.map((p) => (
-                  <div
-                    key={p.id}
-                    onClick={() => onSelectProduct(p)}
-                    className="group rounded-2xl overflow-hidden bg-white text-[#111827] flex flex-col justify-between cursor-pointer hover:-translate-y-1.5 transition-all duration-300 shadow-lg"
-                  >
-                    <div className="aspect-square bg-[#FAF9F6] p-3 flex items-center justify-center overflow-hidden">
-                      <img
-                        src={p.image}
-                        alt={p.name}
-                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="p-3">
-                      <h4 className="text-xs font-bold line-clamp-1">{p.name}</h4>
-                      <span className="text-xs font-black text-[#1F5C3A] block mt-0.5">
-                        ₹{p.price.toLocaleString('en-IN')}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={(e) => handleQuickAdd(e, p)}
-                      className="w-full py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] text-[11px] font-black uppercase tracking-wider transition-colors cursor-pointer"
+                {signatureItems.map((p, idx) => {
+                  const isActive = selectedSignatureIdx === idx;
+                  return (
+                    <div
+                      key={p.id}
+                      onClick={() => setSelectedSignatureIdx(idx)}
+                      className={`group rounded-2xl overflow-hidden bg-white text-[#111827] flex flex-col justify-between cursor-pointer transition-all duration-300 shadow-lg border-2 ${
+                        isActive
+                          ? 'border-[#FACC15] -translate-y-2 scale-[1.03] shadow-[0_14px_28px_-8px_rgba(250,204,21,0.45)]'
+                          : 'border-transparent hover:-translate-y-1.5 opacity-90 hover:opacity-100'
+                      }`}
                     >
-                      {addedId === p.id ? 'Added ✓' : 'Add to Potli'}
-                    </button>
-                  </div>
-                ))}
+                      <div className="aspect-square bg-[#FAF9F6] p-3 flex items-center justify-center overflow-hidden relative">
+                        <img
+                          src={p.image}
+                          alt={p.name}
+                          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                        />
+                        {isActive && (
+                          <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#1F5C3A] text-[#FACC15] text-[9px] font-black uppercase">
+                            Viewing
+                          </span>
+                        )}
+                      </div>
+                      <div className="p-3">
+                        <h4 className="text-xs font-bold line-clamp-1">{p.name}</h4>
+                        <span className="text-xs font-black text-[#1F5C3A] block mt-0.5">
+                          ₹{p.price.toLocaleString('en-IN')}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={(e) => handleQuickAdd(e, p)}
+                        className="w-full py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] text-[11px] font-black uppercase tracking-wider transition-colors cursor-pointer"
+                      >
+                        {addedId === p.id ? 'Added ✓' : 'Add to Potli'}
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
