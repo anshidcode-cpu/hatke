@@ -5,6 +5,9 @@ import Navbar from '@/components/Navbar';
 import HeroSection, { HeroProgressInfo } from '@/components/HeroSection';
 import FolderCategoryNav from '@/components/FolderCategoryNav';
 import Interactive3DShowcase from '@/components/Interactive3DShowcase';
+import EditorialMoodsSection from '@/components/EditorialMoodsSection';
+import EditorialCollectionsSection from '@/components/EditorialCollectionsSection';
+import EditorialStoriesAndTrends from '@/components/EditorialStoriesAndTrends';
 import ProductCard from '@/components/ProductCard';
 import ProductDetailModal from '@/components/ProductDetailModal';
 import CartDrawer from '@/components/CartDrawer';
@@ -216,8 +219,17 @@ export default function HomePage() {
         {/* 1. Fullscreen Hero Section */}
         <HeroSection lang={lang} onProgressUpdate={handleHeroProgressUpdate} />
 
-        {/* 2. Store Content in Clean Theme */}
+        {/* 2. Store Content in Clean Editorial Theme */}
         <div id="store-content" className="relative z-10 bg-[#FAF9F6]">
+          {/* Editorial Six Moods Archways + Fanned Tilted Cards */}
+          <EditorialMoodsSection
+            categories={categories}
+            products={products}
+            onSelectCategory={(slug) => setSelectedFilterCategory(slug)}
+            onSelectProduct={(p) => setSelectedProduct(p)}
+            lang={lang}
+          />
+
           {/* Interactive Category Realms */}
           <FolderCategoryNav
             categories={categories}
@@ -225,6 +237,27 @@ export default function HomePage() {
             onSelectProduct={(p) => setSelectedProduct(p)}
             onAddToCart={(p) => handleAddToCart(p, 1)}
             onFilterCatalog={(slug) => setSelectedFilterCategory(slug)}
+            lang={lang}
+          />
+
+          {/* Editorial New Arrivals, Best Sellers, Dark Signature Split & Change-Look Spotlight */}
+          <EditorialCollectionsSection
+            products={products}
+            wishlist={wishlist}
+            onToggleWishlist={(id) => {
+              const updated = wishlist.includes(id)
+                ? wishlist.filter((w) => w !== id)
+                : [...wishlist, id];
+              setWishlist(updated);
+              try {
+                localStorage.setItem('hatke_wishlist', JSON.stringify(updated));
+              } catch {
+                // ignore
+              }
+            }}
+            onSelectProduct={(p) => setSelectedProduct(p)}
+            onAddToCart={(p, q) => handleAddToCart(p, q || 1)}
+            onFilterCategory={(slug) => setSelectedFilterCategory(slug)}
             lang={lang}
           />
 
@@ -375,6 +408,14 @@ export default function HomePage() {
               </div>
             )}
           </section>
+
+          {/* Editorial Edits, Expanding Reels, Atmospheric Story Carousel & Latest Trends */}
+          <EditorialStoriesAndTrends
+            products={products}
+            onSelectCategory={(slug) => setSelectedFilterCategory(slug)}
+            onSelectProduct={(p) => setSelectedProduct(p)}
+            lang={lang}
+          />
 
           {/* 5. Brand Vision Section */}
           <section id="story" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t-2 border-[#111827] scroll-mt-24">
