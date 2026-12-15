@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { Product } from '@/lib/types';
 import {
   ArrowLeft,
@@ -44,13 +45,18 @@ export default function EditorialCollectionsSection({
   // Flying-image FLIP animation state for Curated Highlights -> Big Spotlight Box
   const spotlightBoxRef = useRef<HTMLDivElement>(null);
   const highlightImgRefs = useRef<(HTMLImageElement | null)[]>([]);
-  const [isSignatureHovered, setIsSignatureHovered] = useState(false);
+  const [isCardHovered, setIsCardHovered] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const [flyingItem, setFlyingItem] = useState<{
     src: string;
     from: { top: number; left: number; width: number; height: number };
     to: { top: number; left: number; width: number; height: number };
     active: boolean;
   } | null>(null);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const handleSelectSignature = useCallback(
     (idx: number) => {
@@ -83,40 +89,43 @@ export default function EditorialCollectionsSection({
           height: fromRect.height,
         },
         to: {
-          top: toRect.top + 28,
-          left: toRect.left + 28,
-          width: toRect.width - 56,
-          height: toRect.height - 56,
+          top: toRect.top + 24,
+          left: toRect.left + 24,
+          width: toRect.width - 48,
+          height: toRect.height - 48,
         },
         active: false,
       });
 
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setFlyingItem((prev) => (prev ? { ...prev, active: true } : null));
-        });
-      });
+      setTimeout(() => {
+        setFlyingItem((prev) => (prev ? { ...prev, active: true } : null));
+      }, 30);
 
       setTimeout(() => {
         setSelectedSignatureIdx(idx);
-      }, 580);
+      }, 650);
 
       setTimeout(() => {
         setFlyingItem(null);
-      }, 880);
+      }, 950);
     },
     [selectedSignatureIdx, signatureItems]
   );
 
-  // Auto-cycle Curated Highlights smoothly every 10 seconds (pauses on hover)
+  // Trigger first smooth transition shortly after entering view, then every 8s (pauses only when hovering a card)
+  const hasStartedInitialCycleRef = useRef(false);
   useEffect(() => {
-    if (isSignatureHovered || signatureItems.length <= 1) return;
-    const timer = setInterval(() => {
+    if (isCardHovered || signatureItems.length <= 1) return;
+
+    const delay = !hasStartedInitialCycleRef.current ? 2200 : 8000;
+    const timer = setTimeout(() => {
+      hasStartedInitialCycleRef.current = true;
       const nextIdx = (selectedSignatureIdx + 1) % signatureItems.length;
       handleSelectSignature(nextIdx);
-    }, 10000);
-    return () => clearInterval(timer);
-  }, [isSignatureHovered, selectedSignatureIdx, signatureItems.length, handleSelectSignature]);
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [isCardHovered, selectedSignatureIdx, signatureItems.length, handleSelectSignature]);
 
   // Interactive "Change Look" spotlight state (matches 00:18 - 00:24)
   const spotlightProducts = products.slice(0, 4);
@@ -346,47 +355,47 @@ export default function EditorialCollectionsSection({
         </div>
       </section>
 
-      {/* Flying Product Image Overlay (Modern Curved Scale & Glow Flight) */}
-      {flyingItem && (
-        <div
-          style={{
-            position: 'fixed',
-            zIndex: 60,
-            pointerEvents: 'none',
-            borderRadius: '1.75rem',
-            top: flyingItem.active ? flyingItem.to.top : flyingItem.from.top,
-            left: flyingItem.active ? flyingItem.to.left : flyingItem.from.left,
-            width: flyingItem.active ? flyingItem.to.width : flyingItem.from.width,
-            height: flyingItem.active ? flyingItem.to.height : flyingItem.from.height,
-            transform: flyingItem.active
-              ? 'rotate(0deg) scale(1)'
-              : 'rotate(-8deg) scale(1.08)',
-            opacity: flyingItem.active ? 0.96 : 1,
-            boxShadow: flyingItem.active
-              ? '0 28px 60px -12px rgba(250, 204, 21, 0.45), 0 18px 36px rgba(0,0,0,0.4)'
-              : '0 12px 24px rgba(0,0,0,0.25)',
-            transition: 'all 820ms cubic-bezier(0.22, 1, 0.36, 1)',
-            background: 'rgba(250, 249, 246, 0.95)',
-            padding: '16px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <img
-            src={flyingItem.src}
-            alt=""
-            className="w-full h-full object-contain drop-shadow-xl"
-          />
-        </div>
-      )}
+      {/* Flying Product Image Overlay via Portal (100% viewport-accurate curved flight) */}
+      {isMounted &&
+        flyingItem &&
+        createPortal(
+          <div
+            style={{
+              position: 'fixed',
+              zIndex: 9999,
+              pointerEvents: 'none',
+              borderRadius: '1.75rem',
+              top: flyingItem.active ? flyingItem.to.top : flyingItem.from.top,
+              left: flyingItem.active ? flyingItem.to.left : flyingItem.from.left,
+              width: flyingItem.active ? flyingItem.to.width : flyingItem.from.width,
+              height: flyingItem.active ? flyingItem.to.height : flyingItem.from.height,
+              transform: flyingItem.active
+                ? 'rotate(0deg) scale(1)'
+                : 'rotate(-10deg) scale(1.12)',
+              opacity: flyingItem.active ? 0.98 : 1,
+              boxShadow: flyingItem.active
+                ? '0 30px 70px -10px rgba(250, 204, 21, 0.55), 0 20px 40px rgba(0,0,0,0.45)'
+                : '0 14px 28px rgba(0,0,0,0.3)',
+              transition: 'all 850ms cubic-bezier(0.22, 1, 0.36, 1)',
+              background: 'rgba(250, 249, 246, 0.96)',
+              border: '3px solid #FACC15',
+              padding: '16px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <img
+              src={flyingItem.src}
+              alt=""
+              className="w-full h-full object-contain drop-shadow-xl"
+            />
+          </div>,
+          document.body
+        )}
 
       {/* 3. "The Signature Collection" Dark Green Split Showcase (Matches 00:10 - 00:14) */}
-      <section
-        onMouseEnter={() => setIsSignatureHovered(true)}
-        onMouseLeave={() => setIsSignatureHovered(false)}
-        className="w-full bg-[#0E2E1D] text-white py-16 my-8 relative overflow-hidden"
-      >
+      <section className="w-full bg-[#0E2E1D] text-white py-16 my-8 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Dramatic Spotlight Card (Updates smoothly when clicking any of the 4 right cards) */}
@@ -442,6 +451,8 @@ export default function EditorialCollectionsSection({
                   return (
                     <div
                       key={p.id}
+                      onMouseEnter={() => setIsCardHovered(true)}
+                      onMouseLeave={() => setIsCardHovered(false)}
                       onClick={() => handleSelectSignature(idx)}
                       className={`group rounded-2xl overflow-hidden bg-white text-[#111827] flex flex-col justify-between cursor-pointer transition-all duration-300 shadow-lg border-2 ${
                         isActive
