@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Navbar from '@/components/Navbar';
 import HeroSection, { HeroProgressInfo } from '@/components/HeroSection';
-import Interactive3DShowcase from '@/components/Interactive3DShowcase';
 import EditorialMoodsSection from '@/components/EditorialMoodsSection';
 import EditorialCollectionsSection from '@/components/EditorialCollectionsSection';
 import EditorialStoriesAndTrends from '@/components/EditorialStoriesAndTrends';
@@ -256,17 +255,6 @@ export default function HomePage() {
               />
             </ScrollReveal>
           </div>
-
-          {/* 3. 3D Interactive Turntable */}
-          <ScrollReveal delay={100}>
-            <Interactive3DShowcase
-              products={products}
-              onAddToCart={(p) => handleAddToCart(p, 1)}
-              onInstantBuy={(p) => handleBuyNow(p, 1)}
-              onSelectProduct={(p) => setSelectedProduct(p)}
-              lang={lang}
-            />
-          </ScrollReveal>
 
           {/* Editorial Edits, Expanding Reels, Atmospheric Story Carousel & Latest Trends */}
           <ScrollReveal delay={100}>
