@@ -50,7 +50,10 @@ export default function EditorialCollectionsSection({
   const [flyingItem, setFlyingItem] = useState<{
     src: string;
     from: { top: number; left: number; width: number; height: number };
-    to: { top: number; left: number; width: number; height: number };
+    dx: number;
+    dy: number;
+    sx: number;
+    sy: number;
     active: boolean;
   } | null>(null);
 
@@ -80,6 +83,16 @@ export default function EditorialCollectionsSection({
         return;
       }
 
+      const targetW = Math.max(120, toRect.width - 48);
+      const targetH = Math.max(120, toRect.height - 48);
+      const targetLeft = toRect.left + 24;
+      const targetTop = toRect.top + 24;
+
+      const dx = targetLeft + targetW / 2 - (fromRect.left + fromRect.width / 2);
+      const dy = targetTop + targetH / 2 - (fromRect.top + fromRect.height / 2);
+      const sx = targetW / Math.max(1, fromRect.width);
+      const sy = targetH / Math.max(1, fromRect.height);
+
       setFlyingItem({
         src: targetProduct.image,
         from: {
@@ -88,26 +101,26 @@ export default function EditorialCollectionsSection({
           width: fromRect.width,
           height: fromRect.height,
         },
-        to: {
-          top: toRect.top + 24,
-          left: toRect.left + 24,
-          width: toRect.width - 48,
-          height: toRect.height - 48,
-        },
+        dx,
+        dy,
+        sx,
+        sy,
         active: false,
       });
 
-      setTimeout(() => {
-        setFlyingItem((prev) => (prev ? { ...prev, active: true } : null));
-      }, 30);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setFlyingItem((prev) => (prev ? { ...prev, active: true } : null));
+        });
+      });
 
       setTimeout(() => {
         setSelectedSignatureIdx(idx);
-      }, 650);
+      }, 620);
 
       setTimeout(() => {
         setFlyingItem(null);
-      }, 950);
+      }, 880);
     },
     [selectedSignatureIdx, signatureItems]
   );
@@ -355,7 +368,7 @@ export default function EditorialCollectionsSection({
         </div>
       </section>
 
-      {/* Flying Product Image Overlay via Portal (100% viewport-accurate curved flight) */}
+      {/* GPU-Accelerated 60fps Flying Product Image Overlay via Portal */}
       {isMounted &&
         flyingItem &&
         createPortal(
@@ -364,22 +377,23 @@ export default function EditorialCollectionsSection({
               position: 'fixed',
               zIndex: 9999,
               pointerEvents: 'none',
-              borderRadius: '1.75rem',
-              top: flyingItem.active ? flyingItem.to.top : flyingItem.from.top,
-              left: flyingItem.active ? flyingItem.to.left : flyingItem.from.left,
-              width: flyingItem.active ? flyingItem.to.width : flyingItem.from.width,
-              height: flyingItem.active ? flyingItem.to.height : flyingItem.from.height,
+              borderRadius: '1.5rem',
+              top: flyingItem.from.top,
+              left: flyingItem.from.left,
+              width: flyingItem.from.width,
+              height: flyingItem.from.height,
               transform: flyingItem.active
-                ? 'rotate(0deg) scale(1)'
-                : 'rotate(-10deg) scale(1.12)',
-              opacity: flyingItem.active ? 0.98 : 1,
+                ? `translate3d(${flyingItem.dx}px, ${flyingItem.dy}px, 0) scale(${flyingItem.sx}, ${flyingItem.sy}) rotate(0deg)`
+                : 'translate3d(0px, 0px, 0) scale(1.06) rotate(-6deg)',
+              opacity: flyingItem.active ? 0.96 : 1,
+              willChange: 'transform, opacity',
               boxShadow: flyingItem.active
-                ? '0 30px 70px -10px rgba(250, 204, 21, 0.55), 0 20px 40px rgba(0,0,0,0.45)'
-                : '0 14px 28px rgba(0,0,0,0.3)',
-              transition: 'all 850ms cubic-bezier(0.22, 1, 0.36, 1)',
+                ? '0 26px 60px -10px rgba(250, 204, 21, 0.55), 0 18px 36px rgba(0,0,0,0.4)'
+                : '0 10px 24px rgba(0,0,0,0.28)',
+              transition: 'transform 760ms cubic-bezier(0.22, 1, 0.36, 1), opacity 760ms ease-out',
               background: 'rgba(250, 249, 246, 0.96)',
-              border: '3px solid #FACC15',
-              padding: '16px',
+              border: '2px solid #FACC15',
+              padding: '12px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -434,8 +448,8 @@ export default function EditorialCollectionsSection({
               </div>
             )}
 
-            {/* Right 4 Curated Highlight Cards (Click to preview in the big left card) */}
-            <div className="lg:col-span-8">
+            {/* Right 3D Curved Perspective Moving Cards (Click any card to fly into the big left card) */}
+            <div className="lg:col-span-8 overflow-hidden" style={{ perspective: '1100px' }}>
               <div className="flex items-center justify-between mb-5">
                 <h3 className="text-xl sm:text-2xl font-editorial-serif font-semibold text-[#FAF9F6]">
                   {lang === 'ml' ? 'തിരഞ്ഞെടുത്ത വിഭവങ്ങൾ' : 'Curated Highlights'}
@@ -445,53 +459,67 @@ export default function EditorialCollectionsSection({
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                {signatureItems.map((p, idx) => {
-                  const isActive = selectedSignatureIdx === idx;
-                  return (
-                    <div
-                      key={p.id}
-                      onMouseEnter={() => setIsCardHovered(true)}
-                      onMouseLeave={() => setIsCardHovered(false)}
-                      onClick={() => handleSelectSignature(idx)}
-                      className={`group rounded-2xl overflow-hidden bg-white text-[#111827] flex flex-col justify-between cursor-pointer transition-all duration-300 shadow-lg border-2 ${
-                        isActive
-                          ? 'border-[#FACC15] -translate-y-2 scale-[1.03] shadow-[0_14px_28px_-8px_rgba(250,204,21,0.45)]'
-                          : 'border-transparent hover:-translate-y-1.5 opacity-90 hover:opacity-100'
-                      }`}
-                    >
-                      <div className="aspect-square bg-[#FAF9F6] p-3 flex items-center justify-center overflow-hidden relative">
-                        <img
-                          ref={(el) => {
-                            highlightImgRefs.current[idx] = el;
-                          }}
-                          src={p.image}
-                          alt={p.name}
-                          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                          loading="lazy"
-                        />
-                        {isActive && (
-                          <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#1F5C3A] text-[#FACC15] text-[9px] font-black uppercase">
-                            Viewing
-                          </span>
-                        )}
-                      </div>
-                      <div className="p-3">
-                        <h4 className="text-xs font-bold line-clamp-1">{p.name}</h4>
-                        <span className="text-xs font-black text-[#1F5C3A] block mt-0.5">
-                          ₹{p.price.toLocaleString('en-IN')}
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={(e) => handleQuickAdd(e, p)}
-                        className="w-full py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] text-[11px] font-black uppercase tracking-wider transition-colors cursor-pointer"
+              <div className="overflow-hidden py-4 -mx-2 px-2">
+                <div className="animate-marquee-editorial flex items-center gap-4 sm:gap-5">
+                  {[...signatureItems, ...signatureItems].map((p, loopIdx) => {
+                    const idx = loopIdx % signatureItems.length;
+                    const isActive = selectedSignatureIdx === idx;
+                    const angleClass =
+                      idx % 4 === 0
+                        ? '-rotate-2 scale-95'
+                        : idx % 4 === 1
+                        ? 'rotate-0 scale-100'
+                        : idx % 4 === 2
+                        ? 'rotate-0 scale-100'
+                        : 'rotate-2 scale-95';
+
+                    return (
+                      <div
+                        key={`${p.id}-sig-${loopIdx}`}
+                        onMouseEnter={() => setIsCardHovered(true)}
+                        onMouseLeave={() => setIsCardHovered(false)}
+                        onClick={() => handleSelectSignature(idx)}
+                        className={`group shrink-0 w-44 sm:w-48 rounded-2xl overflow-hidden bg-white text-[#111827] flex flex-col justify-between cursor-pointer transition-all duration-500 shadow-xl border-2 ${
+                          isActive
+                            ? 'border-[#FACC15] -translate-y-2 scale-105 shadow-[0_18px_36px_-8px_rgba(250,204,21,0.5)] z-10'
+                            : `border-transparent ${angleClass} opacity-90 hover:opacity-100 hover:rotate-0 hover:scale-105 hover:-translate-y-2`
+                        }`}
                       >
-                        {addedId === p.id ? 'Added ✓' : 'Add to Potli'}
-                      </button>
-                    </div>
-                  );
-                })}
+                        <div className="aspect-square bg-[#FAF9F6] p-3 flex items-center justify-center overflow-hidden relative">
+                          <img
+                            ref={(el) => {
+                              if (loopIdx < signatureItems.length) {
+                                highlightImgRefs.current[idx] = el;
+                              }
+                            }}
+                            src={p.image}
+                            alt={p.name}
+                            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy"
+                          />
+                          {isActive && (
+                            <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#1F5C3A] text-[#FACC15] text-[9px] font-black uppercase">
+                              Viewing
+                            </span>
+                          )}
+                        </div>
+                        <div className="p-3">
+                          <h4 className="text-xs font-bold line-clamp-1">{p.name}</h4>
+                          <span className="text-xs font-black text-[#1F5C3A] block mt-0.5">
+                            ₹{p.price.toLocaleString('en-IN')}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={(e) => handleQuickAdd(e, p)}
+                          className="w-full py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] text-[11px] font-black uppercase tracking-wider transition-colors cursor-pointer"
+                        >
+                          {addedId === p.id ? 'Added ✓' : 'Add to Potli'}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
