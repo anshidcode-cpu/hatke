@@ -683,13 +683,13 @@ export default function CategoryPage() {
         onApplyPromo={(code) => {
           if (code.toUpperCase() === 'HATKE10') {
             setAppliedDiscount(Math.round(cartTotal * 0.1));
-            return { success: true, discount: Math.round(cartTotal * 0.1), message: '10% Hatke discount applied!' };
+            return true;
           }
           if (code.toUpperCase() === 'VISHU15') {
             setAppliedDiscount(Math.round(cartTotal * 0.15));
-            return { success: true, discount: Math.round(cartTotal * 0.15), message: '15% Vishu discount applied!' };
+            return true;
           }
-          return { success: false, discount: 0, message: 'Invalid promo code' };
+          return false;
         }}
         lang={lang}
       />
