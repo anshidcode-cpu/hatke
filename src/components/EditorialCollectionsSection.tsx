@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Product } from '@/lib/types';
 import {
   ArrowLeft,
@@ -44,6 +44,7 @@ export default function EditorialCollectionsSection({
   // Flying-image FLIP animation state for Curated Highlights -> Big Spotlight Box
   const spotlightBoxRef = useRef<HTMLDivElement>(null);
   const highlightImgRefs = useRef<(HTMLImageElement | null)[]>([]);
+  const [isSignatureHovered, setIsSignatureHovered] = useState(false);
   const [flyingItem, setFlyingItem] = useState<{
     src: string;
     from: { top: number; left: number; width: number; height: number };
@@ -51,51 +52,71 @@ export default function EditorialCollectionsSection({
     active: boolean;
   } | null>(null);
 
-  const handleSelectSignature = (idx: number) => {
-    if (idx === selectedSignatureIdx) return;
-    const fromEl = highlightImgRefs.current[idx];
-    const toEl = spotlightBoxRef.current;
-    const targetProduct = signatureItems[idx];
+  const handleSelectSignature = useCallback(
+    (idx: number) => {
+      if (idx === selectedSignatureIdx) return;
+      const fromEl = highlightImgRefs.current[idx];
+      const toEl = spotlightBoxRef.current;
+      const targetProduct = signatureItems[idx];
 
-    if (!fromEl || !toEl || !targetProduct) {
-      setSelectedSignatureIdx(idx);
-      return;
-    }
+      if (!fromEl || !toEl || !targetProduct) {
+        setSelectedSignatureIdx(idx);
+        return;
+      }
 
-    const fromRect = fromEl.getBoundingClientRect();
-    const toRect = toEl.getBoundingClientRect();
+      const fromRect = fromEl.getBoundingClientRect();
+      const toRect = toEl.getBoundingClientRect();
+      const inViewport =
+        toRect.top < window.innerHeight && toRect.bottom > 0;
 
-    setFlyingItem({
-      src: targetProduct.image,
-      from: {
-        top: fromRect.top,
-        left: fromRect.left,
-        width: fromRect.width,
-        height: fromRect.height,
-      },
-      to: {
-        top: toRect.top + 32,
-        left: toRect.left + 32,
-        width: toRect.width - 64,
-        height: toRect.height - 64,
-      },
-      active: false,
-    });
+      if (!inViewport) {
+        setSelectedSignatureIdx(idx);
+        return;
+      }
 
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        setFlyingItem((prev) => (prev ? { ...prev, active: true } : null));
+      setFlyingItem({
+        src: targetProduct.image,
+        from: {
+          top: fromRect.top,
+          left: fromRect.left,
+          width: fromRect.width,
+          height: fromRect.height,
+        },
+        to: {
+          top: toRect.top + 28,
+          left: toRect.left + 28,
+          width: toRect.width - 56,
+          height: toRect.height - 56,
+        },
+        active: false,
       });
-    });
 
-    setTimeout(() => {
-      setSelectedSignatureIdx(idx);
-    }, 360);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setFlyingItem((prev) => (prev ? { ...prev, active: true } : null));
+        });
+      });
 
-    setTimeout(() => {
-      setFlyingItem(null);
-    }, 560);
-  };
+      setTimeout(() => {
+        setSelectedSignatureIdx(idx);
+      }, 580);
+
+      setTimeout(() => {
+        setFlyingItem(null);
+      }, 880);
+    },
+    [selectedSignatureIdx, signatureItems]
+  );
+
+  // Auto-cycle Curated Highlights smoothly every 10 seconds (pauses on hover)
+  useEffect(() => {
+    if (isSignatureHovered || signatureItems.length <= 1) return;
+    const timer = setInterval(() => {
+      const nextIdx = (selectedSignatureIdx + 1) % signatureItems.length;
+      handleSelectSignature(nextIdx);
+    }, 10000);
+    return () => clearInterval(timer);
+  }, [isSignatureHovered, selectedSignatureIdx, signatureItems.length, handleSelectSignature]);
 
   // Interactive "Change Look" spotlight state (matches 00:18 - 00:24)
   const spotlightProducts = products.slice(0, 4);
@@ -325,30 +346,47 @@ export default function EditorialCollectionsSection({
         </div>
       </section>
 
-      {/* Flying Product Image Overlay (Curated Highlights -> Big Spotlight Card) */}
+      {/* Flying Product Image Overlay (Modern Curved Scale & Glow Flight) */}
       {flyingItem && (
-        <img
-          src={flyingItem.src}
-          alt=""
+        <div
           style={{
             position: 'fixed',
             zIndex: 60,
             pointerEvents: 'none',
-            objectFit: 'contain',
-            borderRadius: '1.5rem',
+            borderRadius: '1.75rem',
             top: flyingItem.active ? flyingItem.to.top : flyingItem.from.top,
             left: flyingItem.active ? flyingItem.to.left : flyingItem.from.left,
             width: flyingItem.active ? flyingItem.to.width : flyingItem.from.width,
             height: flyingItem.active ? flyingItem.to.height : flyingItem.from.height,
-            opacity: flyingItem.active ? 0.95 : 1,
-            filter: 'drop-shadow(0 24px 36px rgba(0,0,0,0.4))',
-            transition: 'all 520ms cubic-bezier(0.22, 1, 0.36, 1)',
+            transform: flyingItem.active
+              ? 'rotate(0deg) scale(1)'
+              : 'rotate(-8deg) scale(1.08)',
+            opacity: flyingItem.active ? 0.96 : 1,
+            boxShadow: flyingItem.active
+              ? '0 28px 60px -12px rgba(250, 204, 21, 0.45), 0 18px 36px rgba(0,0,0,0.4)'
+              : '0 12px 24px rgba(0,0,0,0.25)',
+            transition: 'all 820ms cubic-bezier(0.22, 1, 0.36, 1)',
+            background: 'rgba(250, 249, 246, 0.95)',
+            padding: '16px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
-        />
+        >
+          <img
+            src={flyingItem.src}
+            alt=""
+            className="w-full h-full object-contain drop-shadow-xl"
+          />
+        </div>
       )}
 
       {/* 3. "The Signature Collection" Dark Green Split Showcase (Matches 00:10 - 00:14) */}
-      <section className="w-full bg-[#0E2E1D] text-white py-16 my-8 relative overflow-hidden">
+      <section
+        onMouseEnter={() => setIsSignatureHovered(true)}
+        onMouseLeave={() => setIsSignatureHovered(false)}
+        className="w-full bg-[#0E2E1D] text-white py-16 my-8 relative overflow-hidden"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Dramatic Spotlight Card (Updates smoothly when clicking any of the 4 right cards) */}
