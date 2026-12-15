@@ -41,6 +41,62 @@ export default function EditorialCollectionsSection({
   const [selectedSignatureIdx, setSelectedSignatureIdx] = useState(0);
   const activeSignatureProduct = signatureItems[selectedSignatureIdx] || products[0];
 
+  // Flying-image FLIP animation state for Curated Highlights -> Big Spotlight Box
+  const spotlightBoxRef = useRef<HTMLDivElement>(null);
+  const highlightImgRefs = useRef<(HTMLImageElement | null)[]>([]);
+  const [flyingItem, setFlyingItem] = useState<{
+    src: string;
+    from: { top: number; left: number; width: number; height: number };
+    to: { top: number; left: number; width: number; height: number };
+    active: boolean;
+  } | null>(null);
+
+  const handleSelectSignature = (idx: number) => {
+    if (idx === selectedSignatureIdx) return;
+    const fromEl = highlightImgRefs.current[idx];
+    const toEl = spotlightBoxRef.current;
+    const targetProduct = signatureItems[idx];
+
+    if (!fromEl || !toEl || !targetProduct) {
+      setSelectedSignatureIdx(idx);
+      return;
+    }
+
+    const fromRect = fromEl.getBoundingClientRect();
+    const toRect = toEl.getBoundingClientRect();
+
+    setFlyingItem({
+      src: targetProduct.image,
+      from: {
+        top: fromRect.top,
+        left: fromRect.left,
+        width: fromRect.width,
+        height: fromRect.height,
+      },
+      to: {
+        top: toRect.top + 32,
+        left: toRect.left + 32,
+        width: toRect.width - 64,
+        height: toRect.height - 64,
+      },
+      active: false,
+    });
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setFlyingItem((prev) => (prev ? { ...prev, active: true } : null));
+      });
+    });
+
+    setTimeout(() => {
+      setSelectedSignatureIdx(idx);
+    }, 360);
+
+    setTimeout(() => {
+      setFlyingItem(null);
+    }, 560);
+  };
+
   // Interactive "Change Look" spotlight state (matches 00:18 - 00:24)
   const spotlightProducts = products.slice(0, 4);
   const [spotlightIdx, setSpotlightIdx] = useState(0);
@@ -102,90 +158,89 @@ export default function EditorialCollectionsSection({
           </div>
         </div>
 
-        <div
-          ref={newArrivalsRef}
-          className="flex gap-4 sm:gap-5 overflow-x-auto pb-4 scrollbar-none snap-x"
-        >
-          {newArrivals.map((p) => {
-            const isWish = wishlist.includes(p.id);
-            const isAdded = addedId === p.id;
-            return (
-              <div
-                key={p.id}
-                onClick={() => onSelectProduct(p)}
-                className="group shrink-0 w-56 sm:w-64 snap-start cursor-pointer"
-              >
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-white border border-[#111827]/10 group-hover:border-[#1F5C3A]/40 shadow-xs group-hover:shadow-lg transition-all duration-300 p-4 flex items-center justify-center">
-                  <img
-                    src={p.image}
-                    alt={p.name}
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
+        <div ref={newArrivalsRef} className="overflow-hidden pb-4 -mx-2 px-2">
+          <div className="animate-marquee-editorial flex gap-4 sm:gap-5">
+            {[...newArrivals, ...newArrivals].map((p, idx) => {
+              const isWish = wishlist.includes(p.id);
+              const isAdded = addedId === p.id;
+              return (
+                <div
+                  key={`${p.id}-new-${idx}`}
+                  onClick={() => onSelectProduct(p)}
+                  className="group shrink-0 w-56 sm:w-64 cursor-pointer"
+                >
+                  <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-white border border-[#111827]/10 group-hover:border-[#1F5C3A]/40 shadow-xs group-hover:shadow-lg transition-all duration-300 p-4 flex items-center justify-center">
+                    <img
+                      src={p.image}
+                      alt={p.name}
+                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
 
-                  {p.discountPercent ? (
-                    <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-[#FACC15] text-[#111827] text-[10px] font-black">
-                      -{p.discountPercent}%
-                    </span>
-                  ) : (
-                    <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-[#1F5C3A] text-white text-[10px] font-bold">
-                      NEW
-                    </span>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onToggleWishlist(p.id);
-                    }}
-                    className={`absolute top-3 right-3 w-8 h-8 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
-                      isWish
-                        ? 'bg-[#1F5C3A] text-[#FACC15] border-[#1F5C3A]'
-                        : 'bg-white/90 text-[#111827] border-[#111827]/15 hover:bg-[#FACC15]'
-                    }`}
-                    aria-label="Toggle wishlist"
-                  >
-                    <Heart className={`w-3.5 h-3.5 ${isWish ? 'fill-current' : ''}`} />
-                  </button>
-
-                  {/* Slide-up Quick Add on hover */}
-                  <button
-                    type="button"
-                    onClick={(e) => handleQuickAdd(e, p)}
-                    className="absolute bottom-3 left-3 right-3 py-2 rounded-xl bg-[#111827] text-white hover:bg-[#1F5C3A] text-xs font-bold opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    {isAdded ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-[#FACC15]" />
-                        <span>Added!</span>
-                      </>
+                    {p.discountPercent ? (
+                      <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-[#FACC15] text-[#111827] text-[10px] font-black">
+                        -{p.discountPercent}%
+                      </span>
                     ) : (
-                      <>
-                        <Plus className="w-3.5 h-3.5 text-[#FACC15]" />
-                        <span>Quick Add</span>
-                      </>
+                      <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-[#1F5C3A] text-white text-[10px] font-bold">
+                        NEW
+                      </span>
                     )}
-                  </button>
-                </div>
 
-                <div className="pt-3 px-1">
-                  <h3 className="text-sm font-bold text-[#111827] line-clamp-1 group-hover:text-[#1F5C3A] transition-colors">
-                    {lang === 'ml' && p.nameMl ? p.nameMl : p.name}
-                  </h3>
-                  <div className="flex items-center justify-between mt-1">
-                    <span className="text-sm font-black text-[#111827]">
-                      ₹{p.price.toLocaleString('en-IN')}
-                    </span>
-                    <span className="text-[11px] text-[#111827]/60 flex items-center gap-0.5">
-                      <Star className="w-3 h-3 fill-[#FACC15] text-[#FACC15]" />
-                      {p.rating}
-                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleWishlist(p.id);
+                      }}
+                      className={`absolute top-3 right-3 w-8 h-8 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
+                        isWish
+                          ? 'bg-[#1F5C3A] text-[#FACC15] border-[#1F5C3A]'
+                          : 'bg-white/90 text-[#111827] border-[#111827]/15 hover:bg-[#FACC15]'
+                      }`}
+                      aria-label="Toggle wishlist"
+                    >
+                      <Heart className={`w-3.5 h-3.5 ${isWish ? 'fill-current' : ''}`} />
+                    </button>
+
+                    {/* Slide-up Quick Add on hover */}
+                    <button
+                      type="button"
+                      onClick={(e) => handleQuickAdd(e, p)}
+                      className="absolute bottom-3 left-3 right-3 py-2 rounded-xl bg-[#111827] text-white hover:bg-[#1F5C3A] text-xs font-bold opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      {isAdded ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-[#FACC15]" />
+                          <span>Added!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Plus className="w-3.5 h-3.5 text-[#FACC15]" />
+                          <span>Quick Add</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <div className="pt-3 px-1">
+                    <h3 className="text-sm font-bold text-[#111827] line-clamp-1 group-hover:text-[#1F5C3A] transition-colors">
+                      {lang === 'ml' && p.nameMl ? p.nameMl : p.name}
+                    </h3>
+                    <div className="flex items-center justify-between mt-1">
+                      <span className="text-sm font-black text-[#111827]">
+                        ₹{p.price.toLocaleString('en-IN')}
+                      </span>
+                      <span className="text-[11px] text-[#111827]/60 flex items-center gap-0.5">
+                        <Star className="w-3 h-3 fill-[#FACC15] text-[#FACC15]" />
+                        {p.rating}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -219,57 +274,78 @@ export default function EditorialCollectionsSection({
           </div>
         </div>
 
-        <div
-          ref={bestSellersRef}
-          className="flex gap-4 sm:gap-5 overflow-x-auto pb-4 scrollbar-none snap-x"
-        >
-          {bestSellers.map((p) => {
-            const isWish = wishlist.includes(p.id);
-            return (
-              <div
-                key={p.id}
-                onClick={() => onSelectProduct(p)}
-                className="group shrink-0 w-56 sm:w-64 snap-start cursor-pointer"
-              >
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-white border border-[#111827]/10 group-hover:border-[#1F5C3A]/40 shadow-xs group-hover:shadow-lg transition-all duration-300 p-4 flex items-center justify-center">
-                  <img
-                    src={p.image}
-                    alt={p.name}
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#111827] text-[#FACC15] text-[9px] font-black uppercase tracking-wider">
-                    TOP RATED
-                  </span>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onToggleWishlist(p.id);
-                    }}
-                    className={`absolute top-3 right-3 w-8 h-8 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
-                      isWish
-                        ? 'bg-[#1F5C3A] text-[#FACC15] border-[#1F5C3A]'
-                        : 'bg-white/90 text-[#111827] border-[#111827]/15 hover:bg-[#FACC15]'
-                    }`}
-                  >
-                    <Heart className={`w-3.5 h-3.5 ${isWish ? 'fill-current' : ''}`} />
-                  </button>
-                </div>
+        <div ref={bestSellersRef} className="overflow-hidden pb-4 -mx-2 px-2">
+          <div className="animate-marquee-editorial-reverse flex gap-4 sm:gap-5">
+            {[...bestSellers, ...bestSellers].map((p, idx) => {
+              const isWish = wishlist.includes(p.id);
+              return (
+                <div
+                  key={`${p.id}-best-${idx}`}
+                  onClick={() => onSelectProduct(p)}
+                  className="group shrink-0 w-56 sm:w-64 cursor-pointer"
+                >
+                  <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-white border border-[#111827]/10 group-hover:border-[#1F5C3A]/40 shadow-xs group-hover:shadow-lg transition-all duration-300 p-4 flex items-center justify-center">
+                    <img
+                      src={p.image}
+                      alt={p.name}
+                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#111827] text-[#FACC15] text-[9px] font-black uppercase tracking-wider">
+                      TOP RATED
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleWishlist(p.id);
+                      }}
+                      className={`absolute top-3 right-3 w-8 h-8 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
+                        isWish
+                          ? 'bg-[#1F5C3A] text-[#FACC15] border-[#1F5C3A]'
+                          : 'bg-white/90 text-[#111827] border-[#111827]/15 hover:bg-[#FACC15]'
+                      }`}
+                    >
+                      <Heart className={`w-3.5 h-3.5 ${isWish ? 'fill-current' : ''}`} />
+                    </button>
+                  </div>
 
-                <div className="pt-3 px-1">
-                  <h3 className="text-sm font-bold text-[#111827] line-clamp-1 group-hover:text-[#1F5C3A]">
-                    {lang === 'ml' && p.nameMl ? p.nameMl : p.name}
-                  </h3>
-                  <span className="text-sm font-black text-[#111827] mt-0.5 block">
-                    ₹{p.price.toLocaleString('en-IN')}
-                  </span>
+                  <div className="pt-3 px-1">
+                    <h3 className="text-sm font-bold text-[#111827] line-clamp-1 group-hover:text-[#1F5C3A]">
+                      {lang === 'ml' && p.nameMl ? p.nameMl : p.name}
+                    </h3>
+                    <span className="text-sm font-black text-[#111827] mt-0.5 block">
+                      ₹{p.price.toLocaleString('en-IN')}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
+
+      {/* Flying Product Image Overlay (Curated Highlights -> Big Spotlight Card) */}
+      {flyingItem && (
+        <img
+          src={flyingItem.src}
+          alt=""
+          style={{
+            position: 'fixed',
+            zIndex: 60,
+            pointerEvents: 'none',
+            objectFit: 'contain',
+            borderRadius: '1.5rem',
+            top: flyingItem.active ? flyingItem.to.top : flyingItem.from.top,
+            left: flyingItem.active ? flyingItem.to.left : flyingItem.from.left,
+            width: flyingItem.active ? flyingItem.to.width : flyingItem.from.width,
+            height: flyingItem.active ? flyingItem.to.height : flyingItem.from.height,
+            opacity: flyingItem.active ? 0.95 : 1,
+            filter: 'drop-shadow(0 24px 36px rgba(0,0,0,0.4))',
+            transition: 'all 520ms cubic-bezier(0.22, 1, 0.36, 1)',
+          }}
+        />
+      )}
 
       {/* 3. "The Signature Collection" Dark Green Split Showcase (Matches 00:10 - 00:14) */}
       <section className="w-full bg-[#0E2E1D] text-white py-16 my-8 relative overflow-hidden">
@@ -278,6 +354,7 @@ export default function EditorialCollectionsSection({
             {/* Left Dramatic Spotlight Card (Updates smoothly when clicking any of the 4 right cards) */}
             {activeSignatureProduct && (
               <div
+                ref={spotlightBoxRef}
                 key={activeSignatureProduct.id}
                 onClick={() => onSelectProduct(activeSignatureProduct)}
                 className="lg:col-span-4 relative rounded-3xl overflow-hidden bg-[#1F5C3A] border-2 border-[#FACC15]/50 aspect-[3/4] flex flex-col justify-end p-7 shadow-2xl group cursor-pointer animate-fadeIn"
@@ -327,7 +404,7 @@ export default function EditorialCollectionsSection({
                   return (
                     <div
                       key={p.id}
-                      onClick={() => setSelectedSignatureIdx(idx)}
+                      onClick={() => handleSelectSignature(idx)}
                       className={`group rounded-2xl overflow-hidden bg-white text-[#111827] flex flex-col justify-between cursor-pointer transition-all duration-300 shadow-lg border-2 ${
                         isActive
                           ? 'border-[#FACC15] -translate-y-2 scale-[1.03] shadow-[0_14px_28px_-8px_rgba(250,204,21,0.45)]'
@@ -336,6 +413,9 @@ export default function EditorialCollectionsSection({
                     >
                       <div className="aspect-square bg-[#FAF9F6] p-3 flex items-center justify-center overflow-hidden relative">
                         <img
+                          ref={(el) => {
+                            highlightImgRefs.current[idx] = el;
+                          }}
                           src={p.image}
                           alt={p.name}
                           className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"

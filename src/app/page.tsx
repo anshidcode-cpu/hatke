@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Navbar from '@/components/Navbar';
 import HeroSection, { HeroProgressInfo } from '@/components/HeroSection';
-import FolderCategoryNav from '@/components/FolderCategoryNav';
 import Interactive3DShowcase from '@/components/Interactive3DShowcase';
 import EditorialMoodsSection from '@/components/EditorialMoodsSection';
 import EditorialCollectionsSection from '@/components/EditorialCollectionsSection';
@@ -229,18 +228,6 @@ export default function HomePage() {
               products={products}
               onSelectCategory={(slug) => setSelectedFilterCategory(slug)}
               onSelectProduct={(p) => setSelectedProduct(p)}
-              lang={lang}
-            />
-          </ScrollReveal>
-
-          {/* Interactive Category Realms */}
-          <ScrollReveal delay={80}>
-            <FolderCategoryNav
-              categories={categories}
-              products={products}
-              onSelectProduct={(p) => setSelectedProduct(p)}
-              onAddToCart={(p) => handleAddToCart(p, 1)}
-              onFilterCatalog={(slug) => setSelectedFilterCategory(slug)}
               lang={lang}
             />
           </ScrollReveal>
