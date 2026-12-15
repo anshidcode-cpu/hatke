@@ -14,6 +14,7 @@ import {
   Mail,
   MapPin,
 } from 'lucide-react';
+import HatkeLogo from '@/components/HatkeLogo';
 
 interface FooterProps {
   lang?: 'en' | 'ml';
@@ -69,20 +70,20 @@ export default function Footer({ lang = 'en', onSelectCategory }: FooterProps) {
   ];
 
   return (
-    <footer className="relative w-full bg-[#0E2E1D] text-[#FAF9F6] overflow-hidden select-none">
+    <footer className="relative w-full bg-[#153E27] text-[#F6F2E9] overflow-hidden select-none">
       {/* 1. Top Editorial Trust Strip */}
-      <div className="border-b border-white/10 bg-[#143D28]">
+      <div className="border-b border-white/10 bg-[#1F5C3A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-5">
           {trustPillars.map((pillar) => {
             const IconComp = pillar.Icon;
             return (
               <div key={pillar.title} className="flex items-center gap-3 group">
-                <div className="w-10 h-10 rounded-2xl bg-[#0E2E1D] border border-[#FACC15]/30 flex items-center justify-center shrink-0 group-hover:border-[#FACC15] group-hover:scale-105 transition-all">
-                  <IconComp className="w-5 h-5 text-[#FACC15]" />
+                <div className="w-10 h-10 rounded-2xl bg-[#153E27] border border-[#F4A62A]/40 flex items-center justify-center shrink-0 group-hover:border-[#F4A62A] group-hover:scale-105 transition-all">
+                  <IconComp className="w-5 h-5 text-[#F4A62A]" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-white leading-tight">{pillar.title}</h4>
-                  <p className="text-[11px] text-[#94d2a7]/80 mt-0.5">{pillar.sub}</p>
+                  <h4 className="text-xs font-bold text-[#F6F2E9] leading-tight">{pillar.title}</h4>
+                  <p className="text-[11px] text-[#D5E6B5]/85 mt-0.5">{pillar.sub}</p>
                 </div>
               </div>
             );
@@ -95,31 +96,27 @@ export default function Footer({ lang = 'en', onSelectCategory }: FooterProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           {/* Left: Brand Identity */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <span className="font-['Bricolage_Grotesque'] text-4xl sm:text-5xl font-black tracking-tight text-white">
-                Hat
-                <span className="inline-block transform rotate-[9deg] text-[#FACC15]">k</span>
-                e
-              </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#111827] text-[10px] font-black uppercase tracking-wider">
+            <div className="flex items-center gap-3">
+              <HatkeLogo variant="full" theme="dark" size="lg" />
+              <span className="px-2.5 py-0.5 rounded-full bg-[#F4A62A] text-[#1A1410] text-[10px] font-black uppercase tracking-wider">
                 Desi Mart
               </span>
             </div>
 
-            <p className="text-xs sm:text-sm text-white/75 max-w-xs leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#F6F2E9]/75 max-w-xs leading-relaxed">
               {lang === 'ml'
                 ? 'ദൈനംദിന ഇന്ത്യൻ വീടുകൾക്കായുള്ള ഹട്കെ കണ്ടെത്തലുകൾ. കേരളത്തിൽ നിന്ന് ആരംഭിക്കുന്നു.'
-                : 'Everyday finds, a little different. Crafted for Indian homes with honest prices and real delivery dates.'}
+                : 'Everyday finds. A little different. Crafted for Indian homes with honest prices and real delivery dates.'}
             </p>
 
-            <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-[#94d2a7]">
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-[#D5E6B5]">
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 border border-white/10">
-                <MapPin className="w-3 h-3 text-[#FACC15]" />
+                <MapPin className="w-3 h-3 text-[#F4A62A]" />
                 Cochin Central Hub, Kerala
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 border border-white/10">
-                <Mail className="w-3 h-3 text-[#FACC15]" />
-                care@hatke.store
+                <Mail className="w-3 h-3 text-[#F4A62A]" />
+                hello@hatke.store
               </span>
             </div>
           </div>

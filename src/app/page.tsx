@@ -200,7 +200,7 @@ export default function HomePage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#111827] flex flex-col font-hatke-body">
+    <div className="min-h-screen bg-[#F6F2E9] text-[#1A1410] flex flex-col font-hatke-body">
       {/* Top Navigation Bar */}
       <Navbar
         ref={navbarRef}
@@ -218,7 +218,7 @@ export default function HomePage() {
         <HeroSection lang={lang} onProgressUpdate={handleHeroProgressUpdate} />
 
         {/* 2. Store Content in Clean Editorial Theme */}
-        <div id="store-content" className="relative z-10 bg-[#FAF9F6]">
+        <div id="store-content" className="relative z-10 bg-[#F6F2E9]">
           {/* Editorial Six Moods Archways + Fanned Tilted Cards */}
           <ScrollReveal>
             <EditorialMoodsSection

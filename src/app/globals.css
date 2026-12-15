@@ -26,23 +26,23 @@
 /* ============================================================ */
 
 :root {
-  /* Core Colours (Requested: Green, Yellow, White & Black) */
-  --background: #FAF9F6;       /* Clean Soft White / Ivory - Breathable space */
-  --foreground: #111827;       /* Deep Black - Ink speaks, sharp readability */
+  /* Core Colours (Hatke Brand Guidelines Ed02) */
+  --background: #F6F2E9;       /* Coconut - Warm breathable surface */
+  --foreground: #1A1410;       /* Deep Ink - Warm crisp readability */
   --white: #FFFFFF;            /* Pure Crisp White - Cards, surfaces, modals */
   --vazhayila: #1F5C3A;        /* Vazhayila Green - Lead brand color */
   --leaf: #1F5C3A;
   --leaf-light: #2E7D50;
   --leaf-dark: #14462B;
-  --yellow: #FACC15;           /* Pure Haldi / Sun Yellow - Primary spark & CTAs */
-  --yellow-hover: #EAB308;     /* Rich Gold Yellow hover state */
-  --yellow-light: #FEF08A;     /* Soft pastel yellow tint for chips */
-  --deep-black: #111827;       /* Scientific crisp black for contrast */
-  --ink-border: #111827;       /* Tactile 2px crisp borders */
+  --yellow: #F4A62A;           /* Mango - Primary spark & CTAs */
+  --yellow-hover: #E09216;     /* Rich Mango hover state */
+  --yellow-light: #FCE3B0;     /* Kesar pastel tint for chips */
+  --deep-black: #1A1410;       /* Deep Ink for contrast */
+  --ink-border: #1A1410;       /* Tactile crisp ink borders */
 
-  /* Legacy aliases mapped cleanly to Green & Yellow theme */
+  /* Legacy aliases mapped cleanly to Brand Guidelines Ed02 */
   --cream-card: #FFFFFF;
-  --mango: #FACC15;
+  --mango: #F4A62A;
   --marigold: #FACC15;
   --turmeric: #FACC15;
   --athangudi-teal: #1F5C3A;
@@ -256,21 +256,21 @@ body {
   font-family: 'Baloo Chettan 2', sans-serif;
 }
 
-/* Hatke Signature 9° Tilted 'k' Glyph */
+/* Hatke Signature -9° Tilted 'k' Glyph */
 .hatke-k-tilt {
   display: inline-block;
-  transform: rotate(9deg);
+  transform: rotate(-9deg);
   transform-origin: center bottom;
   transition: transform 0.2s ease;
 }
 
 .group:hover .hatke-k-tilt {
-  transform: rotate(14deg) scale(1.06);
+  transform: rotate(-13deg) scale(1.06);
 }
 
-/* Badge 9° Tilt */
+/* Badge -9° Tilt */
 .hatke-badge-tilt {
-  transform: rotate(-3deg);
+  transform: rotate(-9deg);
   transition: transform 0.15s ease;
 }
 .hatke-badge-tilt:hover {
