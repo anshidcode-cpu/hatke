@@ -649,34 +649,47 @@ export default function CategoryPage() {
 
       <ProductDetailModal
         product={selectedProduct}
-        allProducts={products}
-        onSelectProduct={(p) => setSelectedProduct(p)}
         onClose={() => setSelectedProduct(null)}
         onAddToCart={(p, q) => handleAddToCart(p, q)}
+        onBuyNow={(p, q) => {
+          handleAddToCart(p, q || 1);
+          setSelectedProduct(null);
+          setIsCheckoutOpen(true);
+        }}
         lang={lang}
       />
 
       <CartDrawer
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
-        items={cart}
-        onUpdateQuantity={(productId, delta) => {
-          const updated = cart
-            .map((item) =>
-              item.product.id === productId
-                ? { ...item, quantity: Math.max(0, item.quantity + delta) }
-                : item
-            )
-            .filter((item) => item.quantity > 0);
+        cart={cart}
+        onUpdateQuantity={(productId, qty) => {
+          const updated =
+            qty <= 0
+              ? cart.filter((item) => item.product.id !== productId)
+              : cart.map((item) =>
+                  item.product.id === productId ? { ...item, quantity: qty } : item
+                );
           updateCartState(updated);
         }}
         onRemoveItem={(productId) => {
           updateCartState(cart.filter((item) => item.product.id !== productId));
         }}
-        onApplyCoupon={(disc) => setAppliedDiscount(disc)}
-        onCheckout={() => {
+        onProceedToCheckout={() => {
           setIsCartOpen(false);
           setIsCheckoutOpen(true);
+        }}
+        appliedDiscount={appliedDiscount}
+        onApplyPromo={(code) => {
+          if (code.toUpperCase() === 'HATKE10') {
+            setAppliedDiscount(Math.round(cartTotal * 0.1));
+            return { success: true, discount: Math.round(cartTotal * 0.1), message: '10% Hatke discount applied!' };
+          }
+          if (code.toUpperCase() === 'VISHU15') {
+            setAppliedDiscount(Math.round(cartTotal * 0.15));
+            return { success: true, discount: Math.round(cartTotal * 0.15), message: '15% Vishu discount applied!' };
+          }
+          return { success: false, discount: 0, message: 'Invalid promo code' };
         }}
         lang={lang}
       />
@@ -684,7 +697,7 @@ export default function CategoryPage() {
       <WishlistDrawer
         isOpen={isWishlistOpen}
         onClose={() => setIsWishlistOpen(false)}
-        wishlistIds={wishlist}
+        wishlist={wishlist}
         products={products}
         onRemoveWishlist={(id) => handleToggleWishlist(id)}
         onAddToCart={(p) => handleAddToCart(p, 1)}
@@ -696,8 +709,8 @@ export default function CategoryPage() {
         isOpen={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
         cart={cart}
-        totalAmount={Math.max(0, cartTotal - appliedDiscount)}
-        onOrderComplete={async (order: Order) => {
+        appliedDiscount={appliedDiscount}
+        onOrderSuccess={async (order: Order) => {
           try {
             await fetch('/api/orders', {
               method: 'POST',
