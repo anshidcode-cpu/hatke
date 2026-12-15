@@ -26,7 +26,7 @@ interface NavbarProps {
   onSelectProduct?: (product: Product) => void;
   onSearch: (query: string) => void;
   lang: 'en' | 'ml';
-  onToggleLang: () => void;
+  onToggleLang?: () => void;
   initialVisible?: boolean;
 }
 
@@ -127,15 +127,15 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
     <header
       ref={ref}
       id="main-top-navbar"
-      className="fixed top-0 left-0 right-0 z-50 w-full bg-transparent border-none shadow-none backdrop-blur-none select-none transition-[opacity,transform] duration-200 pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-50 w-full bg-[#FFFFFF] border-b border-[#111827]/15 shadow-sm select-none transition-[opacity,transform] duration-200 pointer-events-none"
       style={{
         opacity: initialVisible ? 1 : 0,
         pointerEvents: initialVisible ? 'auto' : 'none',
         transform: initialVisible ? 'translateY(0px)' : 'translateY(-12px)',
       }}
     >
-      {/* Main Bar: 100% transparent background, NO liquid glass, NO white box */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-2 lg:gap-3 pointer-events-auto bg-transparent">
+      {/* Main Bar: Clean White Background */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-2 lg:gap-3 pointer-events-auto bg-[#FFFFFF]">
         {/* Left: Brand Logo */}
         <a
           href="#top"
@@ -289,17 +289,8 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           )}
         </div>
 
-        {/* Right Side Buttons: Language, Account, Wishlist, Cart */}
+        {/* Right Side Buttons: Account, Wishlist, Cart */}
         <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0 font-hatke-body bg-transparent">
-          {/* Language Switch Button */}
-          <button
-            onClick={onToggleLang}
-            className="px-3 py-1.5 rounded-full bg-[#FACC15] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-[#111827] text-xs font-black hover:bg-[#EAB308] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#111827] transition-all flex items-center gap-1 cursor-pointer"
-            title="Switch Language"
-          >
-            <span>{lang === 'en' ? 'മലയാളം' : 'English'}</span>
-          </button>
-
           {/* Account Button */}
           <Link
             href="/login"

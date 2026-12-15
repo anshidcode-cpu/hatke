@@ -5,7 +5,6 @@ import Navbar from '@/components/Navbar';
 import HeroSection, { HeroProgressInfo } from '@/components/HeroSection';
 import EditorialMoodsSection from '@/components/EditorialMoodsSection';
 import EditorialCollectionsSection from '@/components/EditorialCollectionsSection';
-import EditorialStoriesAndTrends from '@/components/EditorialStoriesAndTrends';
 import ScrollReveal from '@/components/ScrollReveal';
 import ProductCard from '@/components/ProductCard';
 import ProductDetailModal from '@/components/ProductDetailModal';
@@ -255,71 +254,6 @@ export default function HomePage() {
               />
             </ScrollReveal>
           </div>
-
-          {/* Editorial Edits, Expanding Reels, Atmospheric Story Carousel & Latest Trends */}
-          <ScrollReveal delay={100}>
-            <EditorialStoriesAndTrends
-              products={products}
-              onSelectCategory={(slug) => setSelectedFilterCategory(slug)}
-              onSelectProduct={(p) => setSelectedProduct(p)}
-              lang={lang}
-            />
-          </ScrollReveal>
-
-          {/* 5. Brand Vision Section */}
-          <section id="story" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t-2 border-[#111827] scroll-mt-24">
-            <div className="relative rounded-3xl p-8 sm:p-14 bg-[#FFFFFF] border-3 border-[#111827] shadow-[6px_6px_0px_#111827] overflow-hidden">
-              <div className="max-w-2xl relative z-10">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FACC15] border-2 border-[#111827] text-[#111827] text-xs font-black mb-4 shadow-[2px_2px_0px_#111827]">
-                  <Sparkles className="w-3.5 h-3.5 text-[#1F5C3A]" />
-                  <span>{lang === 'ml' ? 'ബ്രാൻഡ് ദർശനം' : 'DESI AT HEART • EDITION 02 • 2026'}</span>
-                </div>
-                <h2 className="text-4xl sm:text-6xl font-black font-hatke-title text-[#111827] mb-4 leading-tight">
-                  {lang === 'ml'
-                    ? 'വ്യത്യസ്തത നമ്മുടെ ദേശിയിലാണ്.'
-                    : 'Different is in our desi.'}
-                </h2>
-                <p className="text-sm sm:text-base text-[#111827]/85 font-medium leading-relaxed mb-6 font-hatke-body">
-                  {lang === 'ml'
-                    ? 'നമ്മുടെ ലക്ഷ്യം ഓൺലൈനിലെ ഏറ്റവും വിശ്വസ്തവും സൗഹൃദപരവുമായ ദേശി സ്റ്റോർ ആവുക എന്നതാണ്: കൃത്യമായ വിലകൾ, വാങ്ങുന്നതിന് മുൻപേ കാണിക്കുന്ന ഡെലിവറി തീയതികൾ, ആളുകളെ "അരേ, കൊള്ളാമല്ലോ!" എന്ന് പറയിപ്പിക്കുന്ന കണ്ടെത്തലുകൾ.'
-                    : 'Our vision is to be the friendliest desi store online: honest prices, real delivery dates, and finds that make people say "arre, nice!". Made for every Indian home. Launching first in Kerala.'}
-                </p>
-
-                {/* 3 Core Values Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
-                  <div className="p-4 rounded-2xl bg-[#FAF9F6] border-2 border-[#111827] shadow-[2px_2px_0px_#111827]">
-                    <h4 className="font-black text-xs text-[#1F5C3A] uppercase tracking-wider mb-1">Useful first</h4>
-                    <p className="text-[11px] text-[#111827]/80">Kitchen, desk, car, kids daily problem solvers.</p>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-[#FEF08A] border-2 border-[#111827] shadow-[2px_2px_0px_#111827]">
-                    <h4 className="font-black text-xs text-[#111827] uppercase tracking-wider mb-1">Desi at heart</h4>
-                    <p className="text-[11px] text-[#111827]/80">Made for every Indian home. First in Kerala.</p>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-[#1F5C3A] text-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827]">
-                    <h4 className="font-black text-xs text-[#FACC15] uppercase tracking-wider mb-1">One small twist</h4>
-                    <p className="text-[11px] text-white/80">Never loud, always a little unexpected.</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-4">
-                  <a
-                    href="/admin"
-                    className="desi-btn hatke-btn-yellow px-6 py-3 text-xs uppercase tracking-wider cursor-pointer"
-                  >
-                    <ShieldCheck className="w-4 h-4 text-[#111827]" />
-                    <span>{lang === 'ml' ? 'അഡ്മിൻ പാനലിലേക്ക് കടക്കുക' : 'Access Admin Dashboard'}</span>
-                  </a>
-                </div>
-              </div>
-
-              {/* Decorative Giant Hatke Watermark Wordmark */}
-              <div className="absolute -right-6 -bottom-10 opacity-5 pointer-events-none hidden md:block select-none">
-                <span className="text-[180px] font-black text-[#1F5C3A] font-hatke-title leading-none">
-                  Hat<span className="hatke-k-tilt text-[#FACC15]">k</span>e
-                </span>
-              </div>
-            </div>
-          </section>
 
           {/* Footer */}
           <Footer
