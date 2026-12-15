@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { CategoryFolder, Product } from '@/lib/types';
 import { ArrowRight, Sparkles } from 'lucide-react';
+import BazaarTileStrip from '@/components/BazaarTileStrip';
 
 interface EditorialMoodsSectionProps {
   categories: CategoryFolder[];
@@ -36,44 +37,8 @@ export default function EditorialMoodsSection({
 
   return (
     <div className="w-full bg-[#F6F2E9] overflow-hidden">
-      {/* 1. Top Alternating Green & Yellow Brand Pattern Strip (Hatke Brand Guidelines Ed02) */}
-      <div className="w-full bg-[#1F5C3A] border-y border-[#1A1410] overflow-hidden select-none">
-        <div className="animate-marquee-editorial flex items-stretch">
-          {[...Array(2)].map((_, loopIdx) => (
-            <div key={loopIdx} className="flex items-stretch shrink-0">
-              {[
-                'Everyday finds. A little different.',
-                'Useful First',
-                'Desi at Heart',
-                'One Small Twist',
-                'Thoda Hatke, Poora Useful',
-                'Handpicked Daily Finds',
-                '7-Day Easy Returns',
-                'Gift Ready • Desi Find',
-              ].map((label, itemIdx) => {
-                const isYellow = itemIdx % 2 === 1;
-                return (
-                  <div
-                    key={`${loopIdx}-${label}`}
-                    className={`flex items-center gap-3 px-6 py-2.5 border-r border-[#1A1410]/20 text-[11px] font-black tracking-[0.16em] uppercase whitespace-nowrap ${
-                      isYellow
-                        ? 'bg-[#F4A62A] text-[#1A1410]'
-                        : 'bg-[#1F5C3A] text-[#F6F2E9]'
-                    }`}
-                  >
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full ${
-                        isYellow ? 'bg-[#1F5C3A]' : 'bg-[#F4A62A]'
-                      }`}
-                    />
-                    <span>{label}</span>
-                  </div>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* 1. Top Animated Hatke Bazaar Tile Strip (Square Boxes with Brand Icons) */}
+      <BazaarTileStrip animated />
 
       {/* 2. "SIX MOODS." Editorial Archway Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12">
