@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { CategoryFolder, Product } from '@/lib/types';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import BazaarTileStrip from '@/components/BazaarTileStrip';
@@ -60,10 +61,10 @@ export default function EditorialMoodsSection({
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
           {sixMoods.map((cat, idx) => (
-            <button
+            <Link
               key={cat.id}
-              type="button"
-              onClick={() => handleMoodClick(cat.slug)}
+              href={`/category/${cat.slug}`}
+              onClick={() => onSelectCategory(cat.slug)}
               className="group flex flex-col items-center text-center cursor-pointer focus:outline-none"
               style={{ animationDelay: `${idx * 60}ms` }}
             >
@@ -87,7 +88,7 @@ export default function EditorialMoodsSection({
                   </div>
                 </div>
               </div>
-            </button>
+            </Link>
           ))}
         </div>
       </section>
