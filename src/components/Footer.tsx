@@ -235,18 +235,18 @@ export default function Footer({ lang = 'en', onSelectCategory }: FooterProps) {
 
           {/* Right: VIP Bazaar Club Subscription Card */}
           <div className="lg:col-span-4">
-            <div className="p-5 sm:p-6 rounded-3xl bg-[#143D28] border border-white/15 shadow-xl space-y-3">
+            <div className="p-5 sm:p-6 rounded-3xl bg-[#1F5C3A] border border-white/15 shadow-xl space-y-3">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#FACC15]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#F4A62A]">
                   <Sparkles className="w-3.5 h-3.5" />
                   Stay Updated
                 </span>
-                <span className="text-[10px] font-bold text-[#94d2a7] bg-[#0E2E1D] px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-bold text-[#D5E6B5] bg-[#153E27] px-2 py-0.5 rounded-full">
                   Vishu Club
                 </span>
               </div>
 
-              <p className="text-xs text-white/80 leading-relaxed">
+              <p className="text-xs text-[#F6F2E9]/85 leading-relaxed">
                 {lang === 'ml'
                   ? 'പുതിയ ഉൽപ്പന്നങ്ങളും വിഷു/ഓണം ഓഫറുകളും ആദ്യം അറിയാൻ ചേരൂ.'
                   : 'Get early access to limited Kerala drops, festive perks, and weekly hatke finds.'}
@@ -259,11 +259,11 @@ export default function Footer({ lang = 'en', onSelectCategory }: FooterProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="flex-1 min-w-0 bg-[#0E2E1D] border border-white/20 focus:border-[#FACC15] rounded-full px-4 py-2.5 text-xs text-white placeholder:text-white/45 focus:outline-none transition-colors"
+                  className="flex-1 min-w-0 bg-[#153E27] border border-white/20 focus:border-[#F4A62A] rounded-full px-4 py-2.5 text-xs text-[#F6F2E9] placeholder:text-[#F6F2E9]/45 focus:outline-none transition-colors"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2.5 rounded-full bg-[#FACC15] hover:bg-white text-[#111827] text-xs font-black transition-all cursor-pointer shrink-0 flex items-center gap-1 shadow-sm"
+                  className="px-4 py-2.5 rounded-full bg-[#F4A62A] hover:bg-[#F6F2E9] text-[#1A1410] text-xs font-black transition-all cursor-pointer shrink-0 flex items-center gap-1 shadow-sm"
                 >
                   <span>{subscribed ? 'Joined!' : 'Join'}</span>
                   {!subscribed && <ArrowRight className="w-3.5 h-3.5" />}
@@ -271,7 +271,7 @@ export default function Footer({ lang = 'en', onSelectCategory }: FooterProps) {
               </form>
 
               {subscribed && (
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#FACC15] animate-fadeIn">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#F4A62A] animate-fadeIn">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Welcome to the Hatke Bazaar Club!</span>
                 </div>
@@ -281,24 +281,151 @@ export default function Footer({ lang = 'en', onSelectCategory }: FooterProps) {
         </div>
       </div>
 
-      {/* 3. Architectural Subtle Brand Watermark Strip */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden pointer-events-none">
-        <div className="text-center font-['Bricolage_Grotesque'] font-black tracking-tighter text-[76px] sm:text-[130px] lg:text-[175px] leading-[0.78] text-white/[0.04] select-none translate-y-3">
-          HAT<span className="inline-block rotate-[9deg] text-[#FACC15]/10">K</span>E HAAT
+      {/* 3. Page 25 Brand Guidelines Showcase: Giant Coconut "Hatke" + Mango Tagline + Bazaar Tile Strip */}
+      <div className="w-full bg-[#1F5C3A] border-t border-white/10 pt-10 sm:pt-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="font-['Bricolage_Grotesque'] font-black tracking-tight text-[72px] sm:text-[128px] lg:text-[168px] leading-[0.88] text-[#F6F2E9] select-none">
+            Hat<span className="inline-block -rotate-9 mx-[1px]">k</span>e
+          </div>
+          <p className="mt-4 sm:mt-6 text-lg sm:text-2xl font-['Bricolage_Grotesque'] font-extrabold text-[#F4A62A] tracking-tight">
+            Everyday finds, a little different.
+          </p>
+          <p className="mt-1 text-xs sm:text-sm font-bold text-[#F4A62A]/90 tracking-wide">
+            Har cheez, thoda hatke.
+          </p>
+        </div>
+
+        {/* Bottom Bazaar Tile Pattern Strip (Page 25 / Page 17) */}
+        <div className="mt-8 sm:mt-10 w-full overflow-hidden border-t border-[#1A1410]/20">
+          <div className="flex items-stretch justify-center min-w-max mx-auto">
+            {/* Tile 1: Mango on Coconut */}
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#F6F2E9] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 40 40" className="w-9 h-9">
+                <ellipse cx="20" cy="23" rx="9" ry="11" fill="#F4A62A" />
+                <path d="M20 12 L26 6 L28 10 Z" fill="#1F5C3A" />
+                <ellipse cx="17" cy="19" rx="2" ry="3.5" fill="#F6F2E9" />
+              </svg>
+            </div>
+            {/* Tile 2: Plug on Vazhayila */}
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#1F5C3A] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 40 40" className="w-9 h-9">
+                <rect x="16" y="7" width="2.5" height="6" rx="1" fill="#F6F2E9" />
+                <rect x="21.5" y="7" width="2.5" height="6" rx="1" fill="#F6F2E9" />
+                <rect x="13" y="13" width="14" height="9" rx="4" fill="#F6F2E9" />
+                <circle cx="17.5" cy="17.5" r="1.3" fill="#F4A62A" />
+                <circle cx="22.5" cy="17.5" r="1.3" fill="#F4A62A" />
+                <path d="M20 22 L15 26 L25 30 L16 34 L21 37" stroke="#F4A62A" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+              </svg>
+            </div>
+            {/* Tile 3: Coconut with Mango Dot */}
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#F6F2E9] flex items-center justify-center shrink-0">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#F4A62A]" />
+            </div>
+            {/* Tile 4: Vazhayila with Mango Dot */}
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#1F5C3A] flex items-center justify-center shrink-0">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#F4A62A]" />
+            </div>
+            {/* Tile 5: Tiffin on Coconut */}
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#F6F2E9] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 40 40" className="w-9 h-9">
+                <path d="M13 15 V10 C13 7 27 7 27 10 V15" stroke="#C4532D" strokeWidth="2.4" fill="none" />
+                <rect x="13" y="14" width="14" height="19" rx="2" fill="#F4A62A" />
+                <rect x="15" y="16" width="10" height="4" fill="#F6F2E9" />
+                <rect x="15" y="21.5" width="10" height="4" fill="#F6F2E9" />
+                <rect x="15" y="27" width="10" height="4" fill="#F6F2E9" />
+              </svg>
+            </div>
+            {/* Tile 6: Auto on Vazhayila */}
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#1F5C3A] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 40 40" className="w-9 h-9">
+                <path d="M11 16 C11 10 29 10 29 16 V28 H11 Z" fill="#F4A62A" />
+                <rect x="13" y="16" width="14" height="6" rx="1.5" fill="#1F5C3A" />
+                <circle cx="20" cy="24" r="2.2" fill="#F6F2E9" />
+                <circle cx="14" cy="30" r="2.5" fill="#1A1410" />
+                <circle cx="26" cy="30" r="2.5" fill="#1A1410" />
+              </svg>
+            </div>
+            {/* Tile 7: Car on Coconut */}
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#F6F2E9] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 40 40" className="w-9 h-9">
+                <path d="M12 20 L15 13 H25 L28 20 Z" fill="#F4A62A" />
+                <rect x="8" y="19" width="24" height="8" rx="3" fill="#F4A62A" />
+                <circle cx="14" cy="28" r="3" fill="#1A1410" />
+                <circle cx="26" cy="28" r="3" fill="#1A1410" />
+              </svg>
+            </div>
+            {/* Tile 8: Cooker on Vazhayila */}
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#1F5C3A] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 40 40" className="w-9 h-9">
+                <rect x="11" y="18" width="16" height="12" rx="3" fill="#F4A62A" />
+                <rect x="27" y="19" width="6" height="2.5" rx="1" fill="#F6F2E9" />
+                <rect x="17" y="13" width="4" height="4" rx="1" fill="#F6F2E9" />
+                <circle cx="19" cy="9" r="1.2" fill="#F6F2E9" />
+                <circle cx="15" cy="10" r="1" fill="#F6F2E9" />
+                <circle cx="23" cy="10" r="1" fill="#F6F2E9" />
+              </svg>
+            </div>
+            {/* Tile 9: Beauty on Coconut */}
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#F6F2E9] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 40 40" className="w-9 h-9">
+                <circle cx="15" cy="16" r="6" fill="#E6337A" />
+                <circle cx="15" cy="16" r="4" fill="#F4A62A" />
+                <rect x="14" y="22" width="2" height="10" fill="#F4A62A" />
+                <rect x="24" y="19" width="6" height="13" rx="1" fill="#1F5C3A" />
+                <path d="M25 19 V12 L29 14 V19 Z" fill="#F4A62A" />
+              </svg>
+            </div>
+            {/* Tile 10: Monsoon Umbrella on Vazhayila */}
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#1F5C3A] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 40 40" className="w-9 h-9">
+                <path d="M9 21 A11 11 0 0 1 31 21 Z" fill="#F4A62A" />
+                <path d="M15 21 A5 11 0 0 1 25 21 Z" fill="#F6F2E9" />
+                <path d="M20 21 V30 C20 32.5 16 32.5 16 30" stroke="#F6F2E9" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+              </svg>
+            </div>
+            {/* Tile 11: Cutting Chai on Coconut */}
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#F6F2E9] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 40 40" className="w-9 h-9">
+                <path d="M14 14 H26 L24 32 H16 Z" fill="#F4A62A" />
+                <line x1="17" y1="18" x2="17.5" y2="28" stroke="#F6F2E9" strokeWidth="1.2" />
+                <line x1="20" y1="18" x2="20" y2="28" stroke="#F6F2E9" strokeWidth="1.2" />
+                <line x1="23" y1="18" x2="22.5" y2="28" stroke="#F6F2E9" strokeWidth="1.2" />
+                <path d="M15 10 Q18 8 20 10 T25 10" stroke="#1F5C3A" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+              </svg>
+            </div>
+            {/* Tile 12: Hatke Parcel on Vazhayila */}
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#1F5C3A] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 40 40" className="w-9 h-9">
+                <rect x="11" y="11" width="18" height="18" rx="1.5" fill="#F4A62A" transform="rotate(-9 20 20)" />
+                <line x1="11" y1="20" x2="29" y2="20" stroke="#1F5C3A" strokeWidth="2.4" transform="rotate(-9 20 20)" />
+                <line x1="20" y1="11" x2="20" y2="29" stroke="#1F5C3A" strokeWidth="2.4" transform="rotate(-9 20 20)" />
+              </svg>
+            </div>
+            {/* Tile 13: Spray Bottle on Coconut */}
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#F6F2E9] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 40 40" className="w-9 h-9">
+                <rect x="14" y="16" width="11" height="16" rx="3" fill="#1F5C3A" />
+                <path d="M16 16 V12 H24 L26 14 H19" stroke="#1F5C3A" strokeWidth="2.5" fill="none" />
+                <circle cx="28" cy="11" r="1.2" fill="#E6337A" />
+                <circle cx="31" cy="13" r="1.2" fill="#E6337A" />
+                <circle cx="29" cy="15" r="1.2" fill="#E6337A" />
+              </svg>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* 4. Bottom Legal & Back-to-Top Bar */}
-      <div className="border-t border-white/10 bg-[#081D12]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/65">
+      <div className="border-t border-white/10 bg-[#153E27]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#F6F2E9]/75">
           <span>
-            © 2026 Hatke Haat • Thoda sale, poora hatke! • Crafted with love in Kerala
+            © 2026 Hatke • Everyday finds, a little different. • Crafted in Kerala
           </span>
 
           <button
             type="button"
             onClick={handleScrollTop}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-[#FACC15] text-white hover:text-[#111827] border border-white/15 font-bold transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-[#F4A62A] text-[#F6F2E9] hover:text-[#1A1410] border border-white/15 font-bold transition-all cursor-pointer"
           >
             <span>{lang === 'ml' ? 'മുകളിലേക്ക്' : 'Back to top'}</span>
             <ArrowUp className="w-3 h-3" />

@@ -36,25 +36,40 @@ export default function EditorialMoodsSection({
 
   return (
     <div className="w-full bg-[#F6F2E9] overflow-hidden">
-      {/* 1. Top Brand Manifesto & Trust Strip (Hatke Brand Guidelines Ed02) */}
-      <div className="w-full bg-[#1F5C3A] text-[#F6F2E9] border-y border-[#1A1410]/20 py-2.5 overflow-hidden select-none">
-        <div className="animate-marquee-editorial flex items-center gap-8 text-[11px] font-semibold tracking-[0.16em] uppercase">
+      {/* 1. Top Alternating Green & Yellow Brand Pattern Strip (Hatke Brand Guidelines Ed02) */}
+      <div className="w-full bg-[#1F5C3A] border-y border-[#1A1410] overflow-hidden select-none">
+        <div className="animate-marquee-editorial flex items-stretch">
           {[...Array(2)].map((_, loopIdx) => (
-            <div key={loopIdx} className="flex items-center gap-8 shrink-0">
-              <span>Everyday finds. A little different.</span>
-              <span className="text-[#F4A62A]">✦</span>
-              <span>Useful First</span>
-              <span className="text-[#F4A62A]">✦</span>
-              <span>Desi at Heart</span>
-              <span className="text-[#F4A62A]">✦</span>
-              <span>One Small Twist</span>
-              <span className="text-[#F4A62A]">✦</span>
-              <span>Thoda Hatke, Poora Useful</span>
-              <span className="text-[#F4A62A]">✦</span>
-              <span>Handpicked Daily Finds</span>
-              <span className="text-[#F4A62A]">✦</span>
-              <span>7-Day Easy Returns</span>
-              <span className="text-[#F4A62A]">✦</span>
+            <div key={loopIdx} className="flex items-stretch shrink-0">
+              {[
+                'Everyday finds. A little different.',
+                'Useful First',
+                'Desi at Heart',
+                'One Small Twist',
+                'Thoda Hatke, Poora Useful',
+                'Handpicked Daily Finds',
+                '7-Day Easy Returns',
+                'Gift Ready • Desi Find',
+              ].map((label, itemIdx) => {
+                const isYellow = itemIdx % 2 === 1;
+                return (
+                  <div
+                    key={`${loopIdx}-${label}`}
+                    className={`flex items-center gap-3 px-6 py-2.5 border-r border-[#1A1410]/20 text-[11px] font-black tracking-[0.16em] uppercase whitespace-nowrap ${
+                      isYellow
+                        ? 'bg-[#F4A62A] text-[#1A1410]'
+                        : 'bg-[#1F5C3A] text-[#F6F2E9]'
+                    }`}
+                  >
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        isYellow ? 'bg-[#1F5C3A]' : 'bg-[#F4A62A]'
+                      }`}
+                    />
+                    <span>{label}</span>
+                  </div>
+                );
+              })}
             </div>
           ))}
         </div>
