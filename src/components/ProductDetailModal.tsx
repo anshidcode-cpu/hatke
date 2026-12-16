@@ -41,19 +41,28 @@ export default function ProductDetailModal({
 }: ProductDetailModalProps) {
   const [quantity, setQuantity] = useState(1);
   const [isAdded, setIsAdded] = useState(false);
-  const [theme, setTheme] = useState<SpotlightTheme>('mango');
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
     if (!product) return;
     setQuantity(1);
     setDrawerOpen(false);
-    if (product.tileColor === 'leaf') setTheme('green');
-    else if (product.tileColor === 'coconut') setTheme('white');
-    else setTheme('mango');
   }, [product?.id]);
 
   if (!product) return null;
+
+  const productIndex = allProducts.findIndex((p) => p.id === product.id);
+  const cycleIdx = productIndex >= 0 ? productIndex % 3 : 0;
+  const cycleTheme: SpotlightTheme =
+    cycleIdx === 0 ? 'mango' : cycleIdx === 1 ? 'white' : 'green';
+  const theme: SpotlightTheme =
+    product.tileColor === 'mango'
+      ? 'mango'
+      : product.tileColor === 'coconut'
+      ? 'white'
+      : product.tileColor === 'leaf'
+      ? 'green'
+      : cycleTheme;
 
   const handleAdd = () => {
     onAddToCart(product, quantity);
@@ -114,47 +123,14 @@ export default function ProductDetailModal({
             </span>
           </div>
 
-          {/* 3-Edition Theme Switcher (Yellow / Green / White from Stitch) */}
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1.5 bg-white/90 px-2.5 py-1.5 rounded-full border border-[#1A1410]/15 shadow-xs">
-              <span className="text-[10px] font-bold text-[#1A1410]/70 hidden sm:inline mr-1">
-                Theme:
-              </span>
-              <button
-                type="button"
-                onClick={() => setTheme('mango')}
-                title="Mango Yellow Edition"
-                className={`w-5 h-5 rounded-full bg-[#F4A62A] border-2 transition-transform cursor-pointer ${
-                  theme === 'mango' ? 'border-[#1A1410] scale-110' : 'border-transparent opacity-70 hover:opacity-100'
-                }`}
-              />
-              <button
-                type="button"
-                onClick={() => setTheme('green')}
-                title="Vazhayila Green Edition"
-                className={`w-5 h-5 rounded-full bg-[#1F5C3A] border-2 transition-transform cursor-pointer ${
-                  theme === 'green' ? 'border-[#1A1410] scale-110' : 'border-transparent opacity-70 hover:opacity-100'
-                }`}
-              />
-              <button
-                type="button"
-                onClick={() => setTheme('white')}
-                title="Coconut White Edition"
-                className={`w-5 h-5 rounded-full bg-[#F6F2E9] border-2 transition-transform cursor-pointer ${
-                  theme === 'white' ? 'border-[#1A1410] scale-110' : 'border-[#1A1410]/25 opacity-70 hover:opacity-100'
-                }`}
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={onClose}
-              className="w-8 h-8 rounded-full bg-white text-[#1A1410] hover:bg-[#1A1410] hover:text-[#F6F2E9] border border-[#1A1410]/15 flex items-center justify-center transition-colors cursor-pointer"
-              aria-label="Close product spotlight"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="w-8 h-8 rounded-full bg-white text-[#1A1410] hover:bg-[#1A1410] hover:text-[#F6F2E9] border border-[#1A1410]/15 flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Close product spotlight"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
       </div>
 
