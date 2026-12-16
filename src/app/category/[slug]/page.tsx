@@ -66,13 +66,154 @@ function matchesCategorySlug(prod: Product, slug: string): boolean {
     );
   }
   if (slug === 'stationery') {
-    return catLower.includes('stationery') || catLower.includes('desk') || catLower.includes('craft');
+    return (
+      prod.categorySlug === 'stationery' ||
+      catLower.includes('stationery') ||
+      catLower.includes('desk') ||
+      catLower.includes('craft')
+    );
+  }
+  if (slug === 'dress' || slug === 'dresses' || slug === 'fashion') {
+    return (
+      prod.categorySlug === 'dress' ||
+      catLower.includes('dress') ||
+      catLower.includes('apparel') ||
+      catLower.includes('fashion') ||
+      catLower.includes('wear')
+    );
   }
   if (slug === 'personal-care') {
     return catLower.includes('personal') || catLower.includes('care') || catLower.includes('beauty');
   }
   return prod.categorySlug.includes(slug) || catLower.includes(slug);
 }
+
+interface StitchCategoryTheme {
+  eyebrowMl: string;
+  highlightPill: string;
+  headline: string;
+  description: string;
+  skuCount: string;
+  ratingLabel: string;
+  reviewsLabel: string;
+  bannerImage: string;
+  subPills: { label: string; query: string }[];
+}
+
+const STITCH_CATEGORY_THEMES: Record<string, StitchCategoryTheme> = {
+  kitchen: {
+    eyebrowMl: 'അടുക്കള സ്പെഷ്യൽ • Kitchen & Cookware',
+    highlightPill: 'Vishu Kitchen Fest • Up to 50% Off',
+    headline: 'Crafted for the Modern Kerala Kitchen',
+    description:
+      'From viral 4-in-1 prep choppers to heirloom hammered brass masala boxes and pre-seasoned cast iron kadais. Every piece is tested for daily Indian cooking.',
+    skuCount: '124',
+    ratingLabel: '4.8 ★',
+    reviewsLabel: '2,410+ Reviews',
+    bannerImage: '/categories/kitchen-cookware.jpg',
+    subPills: [
+      { label: 'Prep & Choppers', query: 'chopper' },
+      { label: 'Cast Iron & Brass', query: 'brass' },
+      { label: 'Chai & Serveware', query: 'chai' },
+    ],
+  },
+  tech: {
+    eyebrowMl: 'ടെക് & ഗാഡ്‌ജെറ്റുകൾ • Smart Tech & Electronics',
+    highlightPill: '1-Year Kerala Hub Warranty',
+    headline: 'Smart Tech, Everyday Useful',
+    description:
+      'Cordless mini printers, ANC headphones, MagSafe power banks, and compact desk tech engineered with one clever twist.',
+    skuCount: '88',
+    ratingLabel: '4.7 ★',
+    reviewsLabel: '1,540+ Reviews',
+    bannerImage: '/categories/cyber-audio.jpg',
+    subPills: [
+      { label: 'Audio & ANC', query: 'audio' },
+      { label: 'Charging & Power', query: 'power' },
+      { label: 'Desk & Keyboards', query: 'keyboard' },
+    ],
+  },
+  kids: {
+    eyebrowMl: 'കുട്ടികളുടെ കളിപ്പാട്ടങ്ങൾ • Kids & Toys',
+    highlightPill: 'Non-Toxic & BIS Certified',
+    headline: 'Screen-Free Play, Built to Last',
+    description:
+      'Handcrafted Channapatna wooden trains, solar STEM kits, and organic cotton companions made for curious minds and joyful gifting.',
+    skuCount: '62',
+    ratingLabel: '4.9 ★',
+    reviewsLabel: '960+ Reviews',
+    bannerImage: '/categories/kids-nursery.jpg',
+    subPills: [
+      { label: 'Wooden Classics', query: 'wooden' },
+      { label: 'STEM & Learning', query: 'kit' },
+      { label: 'Nursery & Plush', query: 'plush' },
+    ],
+  },
+  home: {
+    eyebrowMl: 'വീടും അലങ്കാരവും • Home Appliances & Decor',
+    highlightPill: '24h Cochin Express Dispatch',
+    headline: 'Warm Spaces & Clever Appliances',
+    description:
+      'Whistling pressure cookers, oil-free air fryers, terracotta ambient lamps, and brass accents designed for Indian homes.',
+    skuCount: '94',
+    ratingLabel: '4.8 ★',
+    reviewsLabel: '1,820+ Reviews',
+    bannerImage: '/categories/home-appliances.jpg',
+    subPills: [
+      { label: 'Kitchen Appliances', query: 'air' },
+      { label: 'Ambient Lighting', query: 'lamp' },
+      { label: 'Terracotta & Brass', query: 'brass' },
+    ],
+  },
+  stationery: {
+    eyebrowMl: 'സ്റ്റേഷനറി & ക്രാഫ്റ്റ് • Stationery & Desk',
+    highlightPill: 'Handmade Paper & Brass',
+    headline: 'Paper, Ink & Little Desk Joys',
+    description:
+      'Deckle-edge cotton journals, solid brass dip pens, and collectible Kerala postal craft stamps for everyday makers.',
+    skuCount: '48',
+    ratingLabel: '4.9 ★',
+    reviewsLabel: '620+ Reviews',
+    bannerImage: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80',
+    subPills: [
+      { label: 'Journals', query: 'journal' },
+      { label: 'Brass Pens', query: 'pen' },
+      { label: 'Craft Stamps', query: 'stamp' },
+    ],
+  },
+  dress: {
+    eyebrowMl: 'വസ്ത്രങ്ങൾ & കൈത്തറി • Dress & Desi Wear',
+    highlightPill: 'Authentic Kerala Handloom',
+    headline: 'Handloom Kasavu & Everyday Wear',
+    description:
+      'Breathable cotton kurtas, Chettinad indigo block prints, and festive Kerala kasavu weaves tailored for comfort.',
+    skuCount: '76',
+    ratingLabel: '4.8 ★',
+    reviewsLabel: '1,190+ Reviews',
+    bannerImage: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80',
+    subPills: [
+      { label: 'Kasavu & Festive', query: 'kasavu' },
+      { label: 'Block Prints', query: 'indigo' },
+      { label: 'Everyday Cotton', query: 'cotton' },
+    ],
+  },
+  all: {
+    eyebrowMl: 'ഹട്കെ ബസാർ • All Categories',
+    highlightPill: 'Everyday Finds • Thoda Hatke',
+    headline: 'Every Aisle in One Place',
+    description:
+      'Explore all curated finds across Kitchen, Tech, Kids, Home Appliances, Stationery, and Dress — shipped from our Kochi hub.',
+    skuCount: '490+',
+    ratingLabel: '4.8 ★',
+    reviewsLabel: '8,500+ Reviews',
+    bannerImage: '/categories/kitchen-cookware.jpg',
+    subPills: [
+      { label: 'New Finds', query: 'new' },
+      { label: 'Brass & Craft', query: 'brass' },
+      { label: 'Gift Ready', query: 'gift' },
+    ],
+  },
+};
 
 export default function CategoryPage() {
   const params = useParams<{ slug: string }>();
@@ -176,6 +317,19 @@ export default function CategoryPage() {
   );
 
   const sixMoods = categories.slice(0, 6);
+  const stitchTheme = STITCH_CATEGORY_THEMES[slug] || {
+    eyebrowMl: `${activeCategory?.nameMl || 'ഹട്കെ'} • ${activeCategory?.name || 'Bazaar'}`,
+    highlightPill: activeCategory?.badge || 'Hatke Curated Aisle',
+    headline: activeCategory?.name || 'Hatke Finds',
+    description:
+      activeCategory?.description ||
+      'Everyday finds. A little different — curated for modern Indian homes.',
+    skuCount: String(activeCategory?.itemCount || 24),
+    ratingLabel: '4.8 ★',
+    reviewsLabel: '500+ Reviews',
+    bannerImage: activeCategory?.bannerImage || '/categories/kitchen-cookware.jpg',
+    subPills: [],
+  };
 
   const filteredProducts = useMemo(() => {
     return products
@@ -362,48 +516,147 @@ export default function CategoryPage() {
         initialVisible={true}
       />
 
-      {/* Category Hero Header (Hatke Brand Guidelines Ed02) */}
-      <section className="pt-20 sm:pt-24 bg-[#1F5C3A] text-[#F6F2E9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      {/* Stitch Category Hero Banner & Navigation */}
+      <section className="pt-16 sm:pt-20 bg-[#F6F2E9]">
+        {/* Top Announcement Strip */}
+        <div className="bg-[#1F5C3A] text-[#F6F2E9] px-4 sm:px-6 lg:px-8 py-2">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
+            <span>Vishu Kaineettam Sale • Free Kerala Express 24h Delivery above ₹499</span>
+            <span className="text-[#F4A62A]">Kochi Fulfillment Hub • 7-Day Easy Returns</span>
+          </div>
+        </div>
+
+        {/* Six Moods Quick Switcher Strip (Stitch Style) */}
+        <div className="bg-white border-b border-[#1A1410]/10 sticky top-[58px] sm:top-[64px] z-30">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-black uppercase tracking-widest text-[#1A1410]/50 pr-1 hidden sm:inline">
+                Categories
+              </span>
+              <Link
+                href="/category/all"
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
+                  slug === 'all'
+                    ? 'bg-[#1F5C3A] text-[#F6F2E9]'
+                    : 'bg-[#F6F2E9] text-[#1A1410] hover:bg-[#F4A62A]/30'
+                }`}
+              >
+                All Moods
+              </Link>
+              {sixMoods.map((cat) => {
+                const isActive = cat.slug === slug;
+                return (
+                  <Link
+                    key={cat.id}
+                    href={`/category/${cat.slug}`}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
+                      isActive
+                        ? 'bg-[#1F5C3A] text-[#F6F2E9]'
+                        : 'bg-[#F6F2E9] text-[#1A1410] hover:bg-[#F4A62A]/30'
+                    }`}
+                  >
+                    {lang === 'ml' ? cat.nameMl : cat.name}
+                  </Link>
+                );
+              })}
+            </div>
+            <a
+              href="#catalog-grid"
+              className="text-xs font-bold text-[#1F5C3A] hover:underline whitespace-nowrap shrink-0 hidden md:inline-flex items-center gap-1"
+            >
+              Jump to Catalog ↓
+            </a>
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
           {/* Breadcrumb */}
-          <nav className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#D5E6B5] mb-4">
-            <Link href="/" className="hover:text-[#F4A62A] transition-colors">
+          <nav className="flex items-center gap-1.5 text-xs font-semibold text-[#1A1410]/60 mb-5">
+            <Link href="/" className="hover:text-[#1F5C3A] transition-colors">
               Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span>Six Moods</span>
+            <span>Categories</span>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#F4A62A]">
+            <span className="text-[#1A1410] font-bold">
               {activeCategory ? (lang === 'ml' ? activeCategory.nameMl : activeCategory.name) : 'All Finds'}
             </span>
           </nav>
 
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <span className="inline-block px-3 py-1 rounded-full bg-[#F4A62A] text-[#1A1410] text-[10px] font-black uppercase tracking-wider -rotate-3 mb-3">
-                {activeCategory?.badge || 'Hatke Aisle'}
-              </span>
-              <h1 className="text-3xl sm:text-5xl font-black font-['Bricolage_Grotesque'] tracking-tight text-[#F6F2E9]">
-                {activeCategory
-                  ? lang === 'ml'
-                    ? activeCategory.nameMl
-                    : activeCategory.name
-                  : 'All Hatke Finds'}
+          {/* Stitch Category Hero Card */}
+          <div className="bg-white border border-[#1A1410]/12 rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center shadow-xs">
+            <div className="lg:col-span-7 flex flex-col gap-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-3 py-1 rounded-full bg-[#F6F2E9] border border-[#1A1410]/12 font-['Baloo_Chettan_2'] text-xs font-bold text-[#835400]">
+                  {stitchTheme.eyebrowMl}
+                </span>
+                <span className="px-3 py-1 rounded-full bg-[#1F5C3A]/10 text-[#1F5C3A] text-xs font-bold">
+                  {stitchTheme.highlightPill}
+                </span>
+              </div>
+
+              <h1 className="text-3xl sm:text-5xl font-black font-['Bricolage_Grotesque'] tracking-tight text-[#1A1410] leading-tight">
+                {stitchTheme.headline}
               </h1>
-              <p className="mt-2 text-xs sm:text-sm text-[#F6F2E9]/85 max-w-xl leading-relaxed">
-                {activeCategory?.description ||
-                  'Everyday finds. A little different — curated for modern Indian homes.'}
+
+              <p className="text-xs sm:text-sm text-[#1A1410]/70 max-w-xl leading-relaxed">
+                {stitchTheme.description}
               </p>
+
+              {/* 3 Stitch Quick Stats */}
+              <div className="grid grid-cols-3 gap-3 pt-1 max-w-lg">
+                <div className="bg-[#F6F2E9] border border-[#1A1410]/10 rounded-2xl p-3.5">
+                  <p className="font-['Bricolage_Grotesque'] text-lg sm:text-xl font-black text-[#1F5C3A] tabular-nums">
+                    {filteredProducts.length || stitchTheme.skuCount}
+                  </p>
+                  <p className="text-[11px] font-bold text-[#1A1410]/65">Curated SKUs</p>
+                </div>
+                <div className="bg-[#F6F2E9] border border-[#1A1410]/10 rounded-2xl p-3.5">
+                  <p className="font-['Bricolage_Grotesque'] text-lg sm:text-xl font-black text-[#1A1410] tabular-nums">
+                    {stitchTheme.ratingLabel}
+                  </p>
+                  <p className="text-[11px] font-bold text-[#1A1410]/65">{stitchTheme.reviewsLabel}</p>
+                </div>
+                <div className="bg-[#F6F2E9] border border-[#1A1410]/10 rounded-2xl p-3.5">
+                  <p className="font-['Bricolage_Grotesque'] text-lg sm:text-xl font-black text-[#C4532D] tabular-nums">
+                    24h
+                  </p>
+                  <p className="text-[11px] font-bold text-[#1A1410]/65">Kerala Express</p>
+                </div>
+              </div>
+
+              {/* Subcategory Jump Pills */}
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <a
+                  href="#catalog-grid"
+                  onClick={() => setSearchQuery('')}
+                  className="px-4 py-2 rounded-full bg-[#1F5C3A] hover:bg-[#153E27] text-[#F6F2E9] text-xs font-bold transition-colors"
+                >
+                  Explore All →
+                </a>
+                {stitchTheme.subPills.map((pill) => (
+                  <button
+                    key={pill.label}
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery(pill.query);
+                      document.getElementById('catalog-grid')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="px-3.5 py-2 rounded-full bg-[#F6F2E9] hover:bg-[#F4A62A] text-[#1A1410] border border-[#1A1410]/12 text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    {pill.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
-              <div className="px-4 py-2.5 rounded-2xl bg-[#153E27] border border-white/15 text-right">
-                <span className="text-[10px] uppercase tracking-wider text-[#D5E6B5] block font-bold">
-                  Available Now
-                </span>
-                <span className="text-lg font-black text-[#F4A62A]">
-                  {filteredProducts.length} Finds
-                </span>
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl overflow-hidden border border-[#1A1410]/12 shadow-md bg-[#F6F2E9] aspect-[4/3]">
+                <img
+                  src={stitchTheme.bannerImage}
+                  alt={stitchTheme.headline}
+                  className="w-full h-full object-cover"
+                />
               </div>
             </div>
           </div>
@@ -412,40 +665,8 @@ export default function CategoryPage() {
         <BazaarTileStrip />
       </section>
 
-      {/* Six Moods Quick Switcher Strip */}
-      <div className="bg-white border-b border-[#1A1410]/10 sticky top-[58px] sm:top-[64px] z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <Link
-            href="/category/all"
-            className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
-              slug === 'all'
-                ? 'bg-[#1F5C3A] text-[#F6F2E9]'
-                : 'bg-[#F6F2E9] text-[#1A1410] hover:bg-[#F4A62A]/30'
-            }`}
-          >
-            All Moods
-          </Link>
-          {sixMoods.map((cat) => {
-            const isActive = cat.slug === slug;
-            return (
-              <Link
-                key={cat.id}
-                href={`/category/${cat.slug}`}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
-                  isActive
-                    ? 'bg-[#1F5C3A] text-[#F6F2E9]'
-                    : 'bg-[#F6F2E9] text-[#1A1410] hover:bg-[#F4A62A]/30'
-                }`}
-              >
-                {lang === 'ml' ? cat.nameMl : cat.name}
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-
       {/* Main E-Commerce Layout: Filter Sidebar + Product Grid */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <main id="catalog-grid" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Desktop Left Filter Sidebar */}
           <aside className="hidden lg:block lg:col-span-3">
