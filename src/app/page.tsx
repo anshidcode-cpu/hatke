@@ -206,11 +206,14 @@ export default function HomePage() {
         ref={navbarRef}
         cart={cart}
         wishlist={wishlist}
+        products={products}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenWishlist={() => setIsWishlistOpen(true)}
+        onSelectProduct={(p) => setSelectedProduct(p)}
         onSearch={setSearchQuery}
         lang={lang}
         onToggleLang={() => setLang(lang === 'en' ? 'ml' : 'en')}
+        initialVisible={Boolean(selectedProduct)}
       />
 
       <main className="flex-1 relative">

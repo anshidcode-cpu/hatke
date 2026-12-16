@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import { Product } from '@/lib/types';
-import HatkeLogo from '@/components/HatkeLogo';
 import {
   X,
   Star,
@@ -91,14 +90,19 @@ export default function ProductDetailModal({
 
   return (
     <div
-      className={`fixed inset-0 z-50 overflow-y-auto ${pageBgClass} flex flex-col justify-between pb-24 animate-fadeIn font-hatke-body`}
+      className={`fixed inset-0 z-40 overflow-y-auto pt-16 sm:pt-[72px] ${pageBgClass} flex flex-col justify-between pb-24 animate-fadeIn font-hatke-body`}
     >
-      {/* Top Sticky Spotlight Navigation Bar */}
-      <header className={`w-full border-b ${headerBorderClass} backdrop-blur-md sticky top-0 z-40`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <HatkeLogo variant="icon" size="sm" />
-            <HatkeLogo variant="wordmark" theme={isGreen ? 'dark' : 'light'} size="sm" />
+      {/* Compact Spotlight Sub-Header (Below Main Navbar) */}
+      <div className={`w-full border-b ${headerBorderClass} backdrop-blur-md sticky top-0 z-30`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-3 py-1 rounded-full bg-white text-[#1A1410] hover:bg-[#1A1410] hover:text-[#F6F2E9] border border-[#1A1410]/15 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
+            >
+              <span>← Back</span>
+            </button>
             <span
               className={`hidden sm:inline-block text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
                 isGreen
@@ -145,14 +149,14 @@ export default function ProductDetailModal({
             <button
               type="button"
               onClick={onClose}
-              className="w-9 h-9 rounded-full bg-white text-[#1A1410] hover:bg-[#1A1410] hover:text-[#F6F2E9] border border-[#1A1410]/15 flex items-center justify-center transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-full bg-white text-[#1A1410] hover:bg-[#1A1410] hover:text-[#F6F2E9] border border-[#1A1410]/15 flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Close product spotlight"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
         </div>
-      </header>
+      </div>
 
       {/* Main 3-Column Stitch Product Spotlight */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
