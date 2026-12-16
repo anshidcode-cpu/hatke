@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import Navbar from '@/components/Navbar';
@@ -215,7 +215,7 @@ const STITCH_CATEGORY_THEMES: Record<string, StitchCategoryTheme> = {
   },
 };
 
-export default function CategoryPage() {
+function CategoryPageContent() {
   const params = useParams<{ slug: string }>();
   const slug = (params?.slug || 'all').toString();
 
@@ -946,5 +946,19 @@ export default function CategoryPage() {
         lang={lang}
       />
     </div>
+  );
+}
+
+export default function CategoryPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#F6F2E9] flex items-center justify-center text-[#1F5C3A] font-bold text-sm">
+          Loading Hatke Bazaar...
+        </div>
+      }
+    >
+      <CategoryPageContent />
+    </Suspense>
   );
 }
