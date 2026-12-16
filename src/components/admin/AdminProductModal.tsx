@@ -73,14 +73,25 @@ export default function AdminProductModal({
 
   const handleSubmit = async (status: 'published' | 'draft') => {
     setIsSubmitting(true);
+    const categorySlugMap: Record<string, string> = {
+      Kitchen: 'kitchen',
+      Tech: 'tech',
+      Kids: 'kids',
+      Home: 'home',
+      Stationery: 'stationery',
+      'Personal Care': 'personal-care',
+    };
     try {
       await onSave({
         id: editingProduct?.id,
         name,
         nameMl,
         category,
+        categorySlug: categorySlugMap[category] || category.toLowerCase().replace(/\s+/g, '-'),
         price: Number(price),
         originalPrice: Number(originalPrice),
+        costPrice: Number(costPrice),
+        discountPercent,
         stock: Number(stock),
         image,
         badge: badge as any,
@@ -163,8 +174,8 @@ export default function AdminProductModal({
                 <option value="Tech">Tech & Gadgets (ടെക്)</option>
                 <option value="Kids">Kids & Toys (കുട്ടികൾ)</option>
                 <option value="Home">Home & Living (വീട്)</option>
-                <option value="Apparel">Apparel & Desi Wear (വസ്ത്രങ്ങൾ)</option>
                 <option value="Stationery">Stationery & Office (സ്റ്റേഷനറി)</option>
+                <option value="Personal Care">Personal Care & Beauty (വ്യക്തിഗതം)</option>
               </select>
             </div>
 
@@ -176,10 +187,10 @@ export default function AdminProductModal({
                 className="w-full bg-[#fff8f5] border border-[#c0c9bf] rounded-xl px-3 py-2 text-xs font-semibold focus:border-[#1f5c3a] focus:outline-none"
               >
                 <option value="New find">New find</option>
-                <option value="Only at Hatke">Only at Hatke</option>
-                <option value="Viral on reels">Viral on reels</option>
-                <option value="Kerala Special">Kerala Special</option>
-                <option value="Vishu Special">Vishu Special</option>
+                <option value="Thoda sale">Thoda sale</option>
+                <option value="Gift ready">Gift ready</option>
+                <option value="Desi find">Desi find</option>
+                <option value="Best seller">Best seller</option>
               </select>
             </div>
 

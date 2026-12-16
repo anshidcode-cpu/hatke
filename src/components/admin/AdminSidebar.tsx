@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import HatkeLogo from '@/components/HatkeLogo';
 import {
   LayoutDashboard,
   Package,
@@ -125,18 +126,12 @@ export default function AdminSidebar({
               title="Return to Hatke Storefront"
             >
               <div className="flex items-center gap-2">
-                <span className="font-['Bricolage_Grotesque'] text-3xl font-extrabold tracking-tight text-[#fff8f5]">
-                  Hat
-                  <span className="inline-block transform rotate-[9deg] text-[#feae32] transition-transform group-hover:rotate-[18deg]">
-                    k
-                  </span>
-                  e
-                </span>
-                <span className="bg-[#feae32] text-[#211a16] text-[10px] font-['Bricolage_Grotesque'] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-[1px_1px_0px_#211a16]">
-                  Admin Hub
+                <HatkeLogo variant="full" theme="dark" size="sm" />
+                <span className="bg-[#F4A62A] text-[#1A1410] text-[10px] font-['Bricolage_Grotesque'] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">
+                  Admin
                 </span>
               </div>
-              <p className="font-['Baloo_Chettan_2'] text-xs text-[#94d2a7] mt-0.5 leading-snug">
+              <p className="font-['Baloo_Chettan_2'] text-xs text-[#D5E6B5] mt-1 leading-snug">
                 Thoda sale, poora hatke! • കേരള ബസാർ
               </p>
             </Link>

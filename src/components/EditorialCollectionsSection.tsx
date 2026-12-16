@@ -34,6 +34,7 @@ export default function EditorialCollectionsSection({
   const bestSellersRef = useRef<HTMLDivElement>(null);
 
   const [addedId, setAddedId] = useState<string | null>(null);
+  const [selectedGridCategory, setSelectedGridCategory] = useState<string>('all');
 
   const scrollCarousel = (ref: React.RefObject<HTMLDivElement | null>, dir: 'left' | 'right') => {
     if (!ref.current) return;
@@ -339,6 +340,174 @@ export default function EditorialCollectionsSection({
                 </button>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* 4. Meesho-Style "For You" Full Catalog Grid (Category Filter + Dense Product Cards) */}
+        <div className="pt-6 border-t border-[#1A1410]/10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#1F5C3A] block">
+                {lang === 'ml' ? 'നിങ്ങൾക്കായി' : 'PRODUCTS FOR YOU'}
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-editorial-serif font-bold text-[#1A1410]">
+                {lang === 'ml' ? 'ദൈനംദിന ബസാർ ശേഖരം' : 'Everyday Bazaar Catalog'}
+              </h3>
+            </div>
+
+            {/* Category Filter Pills */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+              {[
+                { slug: 'all', label: 'All' },
+                { slug: 'kitchen', label: 'Kitchen' },
+                { slug: 'tech', label: 'Tech' },
+                { slug: 'kids', label: 'Kids' },
+                { slug: 'home', label: 'Home' },
+                { slug: 'stationery', label: 'Stationery' },
+                { slug: 'personal-care', label: 'Personal Care' },
+              ].map((tab) => {
+                const isActive = selectedGridCategory === tab.slug;
+                return (
+                  <button
+                    key={tab.slug}
+                    type="button"
+                    onClick={() => {
+                      setSelectedGridCategory(tab.slug);
+                      onFilterCategory(tab.slug);
+                    }}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-[#1F5C3A] text-[#F6F2E9] border-[#1F5C3A]'
+                        : 'bg-white text-[#1A1410] border-[#1A1410]/15 hover:border-[#1F5C3A]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+            {products
+              .filter((p) => {
+                if (selectedGridCategory === 'all') return true;
+                const catLower = p.category.toLowerCase();
+                if (selectedGridCategory === 'kitchen') {
+                  return p.categorySlug === 'kitchen' || p.categorySlug === 'kitchen-cookware' || catLower.includes('kitchen');
+                }
+                if (selectedGridCategory === 'tech') {
+                  return p.categorySlug === 'tech' || p.categorySlug === 'cyber-audio' || p.categorySlug === 'computing-workspace' || catLower.includes('tech') || catLower.includes('audio');
+                }
+                if (selectedGridCategory === 'kids') {
+                  return p.categorySlug === 'kids' || p.categorySlug === 'kids-nursery' || catLower.includes('kids');
+                }
+                if (selectedGridCategory === 'home') {
+                  return p.categorySlug === 'home' || p.categorySlug === 'home-appliances' || p.categorySlug === 'ambient-living' || catLower.includes('home');
+                }
+                return p.categorySlug === selectedGridCategory || catLower.includes(selectedGridCategory.replace('-', ' '));
+              })
+              .map((p) => {
+                const isWish = wishlist.includes(p.id);
+                const isAdded = addedId === p.id;
+                return (
+                  <div
+                    key={`bazaar-${p.id}`}
+                    onClick={() => onSelectProduct(p)}
+                    className="group bg-white rounded-2xl border border-[#1A1410]/10 hover:border-[#1F5C3A]/50 shadow-xs hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col cursor-pointer"
+                  >
+                    <div className="relative aspect-[4/5] bg-[#F6F2E9]/60 p-4 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={p.image}
+                        alt={p.name}
+                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                      {p.discountPercent ? (
+                        <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-[#F4A62A] text-[#1A1410] text-[10px] font-black -rotate-6">
+                          -{p.discountPercent}%
+                        </span>
+                      ) : (
+                        <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-[#1F5C3A] text-[#F6F2E9] text-[10px] font-bold -rotate-6">
+                          {p.badge || 'Desi find'}
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleWishlist(p.id);
+                        }}
+                        className={`absolute top-3 right-3 w-8 h-8 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
+                          isWish
+                            ? 'bg-[#1F5C3A] text-[#F4A62A] border-[#1F5C3A]'
+                            : 'bg-white/95 text-[#1A1410] border-[#1A1410]/15 hover:bg-[#F4A62A]'
+                        }`}
+                        aria-label="Toggle wishlist"
+                      >
+                        <Heart className={`w-3.5 h-3.5 ${isWish ? 'fill-current' : ''}`} />
+                      </button>
+                    </div>
+
+                    <div className="p-3.5 flex-1 flex flex-col justify-between gap-2">
+                      <div>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#1F5C3A] block">
+                          {p.category}
+                        </span>
+                        <h4 className="text-xs sm:text-sm font-bold text-[#1A1410] line-clamp-2 leading-snug mt-0.5">
+                          {lang === 'ml' && p.nameMl ? p.nameMl : p.name}
+                        </h4>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <div className="flex items-baseline gap-1.5 flex-wrap">
+                          <span className="text-sm sm:text-base font-black text-[#1A1410]">
+                            ₹{p.price.toLocaleString('en-IN')}
+                          </span>
+                          {p.originalPrice && (
+                            <span className="text-[11px] text-[#1A1410]/45 line-through">
+                              ₹{p.originalPrice.toLocaleString('en-IN')}
+                            </span>
+                          )}
+                          {p.discountPercent ? (
+                            <span className="text-[10px] font-bold text-[#1F5C3A]">
+                              {p.discountPercent}% off
+                            </span>
+                          ) : null}
+                        </div>
+
+                        <div className="flex items-center justify-between text-[10px]">
+                          <span className="px-2 py-0.5 rounded-full bg-[#F6F2E9] text-[#1A1410]/75 font-bold">
+                            Free Delivery
+                          </span>
+                          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#1F5C3A] text-[#F6F2E9] font-bold">
+                            {p.rating}
+                            <Star className="w-2.5 h-2.5 fill-[#F4A62A] text-[#F4A62A]" />
+                          </span>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={(e) => handleQuickAdd(e, p)}
+                          className="w-full py-2 rounded-xl bg-[#1A1410] hover:bg-[#1F5C3A] text-[#F6F2E9] text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                        >
+                          {isAdded ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 text-[#F4A62A]" />
+                              <span>Added!</span>
+                            </>
+                          ) : (
+                            <>
+                              <Plus className="w-3.5 h-3.5 text-[#F4A62A]" />
+                              <span>Add to Potli</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
           </div>
         </div>
       </section>
