@@ -281,6 +281,8 @@ export default function HomePage() {
       {/* Product Detail Modal */}
       <ProductDetailModal
         product={selectedProduct}
+        allProducts={products}
+        onSelectProduct={(p) => setSelectedProduct(p)}
         onClose={() => setSelectedProduct(null)}
         onAddToCart={(p, q) => handleAddToCart(p, q)}
         onBuyNow={(p, q) => handleBuyNow(p, q)}

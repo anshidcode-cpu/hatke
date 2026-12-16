@@ -870,6 +870,8 @@ function CategoryPageContent() {
 
       <ProductDetailModal
         product={selectedProduct}
+        allProducts={products}
+        onSelectProduct={(p) => setSelectedProduct(p)}
         onClose={() => setSelectedProduct(null)}
         onAddToCart={(p, q) => handleAddToCart(p, q)}
         onBuyNow={(p, q) => {
