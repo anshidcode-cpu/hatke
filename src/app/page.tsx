@@ -200,20 +200,17 @@ export default function HomePage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#F6F2E9] text-[#1A1410] flex flex-col font-hatke-body">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#111827] flex flex-col font-hatke-body">
       {/* Top Navigation Bar */}
       <Navbar
         ref={navbarRef}
         cart={cart}
         wishlist={wishlist}
-        products={products}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenWishlist={() => setIsWishlistOpen(true)}
-        onSelectProduct={(p) => setSelectedProduct(p)}
         onSearch={setSearchQuery}
         lang={lang}
         onToggleLang={() => setLang(lang === 'en' ? 'ml' : 'en')}
-        initialVisible={Boolean(selectedProduct)}
       />
 
       <main className="flex-1 relative">
@@ -221,7 +218,7 @@ export default function HomePage() {
         <HeroSection lang={lang} onProgressUpdate={handleHeroProgressUpdate} />
 
         {/* 2. Store Content in Clean Editorial Theme */}
-        <div id="store-content" className="relative z-10 bg-[#F6F2E9]">
+        <div id="store-content" className="relative z-10 bg-[#FAF9F6]">
           {/* Editorial Six Moods Archways + Fanned Tilted Cards */}
           <ScrollReveal>
             <EditorialMoodsSection
@@ -284,8 +281,6 @@ export default function HomePage() {
       {/* Product Detail Modal */}
       <ProductDetailModal
         product={selectedProduct}
-        allProducts={products}
-        onSelectProduct={(p) => setSelectedProduct(p)}
         onClose={() => setSelectedProduct(null)}
         onAddToCart={(p, q) => handleAddToCart(p, q)}
         onBuyNow={(p, q) => handleBuyNow(p, q)}

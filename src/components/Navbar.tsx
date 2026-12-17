@@ -16,7 +16,6 @@ import {
   Star,
 } from 'lucide-react';
 import { CartItem, Product } from '@/lib/types';
-import HatkeLogo from '@/components/HatkeLogo';
 
 interface NavbarProps {
   cart: CartItem[];
@@ -141,20 +140,27 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
         <a
           href="#top"
           onClick={scrollToTop}
-          className="flex items-center gap-2.5 group cursor-pointer shrink-0"
+          className="flex items-center gap-2 sm:gap-2.5 group cursor-pointer shrink-0"
         >
-          <HatkeLogo variant="icon" size="md" />
+          {/* Logo Badge: Yellow square with Green tilted 'k' */}
+          <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#FACC15] border-2 border-[#111827] shadow-[2.5px_2.5px_0px_#111827] p-1 flex items-center justify-center group-hover:translate-x-[1px] group-hover:translate-y-[1px] group-hover:shadow-[1.5px_1.5px_0px_#111827] transition-all">
+            <span className="font-hatke-title text-2xl font-black text-[#1F5C3A] inline-block hatke-k-tilt">
+              k
+            </span>
+          </div>
 
           <div className="flex flex-col">
-            <div className="flex items-center gap-2">
-              <HatkeLogo variant="wordmark" theme="light" size="md" />
-              <span className="text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-[#F4A62A] border border-[#1A1410]/20 text-[#1A1410]">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <span className="text-2xl sm:text-3xl font-black tracking-tight text-[#111827] font-hatke-title lowercase">
+                Hat<span className="hatke-k-tilt text-[#1F5C3A]">k</span>e
+              </span>
+              <span className="text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-[#FACC15] border-2 border-[#111827] shadow-[1.5px_1.5px_0px_#111827] text-[#111827]">
                 Desi Mart
               </span>
             </div>
-            {/* Tagline: Everyday finds. A little different. */}
-            <span className="text-[10px] text-[#1F5C3A] font-bold tracking-wide">
-              {lang === 'ml' ? 'ഇന്ത്യൻ ദേശി മാർട്ട്' : 'Everyday finds. A little different.'}
+            {/* Tagline: Indian Desi Mart */}
+            <span className="text-[10px] text-[#1F5C3A] font-black tracking-wider font-mono">
+              {lang === 'ml' ? 'ഇന്ത്യൻ ദേശി മാർട്ട്' : 'AUTHENTIC INDIAN DESI MART'}
             </span>
           </div>
         </a>
@@ -166,20 +172,20 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
         >
           <form
             onSubmit={handleSearchSubmit}
-            className="relative flex items-center bg-[#F6F2E9]/60 border border-[#1A1410]/20 rounded-full px-3.5 py-1.5 focus-within:bg-white focus-within:border-[#1F5C3A] focus-within:shadow-xs transition-all"
+            className="relative flex items-center bg-[#FFFFFF] border-2 border-[#111827] rounded-full shadow-[2.5px_2.5px_0px_#111827] px-3.5 py-1.5 focus-within:shadow-[3.5px_3.5px_0px_#111827] transition-all"
           >
             <Search className="w-4 h-4 text-[#1F5C3A] mr-2 shrink-0" />
             <input
               type="text"
               placeholder={
                 lang === 'ml'
-                  ? 'ഹട്കെ ഉൽപ്പന്നങ്ങൾ തിരയുക...'
-                  : 'Search thoda hatke finds...'
+                  ? 'ഉൽപ്പന്നങ്ങൾ, സുഗന്ധവ്യഞ്ജനങ്ങൾ, കരകൗശലം തിരയുക...'
+                  : 'Search spices, craft stamps, terracotta, brass...'
               }
               value={searchValue}
               onChange={handleSearchChange}
               onFocus={() => setIsSearchFocused(true)}
-              className="bg-transparent border-none text-xs sm:text-sm text-[#1A1410] font-semibold focus:outline-none w-full placeholder:text-[#1A1410]/45 placeholder:font-medium"
+              className="bg-transparent border-none text-xs sm:text-sm text-[#111827] font-bold focus:outline-none w-full placeholder:text-[#111827]/45 placeholder:font-medium"
             />
             {searchValue && (
               <button

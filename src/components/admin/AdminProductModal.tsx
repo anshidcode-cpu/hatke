@@ -25,7 +25,6 @@ export default function AdminProductModal({
   const [stock, setStock] = useState(25);
   const [image, setImage] = useState('/products/cookware.jpg');
   const [badge, setBadge] = useState<string>('New find');
-  const [tileColor, setTileColor] = useState<'mango' | 'coconut' | 'leaf'>('mango');
   const [description, setDescription] = useState('');
   const [descriptionMl, setDescriptionMl] = useState('');
   const [tags, setTags] = useState('Kerala, Desi, Clever');
@@ -43,7 +42,6 @@ export default function AdminProductModal({
       setStock(editingProduct.stock || 25);
       setImage(editingProduct.image || '/products/cookware.jpg');
       setBadge(editingProduct.badge || 'New find');
-      setTileColor(editingProduct.tileColor || 'mango');
       setDescription(editingProduct.description || '');
       setDescriptionMl(editingProduct.descriptionMl || '');
       setTags(Array.isArray(editingProduct.tags) ? editingProduct.tags.join(', ') : 'Kerala, Desi');
@@ -59,7 +57,6 @@ export default function AdminProductModal({
       setStock(30);
       setImage('/products/cookware.jpg');
       setBadge('New find');
-      setTileColor('mango');
       setDescription('');
       setDescriptionMl('');
       setTags('Kerala, Desi, Everyday');
@@ -76,29 +73,17 @@ export default function AdminProductModal({
 
   const handleSubmit = async (status: 'published' | 'draft') => {
     setIsSubmitting(true);
-    const categorySlugMap: Record<string, string> = {
-      Kitchen: 'kitchen',
-      Tech: 'tech',
-      Kids: 'kids',
-      Home: 'home',
-      Stationery: 'stationery',
-      'Personal Care': 'personal-care',
-    };
     try {
       await onSave({
         id: editingProduct?.id,
         name,
         nameMl,
         category,
-        categorySlug: categorySlugMap[category] || category.toLowerCase().replace(/\s+/g, '-'),
         price: Number(price),
         originalPrice: Number(originalPrice),
-        costPrice: Number(costPrice),
-        discountPercent,
         stock: Number(stock),
         image,
         badge: badge as any,
-        tileColor,
         description,
         descriptionMl,
         tags: tags.split(',').map((t) => t.trim()),
@@ -178,8 +163,8 @@ export default function AdminProductModal({
                 <option value="Tech">Tech & Gadgets (ടെക്)</option>
                 <option value="Kids">Kids & Toys (കുട്ടികൾ)</option>
                 <option value="Home">Home & Living (വീട്)</option>
+                <option value="Apparel">Apparel & Desi Wear (വസ്ത്രങ്ങൾ)</option>
                 <option value="Stationery">Stationery & Office (സ്റ്റേഷനറി)</option>
-                <option value="Personal Care">Personal Care & Beauty (വ്യക്തിഗതം)</option>
               </select>
             </div>
 
@@ -191,10 +176,10 @@ export default function AdminProductModal({
                 className="w-full bg-[#fff8f5] border border-[#c0c9bf] rounded-xl px-3 py-2 text-xs font-semibold focus:border-[#1f5c3a] focus:outline-none"
               >
                 <option value="New find">New find</option>
-                <option value="Thoda sale">Thoda sale</option>
-                <option value="Gift ready">Gift ready</option>
-                <option value="Desi find">Desi find</option>
-                <option value="Best seller">Best seller</option>
+                <option value="Only at Hatke">Only at Hatke</option>
+                <option value="Viral on reels">Viral on reels</option>
+                <option value="Kerala Special">Kerala Special</option>
+                <option value="Vishu Special">Vishu Special</option>
               </select>
             </div>
 
@@ -207,34 +192,6 @@ export default function AdminProductModal({
                 onChange={(e) => setStock(Number(e.target.value))}
                 className="w-full bg-[#fff8f5] border border-[#c0c9bf] rounded-xl px-3 py-2 text-xs focus:border-[#1f5c3a] focus:outline-none font-bold"
               />
-            </div>
-          </div>
-
-          {/* Spotlight Background Color Selector (Admin Only) */}
-          <div className="p-3.5 rounded-2xl bg-[#F6F2E9] border border-[#1A1410]/12">
-            <label className="block text-xs font-bold text-[#1A1410] mb-2">
-              Product Spotlight Background Color
-            </label>
-            <div className="grid grid-cols-3 gap-2.5">
-              {[
-                { id: 'mango' as const, label: 'Mango Yellow', swatch: 'bg-[#F4A62A]', text: 'text-[#1A1410]' },
-                { id: 'coconut' as const, label: 'Pure White', swatch: 'bg-[#FFFFFF]', text: 'text-[#1A1410]' },
-                { id: 'leaf' as const, label: 'Vazhayila Green', swatch: 'bg-[#1F5C3A]', text: 'text-[#F6F2E9]' },
-              ].map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setTileColor(opt.id)}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-xs font-bold transition-all cursor-pointer ${
-                    tileColor === opt.id
-                      ? 'border-[#1A1410] bg-white shadow-xs'
-                      : 'border-transparent bg-white/60 hover:bg-white'
-                  }`}
-                >
-                  <span className={`w-4 h-4 rounded-full border border-[#1A1410]/20 shrink-0 ${opt.swatch}`} />
-                  <span className="truncate text-[#1A1410]">{opt.label}</span>
-                </button>
-              ))}
             </div>
           </div>
 
