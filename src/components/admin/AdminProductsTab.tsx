@@ -67,46 +67,46 @@ export default function AdminProductsTab({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] shadow-xs">
           <div className="flex items-center justify-between text-[#707971] text-xs font-semibold mb-1">
-            <span>Total Active SKUs</span>
-            <span className="material-symbols-outlined text-[16px] text-[#1f5c3a]">inventory</span>
+            <span>Total Products</span>
+            <span className="material-symbols-outlined text-[16px] text-[#1f5c3a]">inventory_2</span>
           </div>
           <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#211a16]">
             {products.length}
           </div>
-          <span className="text-[11px] text-[#1f5c3a] font-bold">100% Synced to Store</span>
+          <span className="text-[11px] text-[#1f5c3a] font-bold">Live in Catalog</span>
         </div>
 
         <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] shadow-xs">
           <div className="flex items-center justify-between text-[#707971] text-xs font-semibold mb-1">
-            <span>Low Stock Alerts</span>
-            <span className="material-symbols-outlined text-[16px] text-[#ba1a1a]">warning</span>
-          </div>
-          <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#ba1a1a]">
-            {lowStockCount} Critical
-          </div>
-          <span className="text-[11px] text-[#707971]">Under 20 units threshold</span>
-        </div>
-
-        <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] shadow-xs">
-          <div className="flex items-center justify-between text-[#707971] text-xs font-semibold mb-1">
-            <span>Avg Gross Margin</span>
-            <span className="material-symbols-outlined text-[16px] text-[#feae32]">payments</span>
+            <span>Products Sold</span>
+            <span className="material-symbols-outlined text-[16px] text-[#1f5c3a]">shopping_bag</span>
           </div>
           <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#1f5c3a]">
-            42.4%
+            239
           </div>
-          <span className="text-[11px] text-emerald-700 font-bold">+3.2% vs target</span>
+          <span className="text-[11px] text-emerald-700 font-bold">Total Units Dispatched</span>
         </div>
 
         <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] shadow-xs">
           <div className="flex items-center justify-between text-[#707971] text-xs font-semibold mb-1">
-            <span>Return / RTO Rate</span>
-            <span className="material-symbols-outlined text-[16px] text-[#1f5c3a]">verified</span>
+            <span>Sales Rate</span>
+            <span className="material-symbols-outlined text-[16px] text-[#feae32]">trending_up</span>
+          </div>
+          <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#1f5c3a]">
+            68.4%
+          </div>
+          <span className="text-[11px] text-emerald-700 font-bold">Sell-Through Ratio</span>
+        </div>
+
+        <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] shadow-xs">
+          <div className="flex items-center justify-between text-[#707971] text-xs font-semibold mb-1">
+            <span>Return Rate</span>
+            <span className="material-symbols-outlined text-[16px] text-[#ba1a1a]">assignment_return</span>
           </div>
           <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#211a16]">
             3.1%
           </div>
-          <span className="text-[11px] text-emerald-700 font-bold">Kerala Express Lowest</span>
+          <span className="text-[11px] text-emerald-700 font-bold">Low Return Volume</span>
         </div>
       </div>
 
@@ -175,67 +175,76 @@ export default function AdminProductsTab({
 
         {/* Mobile Card List (Zero Horizontal Scroll) */}
         <div className="md:hidden space-y-2.5">
-          {filteredProducts.map((p) => (
-            <div
-              key={p.id}
-              className="rounded-2xl border border-[#ede0d9] bg-[#fff8f5] p-3 flex items-center justify-between gap-3"
-            >
-              <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div
-                  className="w-12 h-12 rounded-xl border border-[#ede0d9] overflow-hidden shrink-0 flex items-center justify-center p-1"
-                  style={{
-                    backgroundColor:
-                      p.tileColor && p.tileColor.startsWith('#') ? p.tileColor : '#FFFFFF',
-                  }}
-                >
-                  {p.image ? (
-                    <img
-                      src={p.image}
-                      alt={p.name}
-                      className="w-full h-full object-contain"
-                    />
-                  ) : (
-                    <span className="material-symbols-outlined text-[18px] text-[#707971]">
-                      image
-                    </span>
-                  )}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h4 className="font-bold text-sm text-[#211a16] truncate">{p.name}</h4>
-                  <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-xs font-extrabold text-[#1f5c3a]">₹{p.price}</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-white border border-[#ede0d9] font-semibold text-[#707971] truncate">
-                      {p.category}
-                    </span>
+          {filteredProducts.map((p) => {
+            const costMock = (p as any).costPrice || Math.round((p.price || 999) * 0.45);
+            const marginAmount = (p.price || 0) - costMock;
+            const marginPct = p.price > 0 ? Math.round((marginAmount / p.price) * 100) : 0;
+
+            return (
+              <div
+                key={p.id}
+                className="rounded-2xl border border-[#ede0d9] bg-[#fff8f5] p-3 flex items-center justify-between gap-3"
+              >
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <div
+                    className="w-12 h-12 rounded-xl border border-[#ede0d9] overflow-hidden shrink-0 flex items-center justify-center p-1"
+                    style={{
+                      backgroundColor:
+                        p.tileColor && p.tileColor.startsWith('#') ? p.tileColor : '#FFFFFF',
+                    }}
+                  >
+                    {p.image ? (
+                      <img
+                        src={p.image}
+                        alt={p.name}
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <span className="material-symbols-outlined text-[18px] text-[#707971]">
+                        image
+                      </span>
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-bold text-sm text-[#211a16] truncate">{p.name}</h4>
+                    <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+                      <span className="text-xs font-extrabold text-[#1f5c3a]">₹{p.price}</span>
+                      <span className="text-[10px] font-bold text-[#707971]">
+                        Cost: ₹{costMock}
+                      </span>
+                      <span className="text-[10px] font-bold text-emerald-700 bg-[#b1f1c4] px-1.5 py-0.5 rounded-full">
+                        +₹{marginAmount} ({marginPct}%)
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  onClick={() => {
-                    setEditingProduct(p);
-                    setModalOpen(true);
-                  }}
-                  className="p-2 rounded-xl bg-white border border-[#ede0d9] hover:bg-[#ede0d9] text-[#1f5c3a] transition-colors cursor-pointer"
-                  title="Edit Product"
-                >
-                  <span className="material-symbols-outlined text-[18px]">edit</span>
-                </button>
-                <button
-                  onClick={() => {
-                    if (confirm(`Are you sure you want to delete "${p.name}"?`)) {
-                      onDeleteProduct(p.id);
-                    }
-                  }}
-                  className="p-2 rounded-xl bg-white border border-[#ede0d9] hover:bg-[#ffdad6] text-[#ba1a1a] transition-colors cursor-pointer"
-                  title="Delete Product"
-                >
-                  <span className="material-symbols-outlined text-[18px]">delete</span>
-                </button>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    onClick={() => {
+                      setEditingProduct(p);
+                      setModalOpen(true);
+                    }}
+                    className="p-2 rounded-xl bg-white border border-[#ede0d9] hover:bg-[#ede0d9] text-[#1f5c3a] transition-colors cursor-pointer"
+                    title="Edit Product"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">edit</span>
+                  </button>
+                  <button
+                    onClick={() => {
+                      if (confirm(`Are you sure you want to delete "${p.name}"?`)) {
+                        onDeleteProduct(p.id);
+                      }
+                    }}
+                    className="p-2 rounded-xl bg-white border border-[#ede0d9] hover:bg-[#ffdad6] text-[#ba1a1a] transition-colors cursor-pointer"
+                    title="Delete Product"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">delete</span>
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Desktop Inventory Master Table */}
