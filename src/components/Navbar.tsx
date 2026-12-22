@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useEffect, forwardRef } from 'react';
+import React, { useState, useRef, useEffect, forwardRef, useImperativeHandle } from 'react';
 import Link from 'next/link';
 import {
   ShoppingBag,
@@ -14,6 +14,10 @@ import {
   User,
   Heart,
   Star,
+  Home,
+  Package,
+  ShoppingCart,
+  Wallet,
 } from 'lucide-react';
 import { CartItem, Product } from '@/lib/types';
 
@@ -49,6 +53,30 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const searchContainerRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const bottomNavRef = useRef<HTMLElement>(null);
+
+  useImperativeHandle(ref, () => headerRef.current as HTMLElement);
+
+  // Sync mobile bottom nav visibility with header opacity/pointerEvents controlled by parent scroll
+  useEffect(() => {
+    const header = headerRef.current;
+    const bottomNav = bottomNavRef.current;
+    if (!header || !bottomNav) return;
+
+    const syncVisibility = () => {
+      const op = header.style.opacity || '0';
+      const pe = header.style.pointerEvents || 'none';
+      bottomNav.style.opacity = op;
+      bottomNav.style.pointerEvents = pe;
+      bottomNav.style.transform = Number(op) > 0.05 ? 'translateY(0px)' : 'translateY(100%)';
+    };
+
+    syncVisibility();
+    const observer = new MutationObserver(syncVisibility);
+    observer.observe(header, { attributes: true, attributeFilter: ['style'] });
+    return () => observer.disconnect();
+  }, []);
 
   // Close search dropdown when clicking outside
   useEffect(() => {
@@ -124,42 +152,47 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
     : [];
 
   return (
+    <>
     <header
-      ref={ref}
+      ref={headerRef}
       id="main-top-navbar"
-      className="fixed top-0 left-0 right-0 z-50 w-full bg-transparent border-none shadow-none backdrop-blur-none select-none transition-[opacity,transform] duration-200 pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-50 w-full bg-[#FFFFFF] border-b-2 border-[#111827]/15 shadow-xs select-none transition-[opacity,transform] duration-200 pointer-events-none"
       style={{
         opacity: initialVisible ? 1 : 0,
         pointerEvents: initialVisible ? 'auto' : 'none',
         transform: initialVisible ? 'translateY(0px)' : 'translateY(-12px)',
       }}
     >
-      {/* Main Bar: 100% transparent background, NO liquid glass, NO white box */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-2 lg:gap-3 pointer-events-auto bg-transparent">
+      {/* Main Bar */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-2 lg:gap-3 pointer-events-auto">
         {/* Left: Brand Logo */}
         <a
           href="#top"
           onClick={scrollToTop}
-          className="flex items-center gap-2 sm:gap-2.5 group cursor-pointer shrink-0"
+          className="flex items-center gap-2 sm:gap-2.5 group cursor-pointer shrink-0 min-w-0"
         >
-          {/* Logo Badge: Yellow square with Green tilted 'k' */}
-          <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#FACC15] border-2 border-[#111827] shadow-[2.5px_2.5px_0px_#111827] p-1 flex items-center justify-center group-hover:translate-x-[1px] group-hover:translate-y-[1px] group-hover:shadow-[1.5px_1.5px_0px_#111827] transition-all">
-            <span className="font-hatke-title text-2xl font-black text-[#1F5C3A] inline-block hatke-k-tilt">
-              k
-            </span>
+          {/* Logo Badge: User's Hatke Cart Logo */}
+          <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-[#FAF8F0] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] sm:shadow-[2.5px_2.5px_0px_#111827] p-0.5 flex items-center justify-center overflow-hidden group-hover:translate-x-[1px] group-hover:translate-y-[1px] group-hover:shadow-[1.5px_1.5px_0px_#111827] transition-all shrink-0">
+            <img
+              src="/hatke-logo-cropped.jpg"
+              alt="Hatke Logo"
+              className="w-full h-full object-contain rounded-lg"
+            />
           </div>
 
-          <div className="flex flex-col">
+          <div className="flex flex-col min-w-0">
             <div className="flex items-center gap-1.5 sm:gap-2">
-              <span className="text-2xl sm:text-3xl font-black tracking-tight text-[#111827] font-hatke-title lowercase">
-                Hat<span className="hatke-k-tilt text-[#1F5C3A]">k</span>e
-              </span>
-              <span className="text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-[#FACC15] border-2 border-[#111827] shadow-[1.5px_1.5px_0px_#111827] text-[#111827]">
+              <img
+                src="/hatke-wordmark.png"
+                alt="Hatke"
+                className="h-6 sm:h-7 w-auto object-contain"
+              />
+              <span className="hidden sm:inline-block text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-[#FACC15] border-2 border-[#111827] shadow-[1.5px_1.5px_0px_#111827] text-[#111827]">
                 Desi Mart
               </span>
             </div>
             {/* Tagline: Indian Desi Mart */}
-            <span className="text-[10px] text-[#1F5C3A] font-black tracking-wider font-mono">
+            <span className="text-[8px] sm:text-[10px] text-[#1F5C3A] font-black tracking-wider font-mono truncate">
               {lang === 'ml' ? 'ഇന്ത്യൻ ദേശി മാർട്ട്' : 'AUTHENTIC INDIAN DESI MART'}
             </span>
           </div>
@@ -289,21 +322,12 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           )}
         </div>
 
-        {/* Right Side Buttons: Language, Account, Wishlist, Cart */}
+        {/* Right Side Buttons: Desktop shows Account, Wishlist, Cart; Mobile shows Wishlist & Menu (Cart & Account are in Bottom Nav) */}
         <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0 font-hatke-body bg-transparent">
-          {/* Language Switch Button */}
-          <button
-            onClick={onToggleLang}
-            className="px-3 py-1.5 rounded-full bg-[#FACC15] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-[#111827] text-xs font-black hover:bg-[#EAB308] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#111827] transition-all flex items-center gap-1 cursor-pointer"
-            title="Switch Language"
-          >
-            <span>{lang === 'en' ? 'മലയാളം' : 'English'}</span>
-          </button>
-
-          {/* Account Button */}
+          {/* Account Button (Desktop/Tablet) */}
           <Link
             href="/login"
-            className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#FACC15]/20 border border-transparent hover:border-[#111827] transition-all cursor-pointer group"
+            className="hidden md:flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#FACC15]/20 border border-transparent hover:border-[#111827] transition-all cursor-pointer group"
             title={lang === 'ml' ? 'അക്കൗണ്ട് / ലോഗിൻ' : 'Account / Sign In'}
           >
             <div className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-[#111827] shrink-0">
@@ -322,7 +346,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           {/* Wishlist Button */}
           <button
             onClick={onOpenWishlist}
-            className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#FACC15]/20 border border-transparent hover:border-[#111827] transition-all cursor-pointer group relative"
+            className="flex items-center gap-1.5 sm:gap-2 px-1.5 sm:px-2.5 py-1.5 rounded-xl hover:bg-[#FACC15]/20 border border-transparent hover:border-[#111827] transition-all cursor-pointer group relative"
             title={lang === 'ml' ? 'സേവ് ചെയ്ത വിഷ് ലിസ്റ്റ്' : 'Saved Wishlist'}
           >
             <div className="relative w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-[#111827] shrink-0">
@@ -347,10 +371,10 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
             </div>
           </button>
 
-          {/* Cart Button in Haldi Yellow with Green Count Badge */}
+          {/* Cart Button (Desktop/Tablet) */}
           <button
             onClick={onOpenCart}
-            className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] transition-all cursor-pointer relative group active:translate-x-[1px] active:translate-y-[1px]"
+            className="hidden md:flex items-center justify-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] transition-all cursor-pointer relative group active:translate-x-[1px] active:translate-y-[1px] shrink-0"
             title={lang === 'ml' ? 'ഷോപ്പിംഗ് കാർട്ട്' : 'Shopping Cart'}
           >
             <div className="relative w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-[#111827] shrink-0">
@@ -373,18 +397,19 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden w-10 h-10 rounded-xl bg-[#FFFFFF] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] flex items-center justify-center text-[#111827] cursor-pointer"
+            aria-label="Toggle Menu"
+            className="md:hidden w-9 h-9 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] flex items-center justify-center text-[#111827] cursor-pointer shrink-0 active:translate-x-[1px] active:translate-y-[1px] transition-all"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-5 h-5 stroke-[2.5]" /> : <Menu className="w-5 h-5 stroke-[2.5]" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Search Bar (Only shown on small screens) */}
-      <div className="md:hidden px-3 pb-2 bg-transparent pointer-events-auto">
+      {/* Mobile Search Bar + Wallet Button (Only shown on small screens) */}
+      <div className="md:hidden px-3 pb-2 bg-transparent pointer-events-auto flex items-center gap-2">
         <form
           onSubmit={handleSearchSubmit}
-          className="relative flex items-center bg-[#FFFFFF] border-2 border-[#111827] rounded-full shadow-[2px_2px_0px_#111827] px-3.5 py-1.5"
+          className="relative flex-1 flex items-center bg-[#FFFFFF] border-2 border-[#111827] rounded-full shadow-[2px_2px_0px_#111827] px-3.5 py-1.5 min-w-0"
         >
           <Search className="w-4 h-4 text-[#1F5C3A] mr-2 shrink-0" />
           <input
@@ -411,6 +436,15 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
             </button>
           )}
         </form>
+
+        <Link
+          href="/login"
+          aria-label="Wallet"
+          className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-[#111827] text-xs font-black active:translate-x-[1px] active:translate-y-[1px] transition-all"
+        >
+          <Wallet className="w-4 h-4 stroke-[2.2] text-[#1F5C3A]" />
+          <span>₹0</span>
+        </Link>
       </div>
 
       {/* Mobile Drawer Menu (Floating card when opened) */}
@@ -451,6 +485,66 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
         </div>
       )}
     </header>
+
+    {/* Mobile Bottom Navigation Bar (Reference: Home | Orders | Cart | Profile) - Hidden during Hero animation */}
+    <nav
+      ref={bottomNavRef}
+      aria-label="Mobile Navigation"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#FAF8F0] border-t border-[#111827]/15 shadow-[0_-2px_10px_rgba(0,0,0,0.06)] select-none transition-[opacity,transform] duration-200"
+      style={{
+        opacity: initialVisible ? 1 : 0,
+        pointerEvents: initialVisible ? 'auto' : 'none',
+        transform: initialVisible ? 'translateY(0px)' : 'translateY(100%)',
+      }}
+    >
+      <div className="grid grid-cols-4 divide-x divide-[#111827]/20 py-2">
+        {/* 1. Home */}
+        <a
+          href="#top"
+          onClick={scrollToTop}
+          className="flex flex-col items-center justify-center gap-0.5 text-[#1F5C3A] active:opacity-70 transition-opacity"
+        >
+          <Home className="w-5 h-5 stroke-[2]" />
+          <span className="text-[11px] font-bold tracking-tight">Home</span>
+        </a>
+
+        {/* 2. Orders */}
+        <Link
+          href="/login"
+          className="flex flex-col items-center justify-center gap-0.5 text-[#111827] hover:text-[#1F5C3A] active:opacity-70 transition-opacity"
+        >
+          <Package className="w-5 h-5 stroke-[1.8]" />
+          <span className="text-[11px] font-medium tracking-tight">Orders</span>
+        </Link>
+
+        {/* 3. Cart */}
+        <button
+          type="button"
+          onClick={onOpenCart}
+          className="flex flex-col items-center justify-center gap-0.5 text-[#111827] hover:text-[#1F5C3A] active:opacity-70 transition-opacity cursor-pointer"
+        >
+          <div className="relative">
+            <ShoppingCart className="w-5 h-5 stroke-[1.8]" />
+            {totalCartCount > 0 && (
+              <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-[#1F5C3A] text-white text-[9px] font-black flex items-center justify-center border border-[#111827]">
+                {totalCartCount}
+              </span>
+            )}
+          </div>
+          <span className="text-[11px] font-medium tracking-tight">Cart</span>
+        </button>
+
+        {/* 4. Profile */}
+        <Link
+          href="/login"
+          className="flex flex-col items-center justify-center gap-0.5 text-[#111827] hover:text-[#1F5C3A] active:opacity-70 transition-opacity"
+        >
+          <User className="w-5 h-5 stroke-[1.8]" />
+          <span className="text-[11px] font-medium tracking-tight">Profile</span>
+        </Link>
+      </div>
+    </nav>
+    </>
   );
 });
 
