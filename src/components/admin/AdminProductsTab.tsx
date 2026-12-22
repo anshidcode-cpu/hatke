@@ -173,12 +173,77 @@ export default function AdminProductsTab({
           </div>
         </div>
 
-        {/* Curated Inventory Master Table */}
-        <div className="overflow-x-auto rounded-2xl border border-[#ede0d9]">
+        {/* Mobile Card List (Zero Horizontal Scroll) */}
+        <div className="md:hidden space-y-2.5">
+          {filteredProducts.map((p) => (
+            <div
+              key={p.id}
+              className="rounded-2xl border border-[#ede0d9] bg-[#fff8f5] p-3 flex items-center justify-between gap-3"
+            >
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div
+                  className="w-12 h-12 rounded-xl border border-[#ede0d9] overflow-hidden shrink-0 flex items-center justify-center p-1"
+                  style={{
+                    backgroundColor:
+                      p.tileColor && p.tileColor.startsWith('#') ? p.tileColor : '#FFFFFF',
+                  }}
+                >
+                  {p.image ? (
+                    <img
+                      src={p.image}
+                      alt={p.name}
+                      className="w-full h-full object-contain"
+                    />
+                  ) : (
+                    <span className="material-symbols-outlined text-[18px] text-[#707971]">
+                      image
+                    </span>
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h4 className="font-bold text-sm text-[#211a16] truncate">{p.name}</h4>
+                  <div className="flex items-center gap-2 mt-0.5">
+                    <span className="text-xs font-extrabold text-[#1f5c3a]">₹{p.price}</span>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-white border border-[#ede0d9] font-semibold text-[#707971] truncate">
+                      {p.category}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  onClick={() => {
+                    setEditingProduct(p);
+                    setModalOpen(true);
+                  }}
+                  className="p-2 rounded-xl bg-white border border-[#ede0d9] hover:bg-[#ede0d9] text-[#1f5c3a] transition-colors cursor-pointer"
+                  title="Edit Product"
+                >
+                  <span className="material-symbols-outlined text-[18px]">edit</span>
+                </button>
+                <button
+                  onClick={() => {
+                    if (confirm(`Are you sure you want to delete "${p.name}"?`)) {
+                      onDeleteProduct(p.id);
+                    }
+                  }}
+                  className="p-2 rounded-xl bg-white border border-[#ede0d9] hover:bg-[#ffdad6] text-[#ba1a1a] transition-colors cursor-pointer"
+                  title="Delete Product"
+                >
+                  <span className="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Inventory Master Table */}
+        <div className="hidden md:block overflow-x-auto rounded-2xl border border-[#ede0d9]">
           <table className="w-full text-left text-xs font-['DM_Sans']">
             <thead className="bg-[#fff8f5] text-[#707971] uppercase tracking-wider font-bold text-[10px] border-b border-[#ede0d9]">
               <tr>
-                <th className="py-3 px-4">Product & Malayalam Tag</th>
+                <th className="py-3 px-4">Product</th>
                 <th className="py-3 px-4">Category</th>
                 <th className="py-3 px-4">Retail / COGS</th>
                 <th className="py-3 px-4">Live Stock</th>
@@ -218,9 +283,6 @@ export default function AdminProductsTab({
                             {p.name}
                           </span>
                           <div className="flex items-center gap-1.5 mt-0.5">
-                            <span className="font-['Baloo_Chettan_2'] text-xs text-[#1f5c3a] font-semibold">
-                              {p.nameMl || 'അടിപൊളി ചോയ്സ്'}
-                            </span>
                             <span className="text-[10px] text-[#707971] font-mono">
                               SKU-{(p.id || '').slice(0, 6)}
                             </span>

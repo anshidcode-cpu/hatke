@@ -176,17 +176,31 @@ export default function AthangudiTileBanner({ className = '', height = 40 }: Ath
     },
   ];
 
+  const track = [...motifs, ...motifs, ...motifs];
+
   return (
     <div
       className={`w-full overflow-hidden flex border-y-2 border-[#111827] select-none ${className}`}
       style={{ height: `${height}px` }}
       aria-hidden="true"
     >
-      <div className="flex w-full justify-between">
-        {motifs.map((tile, i) => (
+      <style>{`
+        @keyframes athangudiMarquee {
+          0% { transform: translateX(0%); }
+          100% { transform: translateX(-33.3333%); }
+        }
+      `}</style>
+      <div
+        className="flex shrink-0"
+        style={{
+          animation: 'athangudiMarquee 18s linear infinite',
+          willChange: 'transform',
+        }}
+      >
+        {track.map((tile, i) => (
           <div
             key={i}
-            className="flex-1 min-w-[34px] sm:min-w-[42px] h-full flex items-center justify-center border-r border-[#111827]/30 transition-transform hover:scale-105"
+            className="w-[38px] sm:w-[46px] shrink-0 h-full flex items-center justify-center border-r border-[#111827]/30"
             style={{ backgroundColor: tile.bg }}
             title={tile.name}
           >

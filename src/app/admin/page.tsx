@@ -88,9 +88,9 @@ export default function AdminPage() {
     if (pin === '1234' || pin === 'admin' || pin === 'admin123' || pin === '') {
       setIsAuthenticated(true);
       setAuthError('');
-      showToast('സ്വാഗതം! Hatke Admin Dashboard ready.');
+      showToast('Welcome! Hatke Admin Dashboard ready.');
     } else {
-      setAuthError('തെറ്റായ PIN കോഡ്. "1234" നൽകുക അല്ലെങ്കിൽ Quick Enter അമർത്തുക.');
+      setAuthError('Invalid PIN code. Enter "1234" or click Quick Enter.');
     }
   };
 
@@ -232,7 +232,7 @@ export default function AdminPage() {
               Admin Hub
             </span>
             <p className="font-['Baloo_Chettan_2'] text-xs text-[#835400] mt-1.5 font-semibold">
-              Super Admin Gateway • എറണാകുളം ഹബ്ബ്
+              Super Admin Gateway
             </p>
           </div>
 

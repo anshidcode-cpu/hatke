@@ -497,7 +497,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
         transform: initialVisible ? 'translateY(0px)' : 'translateY(100%)',
       }}
     >
-      <div className="grid grid-cols-4 divide-x divide-[#111827]/20 py-2">
+      <div className="grid grid-cols-4 divide-x divide-[#111827]/20 py-2.5">
         {/* 1. Home */}
         <a
           href="#top"
@@ -523,10 +523,10 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           onClick={onOpenCart}
           className="flex flex-col items-center justify-center gap-0.5 text-[#111827] hover:text-[#1F5C3A] active:opacity-70 transition-opacity cursor-pointer"
         >
-          <div className="relative">
+          <div className="relative pt-0.5">
             <ShoppingCart className="w-5 h-5 stroke-[1.8]" />
             {totalCartCount > 0 && (
-              <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-[#1F5C3A] text-white text-[9px] font-black flex items-center justify-center border border-[#111827]">
+              <span className="absolute -top-1 -right-2 min-w-4 h-4 px-1 rounded-full bg-[#1F5C3A] text-white text-[9px] font-black flex items-center justify-center border border-[#111827]">
                 {totalCartCount}
               </span>
             )}

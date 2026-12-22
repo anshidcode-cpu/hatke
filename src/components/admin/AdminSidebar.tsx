@@ -43,7 +43,6 @@ export default function AdminSidebar({
   const navItems: {
     id: AdminNavTab;
     label: string;
-    labelMl: string;
     Icon: React.ComponentType<{ className?: string }>;
     badge?: string;
     badgeColor?: string;
@@ -51,21 +50,18 @@ export default function AdminSidebar({
     {
       id: 'dashboard',
       label: 'Overview',
-      labelMl: 'കൺസോൾ',
       Icon: LayoutDashboard,
     },
     {
       id: 'products',
-      label: 'Products & Catalog',
-      labelMl: 'ചരക്കുകൾ',
+      label: 'Add Products',
       Icon: Package,
       badge: lowStockCount > 0 ? `${lowStockCount} Alert` : undefined,
       badgeColor: 'bg-[#feae32] text-[#211a16]',
     },
     {
       id: 'orders',
-      label: 'Orders & Dispatch',
-      labelMl: 'ഓർഡറുകൾ',
+      label: 'Orders',
       Icon: Truck,
       badge: pendingOrdersCount > 0 ? `${pendingOrdersCount} Rush` : undefined,
       badgeColor: 'bg-[#a2004e] text-white',
@@ -73,13 +69,11 @@ export default function AdminSidebar({
     {
       id: 'marketing',
       label: 'Marketing & Growth',
-      labelMl: 'പരസ്യം',
       Icon: Megaphone,
     },
     {
       id: 'festival',
       label: 'Festival & Themes',
-      labelMl: 'ഉത്സവ തീമുകൾ',
       Icon: PartyPopper,
       badge: 'Live',
       badgeColor: 'bg-[#94d2a7] text-[#00210f]',
@@ -87,7 +81,6 @@ export default function AdminSidebar({
     {
       id: 'reviews',
       label: 'Customer Reviews',
-      labelMl: 'റിവ്യൂകൾ',
       Icon: Star,
       badge: '4.9★',
       badgeColor: 'bg-[#feae32] text-[#211a16]',
@@ -95,7 +88,6 @@ export default function AdminSidebar({
     {
       id: 'finance',
       label: 'Financials & P&L',
-      labelMl: 'പണം & ലാഭം',
       Icon: Wallet,
     },
   ];
@@ -136,8 +128,8 @@ export default function AdminSidebar({
                   Admin Hub
                 </span>
               </div>
-              <p className="font-['Baloo_Chettan_2'] text-xs text-[#94d2a7] mt-0.5 leading-snug">
-                Thoda sale, poora hatke! • കേരള ബസാർ
+              <p className="font-['DM_Sans'] text-xs text-[#94d2a7] mt-0.5 leading-snug">
+                Thoda sale, poora hatke!
               </p>
             </Link>
 
@@ -178,9 +170,6 @@ export default function AdminSidebar({
                     <div>
                       <span className="font-['DM_Sans'] text-sm tracking-wide block leading-tight">
                         {item.label}
-                      </span>
-                      <span className="font-['Baloo_Chettan_2'] text-[11px] text-[#94d2a7]/80 block leading-tight">
-                        {item.labelMl}
                       </span>
                     </div>
                   </div>
