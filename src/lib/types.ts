@@ -7,6 +7,8 @@ export interface Product {
   price: number;
   originalPrice?: number;
   costPrice?: number; // Sourcing cost for Accounts profit calculation
+  serviceCharge?: number;
+  walletCashback?: number;
   discountPercent?: number;
   rating: number;
   reviewCount: number;
@@ -19,8 +21,8 @@ export interface Product {
   stock: number;
   isFeatured?: boolean;
   is3dAvailable?: boolean;
-  badge?: 'New find' | 'Thoda sale' | 'Gift ready' | 'Desi find' | '3 whistles done!' | 'Best seller';
-  tileColor?: 'leaf' | 'mango' | 'coconut'; // Brand guideline: one product, one colour
+  badge?: string;
+  tileColor?: string; // Brand guideline: one product, one colour or hex theme
   traditionalArtTag?: string; // e.g. "Kerala Mural Filigree", "Channapatna Craft", "Temple Brass"
   tags: string[];
   createdAt: string;
