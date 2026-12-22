@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { Product } from '@/lib/types';
+import { Package, ShoppingBag, TrendingUp, RotateCcw, Pencil, Trash2, Image as ImageIcon, Plus } from 'lucide-react';
 import AdminProductModal from './AdminProductModal';
 
 interface AdminProductsTabProps {
@@ -68,7 +69,7 @@ export default function AdminProductsTab({
         <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] shadow-xs">
           <div className="flex items-center justify-between text-[#707971] text-xs font-semibold mb-1">
             <span>Total Products</span>
-            <span className="material-symbols-outlined text-[16px] text-[#1f5c3a]">inventory_2</span>
+            <Package className="w-4 h-4 text-[#1f5c3a]" />
           </div>
           <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#211a16]">
             {products.length}
@@ -79,7 +80,7 @@ export default function AdminProductsTab({
         <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] shadow-xs">
           <div className="flex items-center justify-between text-[#707971] text-xs font-semibold mb-1">
             <span>Products Sold</span>
-            <span className="material-symbols-outlined text-[16px] text-[#1f5c3a]">shopping_bag</span>
+            <ShoppingBag className="w-4 h-4 text-[#1f5c3a]" />
           </div>
           <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#1f5c3a]">
             239
@@ -90,7 +91,7 @@ export default function AdminProductsTab({
         <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] shadow-xs">
           <div className="flex items-center justify-between text-[#707971] text-xs font-semibold mb-1">
             <span>Sales Rate</span>
-            <span className="material-symbols-outlined text-[16px] text-[#feae32]">trending_up</span>
+            <TrendingUp className="w-4 h-4 text-[#feae32]" />
           </div>
           <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#1f5c3a]">
             68.4%
@@ -101,7 +102,7 @@ export default function AdminProductsTab({
         <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] shadow-xs">
           <div className="flex items-center justify-between text-[#707971] text-xs font-semibold mb-1">
             <span>Return Rate</span>
-            <span className="material-symbols-outlined text-[16px] text-[#ba1a1a]">assignment_return</span>
+            <RotateCcw className="w-4 h-4 text-[#ba1a1a]" />
           </div>
           <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#211a16]">
             3.1%
@@ -165,10 +166,10 @@ export default function AdminProductsTab({
                 setEditingProduct(null);
                 setModalOpen(true);
               }}
-              className="px-4 py-2 rounded-full bg-[#1f5c3a] text-white text-xs font-['Bricolage_Grotesque'] font-bold hover:bg-[#14462b] transition-all flex items-center gap-1.5 shadow-[2px_2px_0px_#211a16]"
+              className="px-4 py-2 rounded-full bg-[#1F5C3A] hover:bg-[#14462b] text-white text-xs font-['Bricolage_Grotesque'] font-bold border-2 border-[#111827] shadow-[2.5px_2.5px_0px_#111827] active:translate-x-[1px] active:translate-y-[1px] transition-all flex items-center gap-1.5 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[16px]">add</span>
-              <span>+ Add New Product</span>
+              <Plus className="w-4 h-4 stroke-[2.5] text-[#FACC15]" />
+              <span>Add New Product</span>
             </button>
           </div>
         </div>
@@ -200,9 +201,7 @@ export default function AdminProductsTab({
                         className="w-full h-full object-contain"
                       />
                     ) : (
-                      <span className="material-symbols-outlined text-[18px] text-[#707971]">
-                        image
-                      </span>
+                      <ImageIcon className="w-4 h-4 text-[#707971]" />
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -225,10 +224,10 @@ export default function AdminProductsTab({
                       setEditingProduct(p);
                       setModalOpen(true);
                     }}
-                    className="p-2 rounded-xl bg-white border border-[#ede0d9] hover:bg-[#ede0d9] text-[#1f5c3a] transition-colors cursor-pointer"
+                    className="p-2 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[1.5px_1.5px_0px_#111827] text-[#111827] transition-all cursor-pointer active:translate-x-[0.5px] active:translate-y-[0.5px]"
                     title="Edit Product"
                   >
-                    <span className="material-symbols-outlined text-[18px]">edit</span>
+                    <Pencil className="w-4 h-4 stroke-[2.2]" />
                   </button>
                   <button
                     onClick={() => {
@@ -236,10 +235,10 @@ export default function AdminProductsTab({
                         onDeleteProduct(p.id);
                       }
                     }}
-                    className="p-2 rounded-xl bg-white border border-[#ede0d9] hover:bg-[#ffdad6] text-[#ba1a1a] transition-colors cursor-pointer"
+                    className="p-2 rounded-xl bg-[#FFFFFF] hover:bg-[#ffdad6] border-2 border-[#111827] shadow-[1.5px_1.5px_0px_#111827] text-[#ba1a1a] transition-all cursor-pointer active:translate-x-[0.5px] active:translate-y-[0.5px]"
                     title="Delete Product"
                   >
-                    <span className="material-symbols-outlined text-[18px]">delete</span>
+                    <Trash2 className="w-4 h-4 stroke-[2.2]" />
                   </button>
                 </div>
               </div>

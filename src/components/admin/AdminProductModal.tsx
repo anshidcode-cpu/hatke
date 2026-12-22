@@ -23,6 +23,7 @@ export default function AdminProductModal({
   const [originalPrice, setOriginalPrice] = useState(1499);
   const [costPrice, setCostPrice] = useState(450);
   const [serviceCharge, setServiceCharge] = useState(49);
+  const [walletCashback, setWalletCashback] = useState(25);
   const [stock, setStock] = useState(25);
   const [image, setImage] = useState('/products/cookware.jpg');
   const [badge, setBadge] = useState<string>('New find');
@@ -42,6 +43,7 @@ export default function AdminProductModal({
       setOriginalPrice(editingProduct.originalPrice || 1499);
       setCostPrice((editingProduct as any).costPrice || Math.round((editingProduct.price || 999) * 0.45));
       setServiceCharge((editingProduct as any).serviceCharge || 49);
+      setWalletCashback((editingProduct as any).walletCashback || 25);
       setStock(editingProduct.stock || 25);
       setImage(editingProduct.image || '/products/cookware.jpg');
       setBadge(editingProduct.badge || 'New find');
@@ -59,6 +61,7 @@ export default function AdminProductModal({
       setOriginalPrice(1199);
       setCostPrice(340);
       setServiceCharge(49);
+      setWalletCashback(25);
       setStock(30);
       setImage('/products/cookware.jpg');
       setBadge('New find');
@@ -87,6 +90,7 @@ export default function AdminProductModal({
         category,
         price: Number(price),
         originalPrice: Number(originalPrice),
+        walletCashback: Number(walletCashback),
         stock: Number(stock),
         image,
         badge: badge as any,
@@ -188,7 +192,7 @@ export default function AdminProductModal({
             <span className="text-xs font-['Bricolage_Grotesque'] font-bold text-[#211a16] uppercase tracking-wider block">
               Pricing &amp; Charges
             </span>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
               <div>
                 <label className="block text-[11px] font-semibold text-[#707971] mb-1">
                   Margin / Sale Price (₹) *
@@ -236,6 +240,19 @@ export default function AdminProductModal({
                   className="w-full bg-white border border-[#c0c9bf] rounded-xl px-3 py-1.5 text-sm text-[#211a16] focus:outline-none"
                 />
               </div>
+
+              <div>
+                <label className="block text-[11px] font-semibold text-[#1f5c3a] mb-1">
+                  Wallet Credit (₹)
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  value={walletCashback}
+                  onChange={(e) => setWalletCashback(Number(e.target.value))}
+                  className="w-full bg-[#b1f1c4]/40 border border-[#1f5c3a]/40 rounded-xl px-3 py-1.5 text-sm font-bold text-[#1f5c3a] focus:outline-none"
+                />
+              </div>
             </div>
 
             <div className="flex items-center justify-between pt-2 border-t border-[#ede0d9] text-xs">
@@ -251,7 +268,7 @@ export default function AdminProductModal({
                       : 'bg-[#ffddb5] text-[#835400]'
                   }`}
                 >
-                  +{marginPercent}% (₹{price - costPrice - serviceCharge} net/unit)
+                  +{marginPercent}% (₹{price - costPrice - serviceCharge - walletCashback} net/unit)
                 </span>
               </span>
             </div>

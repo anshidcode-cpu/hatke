@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import { Product, Order } from '@/lib/types';
 import { AdminNavTab } from './AdminSidebar';
 import {
@@ -28,6 +28,8 @@ import {
   Flame,
   BarChart3,
   Eye,
+  ChevronLeft,
+  ChevronRight,
   Plus,
 } from 'lucide-react';
 
@@ -96,18 +98,28 @@ export default function AdminDashboardTab({
 
   const displayedIntelProducts = useMemo(() => {
     if (productIntelTab === 'bestsellers') {
-      return [...productAnalytics].sort((a, b) => b.soldMonth - a.soldMonth).slice(0, 4);
+      return [...productAnalytics].sort((a, b) => b.soldMonth - a.soldMonth).slice(0, 6);
     }
     if (productIntelTab === 'benchmark') {
       return [...productAnalytics]
         .sort((a, b) => b.benchmarkGrowth - a.benchmarkGrowth)
-        .slice(0, 4);
+        .slice(0, 6);
     }
-    return productAnalytics.filter((p) => p.isUnsold).slice(0, 4);
+    return productAnalytics.filter((p) => p.isUnsold).slice(0, 6);
   }, [productAnalytics, productIntelTab]);
 
-  // Daily Marketing % data (last 7 days showing exact drop day)
-  const dailyMarketingDays = TIMEFRAME_DATA.weekly;
+  // Daily Marketing % data (previous + current days for left/right scrolling)
+  const dailyMarketingDays = [
+    { label: 'Nov 15', marketingPct: 10.2 },
+    { label: 'Nov 16', marketingPct: 10.8 },
+    { label: 'Nov 17', marketingPct: 9.7 },
+    { label: 'Nov 18', marketingPct: 11.1 },
+    ...TIMEFRAME_DATA.weekly,
+  ];
+  const mktScrollRef = useRef<HTMLDivElement>(null);
+  const isDraggingMktRef = useRef(false);
+  const mktDragStartXRef = useRef(0);
+  const mktDragScrollLeftRef = useRef(0);
 
   const openProductDeepDive = (p: Product | null) => {
     setFocusedProduct(p);
@@ -123,8 +135,8 @@ export default function AdminDashboardTab({
             <span className="px-3 py-0.5 rounded-full bg-[#1f5c3a] text-white text-[11px] font-['Bricolage_Grotesque'] font-bold tracking-wider uppercase">
               LIVE BAZAAR METRICS
             </span>
-            <span className="text-xs text-[#835400] font-['Baloo_Chettan_2'] font-semibold">
-              വിഷു ഉത്സവം സ്പെഷ്യൽ ലൈവ് • Advanced Analytics
+            <span className="text-xs text-[#835400] font-semibold">
+              Live Storefront • Advanced Analytics
             </span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-['Bricolage_Grotesque'] font-extrabold text-[#211a16] tracking-tight">
@@ -257,7 +269,7 @@ export default function AdminDashboardTab({
           <div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-['DM_Sans'] text-[#ba1a1a] uppercase tracking-wider font-bold">
-                Today&apos;s Loss (നഷ്ടം)
+                Today&apos;s Loss
               </span>
               <span className="w-7 h-7 rounded-full bg-[#ffdad6] text-[#ba1a1a] flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-4 h-4" />
@@ -358,7 +370,7 @@ export default function AdminDashboardTab({
               </h3>
             </div>
             <p className="text-xs text-[#707971] font-['DM_Sans']">
-              ഇന്നത്തെ ഗ്രാഫ് • ആഴ്ച • കഴിഞ്ഞ മാസം • കഴിഞ്ഞ വർഷം — Interactive Revenue, Profit, Loss &amp; Marketing %
+              Today • Weekly • Last Month • Last Year — Interactive Revenue, Profit, Loss &amp; Marketing %
             </p>
           </div>
 
@@ -367,10 +379,10 @@ export default function AdminDashboardTab({
             <div className="flex items-center gap-1 bg-[#fff8f5] p-1 rounded-2xl border border-[#ede0d9]">
               {(
                 [
-                  { id: 'today', label: 'Today (ഇന്ന്)' },
-                  { id: 'weekly', label: 'Weekly (ആഴ്ച)' },
-                  { id: 'month', label: 'Last Month (മാസം)' },
-                  { id: 'year', label: 'Last Year (വർഷം)' },
+                  { id: 'today', label: 'Today' },
+                  { id: 'weekly', label: 'Weekly' },
+                  { id: 'month', label: 'Last Month' },
+                  { id: 'year', label: 'Last Year' },
                 ] as { id: TimeframeKey; label: string }[]
               ).map((tf) => (
                 <button
@@ -394,10 +406,10 @@ export default function AdminDashboardTab({
           <div className="flex items-center gap-2 flex-wrap">
             {(
               [
-                { id: 'profit', label: 'Net Profit (ലാഭം)', color: 'bg-[#1f5c3a] text-white' },
-                { id: 'revenue', label: 'Gross Revenue (വരുമാനം)', color: 'bg-[#feae32] text-[#211a16]' },
-                { id: 'loss', label: 'Loss / RTO (നഷ്ടം)', color: 'bg-[#ba1a1a] text-white' },
-                { id: 'marketingPct', label: 'Marketing % (മാർക്കറ്റിംഗ് %)', color: 'bg-[#a2004e] text-white' },
+                { id: 'profit', label: 'Net Profit', color: 'bg-[#1f5c3a] text-white' },
+                { id: 'revenue', label: 'Gross Revenue', color: 'bg-[#feae32] text-[#211a16]' },
+                { id: 'loss', label: 'Loss / RTO', color: 'bg-[#ba1a1a] text-white' },
+                { id: 'marketingPct', label: 'Marketing %', color: 'bg-[#a2004e] text-white' },
               ] as { id: ChartMetric; label: string; color: string }[]
             ).map((m) => (
               <button
@@ -503,7 +515,7 @@ export default function AdminDashboardTab({
               Product Performance &amp; Benchmark Intelligence
             </h3>
             <p className="text-xs text-[#707971] font-['DM_Sans']">
-              ഏത് പ്രോഡക്റ്റാണ് കൂടുതൽ വിറ്റത്, ബെഞ്ച് മാർക്ക് കൂടുന്നത്, വിറ്റു പോകാത്തത് — Click any product for full breakdown
+              Ranked #1 highest-selling to lowest — Click any product for full breakdown
             </p>
           </div>
 
@@ -559,8 +571,8 @@ export default function AdminDashboardTab({
                     {item.product.name}
                   </h4>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="font-['Baloo_Chettan_2'] text-xs text-[#1f5c3a] font-semibold truncate">
-                      {item.product.nameMl || 'കേരള സ്പെഷ്യൽ'}
+                    <span className="text-[11px] font-bold text-[#1f5c3a]">
+                      {idx === 0 ? '#1 Top Seller' : `#${idx + 1} Ranked`}
                     </span>
                     <span className="text-[11px] text-[#707971]">
                       ₹{item.product.price}
@@ -613,7 +625,7 @@ export default function AdminDashboardTab({
             <div className="flex items-center justify-between mb-2">
               <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#211a16] flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5 text-[#ba1a1a]" />
-                <span>Loss Telemetry (വന്ന &amp; വരുന്ന നഷ്ടം)</span>
+                <span>Loss Telemetry (Past &amp; Today)</span>
               </h3>
               <button
                 onClick={() => {
@@ -629,7 +641,7 @@ export default function AdminDashboardTab({
             <div className="grid grid-cols-2 gap-3 my-3">
               <div className="p-3.5 rounded-2xl bg-[#ffdad6]/40 border border-[#ba1a1a]/20">
                 <span className="text-[10px] font-bold text-[#ba1a1a] uppercase block">
-                  Past Loss (ഇതുവരെ വന്നത്)
+                  Past Loss
                 </span>
                 <span className="text-xl font-['Bricolage_Grotesque'] font-extrabold text-[#ba1a1a]">
                   ₹28,450
@@ -639,7 +651,7 @@ export default function AdminDashboardTab({
 
               <div className="p-3.5 rounded-2xl bg-[#fff8f5] border border-[#ede0d9]">
                 <span className="text-[10px] font-bold text-[#835400] uppercase block">
-                  Ongoing Today (ഇന്ന് വരുന്നത്)
+                  Ongoing Today
                 </span>
                 <span className="text-xl font-['Bricolage_Grotesque'] font-extrabold text-[#211a16]">
                   ₹4,820
@@ -653,7 +665,7 @@ export default function AdminDashboardTab({
             {/* Loss Breakdown Bars */}
             <div className="space-y-2.5 pt-2 text-xs">
               {[
-                { label: 'RTO Returns (കസ്റ്റമർ എടുക്കാത്തവ)', pct: 44, amt: '₹12,518', color: 'bg-[#ba1a1a]' },
+                { label: 'RTO Returns', pct: 44, amt: '₹12,518', color: 'bg-[#ba1a1a]' },
                 { label: 'Cancelled COD Orders', pct: 26, amt: '₹7,397', color: 'bg-[#e65100]' },
                 { label: 'Ad Burn on Low-ROAS Sets', pct: 16, amt: '₹4,552', color: 'bg-[#a2004e]' },
                 { label: 'Transit Damage / Fragile', pct: 14, amt: '₹3,983', color: 'bg-[#835400]' },
@@ -684,15 +696,54 @@ export default function AdminDashboardTab({
                   <span>Daily Marketing % &amp; Drop Alert</span>
                 </h3>
                 <p className="text-xs text-[#707971] font-['DM_Sans']">
-                  ഓരോ ദിവസവും എത്ര % മാർക്കറ്റിംഗ് നടന്നു, ഏത് ദിവസമാണ് കുറഞ്ഞത്
+                  Scroll left (Previous) &amp; right (Current) to inspect daily marketing %
                 </p>
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#ffdad6] text-[#ba1a1a] text-xs font-bold">
-                ⚠️ Drop Day: Nov 23 (8.2%)
-              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Scroll marketing days left"
+                  onClick={() => mktScrollRef.current?.scrollBy({ left: -180, behavior: 'smooth' })}
+                  className="w-7 h-7 rounded-full bg-[#fff8f5] hover:bg-[#feae32] border border-[#211a16] flex items-center justify-center text-[#211a16] cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Scroll marketing days right"
+                  onClick={() => mktScrollRef.current?.scrollBy({ left: 180, behavior: 'smooth' })}
+                  className="w-7 h-7 rounded-full bg-[#fff8f5] hover:bg-[#feae32] border border-[#211a16] flex items-center justify-center text-[#211a16] cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+                <span className="px-3 py-1 rounded-full bg-[#ffdad6] text-[#ba1a1a] text-xs font-bold">
+                  ⚠️ Drop Day: Nov 23 (8.2%)
+                </span>
+              </div>
             </div>
 
-            <div className="grid grid-cols-7 gap-2 sm:gap-3 pt-2">
+            <div
+              ref={mktScrollRef}
+              onMouseDown={(e) => {
+                if (!mktScrollRef.current) return;
+                isDraggingMktRef.current = true;
+                mktDragStartXRef.current = e.pageX - mktScrollRef.current.offsetLeft;
+                mktDragScrollLeftRef.current = mktScrollRef.current.scrollLeft;
+              }}
+              onMouseMove={(e) => {
+                if (!isDraggingMktRef.current || !mktScrollRef.current) return;
+                e.preventDefault();
+                const x = e.pageX - mktScrollRef.current.offsetLeft;
+                mktScrollRef.current.scrollLeft = mktDragScrollLeftRef.current - (x - mktDragStartXRef.current);
+              }}
+              onMouseUp={() => {
+                isDraggingMktRef.current = false;
+              }}
+              onMouseLeave={() => {
+                isDraggingMktRef.current = false;
+              }}
+              className="flex gap-3 overflow-x-auto touch-pan-x snap-x snap-mandatory pt-2 pb-2 cursor-grab active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
               {dailyMarketingDays.map((day, idx) => {
                 const isDrop = day.marketingPct < 9.5;
                 const prev = idx > 0 ? dailyMarketingDays[idx - 1].marketingPct : day.marketingPct;
@@ -700,7 +751,7 @@ export default function AdminDashboardTab({
                 return (
                   <div
                     key={idx}
-                    className={`p-2.5 rounded-2xl border text-center flex flex-col justify-between transition-all ${
+                    className={`snap-start shrink-0 w-24 sm:w-28 p-3 rounded-2xl border text-center flex flex-col justify-between transition-all ${
                       isDrop
                         ? 'bg-[#ffdad6]/50 border-[#ba1a1a]'
                         : day.label === 'Today'
@@ -746,157 +797,54 @@ export default function AdminDashboardTab({
         </div>
       </div>
 
-      {/* 6. Live Kerala Orders Dispatch Map & Stream */}
+      {/* 6. Customer Wallet Accounts */}
       <div className="p-6 rounded-3xl bg-white border border-[#ede0d9] shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
           <div>
             <div className="flex items-center gap-2">
-              <MapPin className="w-5 h-5 text-[#1f5c3a]" />
+              <PiggyBank className="w-5 h-5 text-[#1f5c3a]" />
               <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#211a16]">
-                Live Kerala Orders Dispatch Map &amp; Telemetry
+                Customer Wallet Accounts
               </h3>
             </div>
             <p className="text-xs text-[#707971] font-['DM_Sans']">
-              Express hub delivery SLAs across Malabar, Central Kochi, and Travancore
+              Live wallet balances across registered customer accounts
             </p>
           </div>
-          <span className="text-xs font-['Bricolage_Grotesque'] font-bold text-emerald-800 bg-[#b1f1c4] px-3 py-1 rounded-full flex items-center gap-1.5 w-fit">
-            <span className="w-2 h-2 rounded-full bg-emerald-600 animate-ping" />
-            98.1% Kerala Delivery SLA
+          <span className="text-xs font-['Bricolage_Grotesque'] font-bold text-[#1f5c3a] bg-[#b1f1c4] px-3 py-1 rounded-full w-fit">
+            Total Liability: ₹4,850
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {[
-              {
-                city: 'Kochi Hub (HQ)',
-                cityMl: 'കൊച്ചി സെൻട്രൽ',
-                orders: 142,
-                sla: '4.2 hrs',
-                status: 'Express Route Active',
-                color: 'border-l-4 border-l-[#1f5c3a]',
-              },
-              {
-                city: 'Kozhikode (Malabar)',
-                cityMl: 'കോഴിക്കോട്',
-                orders: 94,
-                sla: '5.1 hrs',
-                status: 'Evening Rush Transit',
-                color: 'border-l-4 border-l-[#feae32]',
-              },
-              {
-                city: 'Thiruvananthapuram',
-                cityMl: 'തിരുവനന്തപുരം',
-                orders: 76,
-                sla: '4.8 hrs',
-                status: 'Air Cargo Dispatched',
-                color: 'border-l-4 border-l-[#a2004e]',
-              },
-              {
-                city: 'Bengaluru Express',
-                cityMl: 'ബെംഗളൂരു റൂട്ട്',
-                orders: 52,
-                sla: '8.4 hrs',
-                status: 'Interstate Overnight',
-                color: 'border-l-4 border-l-[#835400]',
-              },
-            ].map((hub, i) => (
-              <div
-                key={i}
-                className={`p-4 rounded-2xl bg-[#fff8f5] border border-[#ede0d9] ${hub.color}`}
-              >
-                <div className="flex items-center justify-between">
-                  <h4 className="font-['DM_Sans'] font-bold text-sm text-[#211a16]">
-                    {hub.city}
-                  </h4>
-                  <span className="text-xs font-['Bricolage_Grotesque'] font-extrabold text-[#1f5c3a]">
-                    {hub.orders} pkgs
-                  </span>
-                </div>
-                <p className="font-['Baloo_Chettan_2'] text-xs text-[#707971] mt-0.5">
-                  {hub.cityMl}
-                </p>
-                <div className="flex items-center justify-between mt-3 text-xs">
-                  <span className="text-[11px] text-[#707971] font-medium">{hub.status}</span>
-                  <span className="font-bold text-[#211a16] bg-white px-2 py-0.5 rounded-full border border-[#ede0d9]">
-                    Avg {hub.sla}
-                  </span>
-                </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {[
+            { name: 'Anshid K.', contact: 'anshid@hatke.in', balance: 1450, status: 'Active' },
+            { name: 'Meera Nair', contact: '+91 98470 11223', balance: 980, status: 'Active' },
+            { name: 'Rahul Menon', contact: 'rahul.m@gmail.com', balance: 750, status: 'Active' },
+            { name: 'Fathima Beevi', contact: '+91 94460 88321', balance: 620, status: 'Active' },
+            { name: 'Arjun Das', contact: 'arjun.das@outlook.com', balance: 590, status: 'Active' },
+            { name: 'Sneha Varghese', contact: '+91 97450 55412', balance: 460, status: 'Active' },
+          ].map((acct, i) => (
+            <div
+              key={i}
+              className="p-4 rounded-2xl bg-[#fff8f5] border border-[#ede0d9] flex items-center justify-between gap-3"
+            >
+              <div className="min-w-0">
+                <h4 className="font-['DM_Sans'] font-bold text-sm text-[#211a16] truncate">
+                  {acct.name}
+                </h4>
+                <p className="text-[11px] text-[#707971] truncate">{acct.contact}</p>
               </div>
-            ))}
-          </div>
-
-          <div className="lg:col-span-5 p-4 rounded-2xl bg-[#fff8f5] border border-[#ede0d9] flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-['Bricolage_Grotesque'] font-bold text-[#211a16] uppercase tracking-wider flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  Live Stream Feed
+              <div className="text-right shrink-0">
+                <span className="text-base font-['Bricolage_Grotesque'] font-extrabold text-[#1f5c3a] block">
+                  ₹{acct.balance.toLocaleString('en-IN')}
                 </span>
-                <span className="text-[10px] text-[#707971]">Automated</span>
-              </div>
-
-              <div className="space-y-2.5">
-                {[
-                  {
-                    order: 'Order #HK-8842 - Kochi',
-                    desc: 'Packed with a smile! Ready for Bluedart Express.',
-                    time: 'Just now',
-                    Icon: Smile,
-                    iconColor: 'bg-[#ffddb5] text-[#835400]',
-                  },
-                  {
-                    order: 'Order #HK-8839 - Kozhikode',
-                    desc: 'Fragile seal applied. Out for delivery rider dispatch.',
-                    time: '4m ago',
-                    Icon: CheckCheck,
-                    iconColor: 'bg-[#b1f1c4] text-[#004425]',
-                  },
-                  {
-                    order: 'Order #HK-8831 - Bengaluru',
-                    desc: 'Prepaid Vishu hamper package verified with gift slip.',
-                    time: '11m ago',
-                    Icon: PartyPopper,
-                    iconColor: 'bg-[#ffd9e1] text-[#a2004e]',
-                  },
-                ].map((item, idx) => {
-                  const FeedIcon = item.Icon;
-                  return (
-                    <div
-                      key={idx}
-                      className="flex items-start gap-2.5 p-2 rounded-xl bg-white border border-[#ede0d9]/60"
-                    >
-                      <div
-                        className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${item.iconColor}`}
-                      >
-                        <FeedIcon className="w-4 h-4" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-['DM_Sans'] font-bold text-[#211a16]">
-                            {item.order}
-                          </span>
-                          <span className="text-[10px] text-[#707971]">{item.time}</span>
-                        </div>
-                        <p className="text-[11px] text-[#404942] font-['DM_Sans'] line-clamp-1 mt-0.5">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#b1f1c4] text-[#00210f]">
+                  {acct.status}
+                </span>
               </div>
             </div>
-
-            <button
-              onClick={() => onSelectTab('orders')}
-              className="w-full mt-3 py-2 rounded-xl bg-white border border-[#c0c9bf] hover:bg-[#fff1ea] text-[#211a16] text-xs font-['DM_Sans'] font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <Truck className="w-4 h-4" />
-              <span>Open Pan-Kerala Dispatch Board</span>
-            </button>
-          </div>
+          ))}
         </div>
       </div>
 
