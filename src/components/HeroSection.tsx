@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Volume2, VolumeX, Sparkles, ShoppingBag } from 'lucide-react';
+import { Sun, Sunset, Moon, ShoppingBag } from 'lucide-react';
 
 export interface HeroProgressInfo {
   progress: number;
@@ -16,43 +16,63 @@ interface HeroSectionProps {
   onProgressUpdate?: (info: HeroProgressInfo) => void;
 }
 
+type MoodKey = 'golden' | 'studio' | 'night';
+
+interface BazaarEmbedBridge {
+  setScroll: (t: number) => void;
+  setSunTime: (hours: number) => void;
+  setMood: (mood: MoodKey) => void;
+  setPaused: (paused: boolean) => void;
+}
+
+type BazaarIframeWindow = Window & {
+  __BAZAAR_EMBED__?: BazaarEmbedBridge;
+};
+
 export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  // Video ready & loading state
-  const [isVideoReady, setIsVideoReady] = useState(false);
+  // Live 3D scene ready & scroll state
+  const [isSceneReady, setIsSceneReady] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [isMuted, setIsMuted] = useState(true);
+  const [mood, setMood] = useState<MoodKey>('golden');
   const [isMobileMode, setIsMobileMode] = useState(false);
 
-  // Performance references for 60fps / 120fps scrubbing engine
+  // Performance references for 60fps / 120fps scroll-driven 3D camera engine
   const targetProgressRef = useRef(0);
   const currentProgressRef = useRef(0);
   const scrollableDistRef = useRef(0);
-  const isSeekingRef = useRef(false);
   const rafIdRef = useRef<number | null>(null);
-  const lastTargetTimeRef = useRef(0);
-  const videoDecodedUnlockedRef = useRef(false);
+  const lastSceneTRef = useRef(-1);
 
-  // 1. Detect screen mode (phone portrait vs desktop landscape)
+  const pushSceneScroll = useCallback((sceneT: number) => {
+    const iframe = iframeRef.current;
+    if (!iframe) return;
+    try {
+      const win = iframe.contentWindow as BazaarIframeWindow | null;
+      if (!win) return;
+      if (win.__BAZAAR_EMBED__) {
+        win.__BAZAAR_EMBED__.setScroll(sceneT);
+      } else {
+        win.postMessage({ type: 'HATKE_SCROLL', progress: sceneT }, window.location.origin);
+      }
+    } catch {
+      // ignore cross-frame lifecycle edge while mounting
+    }
+  }, []);
+
+  // 1. Detect viewport mode (portrait mobile vs landscape desktop)
   useEffect(() => {
+    const mql = window.matchMedia('(max-width: 767px), (orientation: portrait)');
     const checkOrientation = () => {
-      const isMobileQuery = window.matchMedia('(max-width: 767px), (orientation: portrait)');
-      setIsMobileMode(isMobileQuery.matches);
+      setIsMobileMode(mql.matches);
     };
 
     checkOrientation();
 
-    const mql = window.matchMedia('(max-width: 767px), (orientation: portrait)');
     const handleMqlChange = (e: MediaQueryListEvent) => {
       setIsMobileMode(e.matches);
-      const video = videoRef.current;
-      if (video) {
-        const prevTime = video.currentTime;
-        video.load();
-        video.currentTime = prevTime;
-      }
     };
 
     if (mql.addEventListener) {
@@ -70,86 +90,43 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
     };
   }, []);
 
-  // 2. Hardware Decoder Unlocker
-  const unlockHardwareDecoder = useCallback(() => {
-    if (videoDecodedUnlockedRef.current) return;
-    const video = videoRef.current;
-    if (!video) return;
-
-    video.muted = true;
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise
-        .then(() => {
-          video.pause();
-          videoDecodedUnlockedRef.current = true;
-        })
-        .catch(() => {});
-    }
-  }, []);
-
-  // 3. Initialize video metadata and listeners
+  // 2. Listen for WebGL first-frame readiness from embedded Three.js Bazaar scene
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    isSeekingRef.current = false;
-
-    const handleLoadedMetadata = () => {
-      video.pause();
-      video.currentTime = 0.001;
-      setIsVideoReady(true);
-      unlockHardwareDecoder();
+    const handleMessage = (ev: MessageEvent) => {
+      if (ev.origin !== window.location.origin) return;
+      if (ev.data && typeof ev.data === 'object' && ev.data.type === 'HATKE_READY') {
+        setIsSceneReady(true);
+        const sceneT = Math.min(1, currentProgressRef.current / 0.8);
+        lastSceneTRef.current = sceneT;
+        pushSceneScroll(sceneT);
+      }
     };
 
-    const handleCanPlay = () => {
-      setIsVideoReady(true);
-    };
+    window.addEventListener('message', handleMessage);
 
-    const handleSeeked = () => {
-      isSeekingRef.current = false;
-    };
-
-    video.addEventListener('loadedmetadata', handleLoadedMetadata);
-    video.addEventListener('canplay', handleCanPlay);
-    video.addEventListener('seeked', handleSeeked);
-
-    let rVFCId: number | null = null;
-    if ('requestVideoFrameCallback' in video) {
-      const onVideoFramePresented = () => {
-        isSeekingRef.current = false;
-        if ('requestVideoFrameCallback' in video) {
-          rVFCId = (video as any).requestVideoFrameCallback(onVideoFramePresented);
+    // Poll briefly in case HATKE_READY fired before listener attached on fast local loads
+    const probe = window.setInterval(() => {
+      try {
+        const win = iframeRef.current?.contentWindow as BazaarIframeWindow | null;
+        if (win && win.__BAZAAR_EMBED__) {
+          setIsSceneReady(true);
+          const sceneT = Math.min(1, currentProgressRef.current / 0.8);
+          lastSceneTRef.current = sceneT;
+          win.__BAZAAR_EMBED__.setScroll(sceneT);
+          window.clearInterval(probe);
         }
-      };
-      rVFCId = (video as any).requestVideoFrameCallback(onVideoFramePresented);
-    }
-
-    if (video.readyState >= 1) {
-      handleLoadedMetadata();
-    }
-
-    const handleFirstTouch = () => {
-      unlockHardwareDecoder();
-      window.removeEventListener('touchstart', handleFirstTouch);
-      window.removeEventListener('click', handleFirstTouch);
-    };
-    window.addEventListener('touchstart', handleFirstTouch, { passive: true });
-    window.addEventListener('click', handleFirstTouch, { passive: true });
+      } catch {
+        // ignore while loading
+      }
+    }, 120);
 
     return () => {
-      video.removeEventListener('loadedmetadata', handleLoadedMetadata);
-      video.removeEventListener('canplay', handleCanPlay);
-      video.removeEventListener('seeked', handleSeeked);
-      if (rVFCId !== null && 'cancelVideoFrameCallback' in video) {
-        (video as any).cancelVideoFrameCallback(rVFCId);
-      }
-      window.removeEventListener('touchstart', handleFirstTouch);
-      window.removeEventListener('click', handleFirstTouch);
+      window.removeEventListener('message', handleMessage);
+      window.clearInterval(probe);
     };
-  }, [unlockHardwareDecoder]);
+  }, [pushSceneScroll]);
 
-  // 4. Scroll tracking
+  // 3. Scroll tracking across the hero container
   useEffect(() => {
     const handleScroll = () => {
       if (!containerRef.current) return;
@@ -164,14 +141,16 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
     handleScroll();
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
     };
   }, []);
 
-  // 5. Render loop
+  // 4. Smooth rAF loop synchronizing page scroll -> 3D walk curve (0..1)
   useEffect(() => {
     let lastRenderedProgress = -1;
 
@@ -201,16 +180,12 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
         }
       }
 
-      const video = videoRef.current;
-      if (video && video.duration && !isNaN(video.duration) && video.readyState >= 2) {
-        const rawTime = Math.max(0, Math.min(video.duration - 0.04, p * video.duration));
-        const frameTime = Math.round(rawTime * 24) / 24;
-        lastTargetTimeRef.current = frameTime;
-
-        if (!video.seeking && Math.abs(video.currentTime - frameTime) >= 0.02) {
-          isSeekingRef.current = true;
-          video.currentTime = frameTime;
-        }
+      // Map 0..0.80 page scroll -> full 0..1.00 3D flight + bazaar alley walk + Hatke counter interior
+      // so the store counter is reached cleanly before the 0.75..0.96 exit dissolve begins.
+      const sceneT = Math.max(0, Math.min(1, p / 0.8));
+      if (Math.abs(sceneT - lastSceneTRef.current) > 0.0003) {
+        lastSceneTRef.current = sceneT;
+        pushSceneScroll(sceneT);
       }
 
       rafIdRef.current = requestAnimationFrame(loop);
@@ -221,16 +196,21 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
     return () => {
       if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
     };
-  }, [isMobileMode, onProgressUpdate]);
+  }, [isMobileMode, onProgressUpdate, pushSceneScroll]);
 
-  const toggleSound = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    const nextMuted = !isMuted;
-    video.muted = nextMuted;
-    setIsMuted(nextMuted);
-    if (!nextMuted) {
-      video.play().catch(() => {});
+  const cycleMood = () => {
+    const order: MoodKey[] = ['golden', 'studio', 'night'];
+    const next = order[(order.indexOf(mood) + 1) % order.length];
+    setMood(next);
+    try {
+      const win = iframeRef.current?.contentWindow as BazaarIframeWindow | null;
+      if (win?.__BAZAAR_EMBED__) {
+        win.__BAZAAR_EMBED__.setMood(next);
+      } else if (win) {
+        win.postMessage({ type: 'HATKE_SET_MOOD', mood: next }, window.location.origin);
+      }
+    } catch {
+      // ignore
     }
   };
 
@@ -239,7 +219,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
     if (categorySection) {
       categorySection.scrollIntoView({ behavior: 'smooth' });
     } else {
-      window.scrollTo({ top: window.innerHeight * 2.2, behavior: 'smooth' });
+      window.scrollTo({ top: window.innerHeight * 2.8, behavior: 'smooth' });
     }
   };
 
@@ -252,23 +232,23 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
   const introFade = Math.max(0, 1 - progress / 0.15);
 
   const getLocationLabel = () => {
-    if (progress < 0.28) {
-      return lang === 'ml' ? '🏮 വിളക്കുകളുടെ നിര' : '🏮 Lantern Row';
+    if (progress < 0.22) {
+      return lang === 'ml' ? '🌄 ഹട്കെ താഴ്‌വര' : '🌄 Hatke Valley';
     }
-    if (progress < 0.58) {
-      return lang === 'ml' ? '🎪 അങ്ങാടി നിര • നിത്യോപയോഗ സാധനങ്ങൾ' : '🎪 Everyday Finds & Aisle';
+    if (progress < 0.48) {
+      return lang === 'ml' ? '🏮 വിളക്കുകളുടെ നിര' : '🏮 Lantern Row & Bazaar';
     }
-    if (progress < 0.78) {
+    if (progress < 0.68) {
       return lang === 'ml' ? '🌴 ഹട്കെ സ്റ്റോർ മുൻവശം' : '🌴 Hatke Storefront';
     }
-    return lang === 'ml' ? '✨ ഹട്കെയിലേക്ക് സ്വാഗതം' : '✨ Entering Hatke Bazaar...';
+    return lang === 'ml' ? '✨ ഹട്കെയ്ക്കുള്ളിൽ' : '✨ Inside Hatke Store';
   };
 
   return (
     <div
       ref={containerRef}
       id="hero-scroll-container"
-      className="relative h-[220vh] sm:h-[240vh] bg-[#FAF9F6]"
+      className="relative h-[280vh] sm:h-[320vh] bg-[#FAF9F6]"
     >
       {/* Sticky Fullscreen Viewport Layer */}
       <div
@@ -280,7 +260,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
         }}
       >
         {/* Loading Skeleton */}
-        {!isVideoReady && (
+        {!isSceneReady && (
           <div className="absolute inset-0 z-0 flex flex-col items-center justify-center bg-[#FAF9F6]">
             <div className="relative w-16 h-16 sm:w-20 sm:h-20">
               <div className="absolute inset-0 rounded-full border-4 border-[#1F5C3A]/30 animate-ping"></div>
@@ -292,37 +272,33 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
           </div>
         )}
 
-        {/* Dual-responsive Video Layer */}
-        <video
-          ref={videoRef}
-          preload="auto"
-          muted={isMuted}
-          playsInline
-          disablePictureInPicture
-          disableRemotePlayback
-          className={`w-full h-full object-cover filter contrast-[1.03] brightness-[1.02] transform-gpu will-change-transform transition-opacity duration-500 ${
-            isVideoReady ? 'opacity-100' : 'opacity-0'
+        {/* Live Scroll-Driven Three.js 3D Bazaar Scene */}
+        <iframe
+          ref={iframeRef}
+          src="/bazaar-3d.html?embed=1"
+          title="Hatke Bazaar Interactive 3D Walkthrough"
+          className={`relative z-0 w-full h-full border-0 pointer-events-none transition-opacity duration-500 ${
+            isSceneReady ? 'opacity-100' : 'opacity-0'
           }`}
-        >
-          <source
-            src="/scroll-mobile.mp4"
-            type="video/mp4"
-            media="(max-width: 767px), (orientation: portrait)"
-          />
-          <source
-            src="/scroll-desktop.mp4"
-            type="video/mp4"
-          />
-        </video>
+          onLoad={() => {
+            const win = iframeRef.current?.contentWindow as BazaarIframeWindow | null;
+            if (win?.__BAZAAR_EMBED__) {
+              setIsSceneReady(true);
+              const sceneT = Math.min(1, currentProgressRef.current / 0.8);
+              lastSceneTRef.current = sceneT;
+              win.__BAZAAR_EMBED__.setScroll(sceneT);
+            }
+          }}
+        />
 
         {/* Soft Vignettes */}
-        <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black/75 via-black/25 to-transparent pointer-events-none" />
-        <div className="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-[#FAF9F6] via-[#FAF9F6]/80 to-transparent pointer-events-none" />
+        <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black/75 via-black/25 to-transparent pointer-events-none z-10" />
+        <div className="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-[#FAF9F6] via-[#FAF9F6]/80 to-transparent pointer-events-none z-10" />
 
         {/* Intro Overlay: Hatke Brand Card */}
         {introFade > 0.01 && (
           <div
-            className="absolute inset-0 flex flex-col items-center justify-between p-6 sm:p-10 pointer-events-none transition-opacity duration-200"
+            className="absolute inset-0 z-10 flex flex-col items-center justify-between p-6 sm:p-10 pointer-events-none transition-opacity duration-200"
             style={{ opacity: introFade }}
           >
             {/* Top Badge: Green & Yellow */}
@@ -384,12 +360,24 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
 
             <div className="flex items-center gap-2">
               <button
-                onClick={toggleSound}
-                aria-label={isMuted ? 'Unmute video audio' : 'Mute video audio'}
+                onClick={cycleMood}
+                aria-label="Cycle bazaar time of day lighting"
                 className="p-2.5 rounded-full bg-[#FFFFFF] border-2 border-[#111827] text-[#111827] hover:bg-[#FACC15] shadow-[2px_2px_0px_#111827] active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer"
-                title={isMuted ? 'Sound Off (Click to turn on)' : 'Sound On'}
+                title={
+                  mood === 'golden'
+                    ? 'Sunset Mode (Click for Daylight)'
+                    : mood === 'studio'
+                      ? 'Daylight Mode (Click for Night)'
+                      : 'Night Mode (Click for Sunset)'
+                }
               >
-                {isMuted ? <VolumeX className="w-4 h-4 text-[#111827]" /> : <Volume2 className="w-4 h-4 text-[#1F5C3A]" />}
+                {mood === 'golden' ? (
+                  <Sunset className="w-4 h-4 text-[#1F5C3A]" />
+                ) : mood === 'studio' ? (
+                  <Sun className="w-4 h-4 text-[#D97706]" />
+                ) : (
+                  <Moon className="w-4 h-4 text-[#111827]" />
+                )}
               </button>
 
               <button
