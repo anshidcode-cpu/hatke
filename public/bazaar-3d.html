@@ -5973,11 +5973,11 @@ scene.add(hatkeStreetGroup);
   fgGroup.position.y = SIDEWALK_Y;
   scene.add(fgGroup);
 
-  function mountDiorama(d, { side, zCenter, scale = 1.0 }) {
+  function mountDiorama(d, { side, zCenter, scale = 1.0, inwardOffset = 0 }) {
     d.root.scale.setScalar(scale);
     d.root.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
     d.root.position.set(
-      side * (STREET_HALF_W + d.Z_FRONT * scale),
+      side * (STREET_HALF_W - inwardOffset + d.Z_FRONT * scale),
       SIDEWALK_Y - d.Y0 * scale + 0.014,
       zCenter
     );
@@ -11544,7 +11544,7 @@ buildClimbingIvy();
   mountDiorama(buildDailyFindsDiorama(),  { side: -1, zCenter: 13.68, scale: 1.12 });
   mountDiorama(buildStyleLivingDiorama(), { side:  1, zCenter:  8.65, scale: 1.12 });
   // Toys & Craft aligns at bottom green border (-10.10), matching Hatke Street (-10.10)
-  mountDiorama(buildToysCraftDiorama(),   { side: -1, zCenter: -7.92, scale: 1.04 });
+  mountDiorama(buildToysCraftDiorama(),   { side: -1, zCenter: -7.92, scale: 1.04, inwardOffset: 0.68 });
   mountDiorama(buildTechDeskDiorama(),    { side:  1, zCenter: 13.85, scale: 1.04 });
 
   // ---- LEFT FOREGROUND: PRODUCE CRATES, BASKETS, BARREL, APPLIANCES & SPOKED WHEEL CART ----
