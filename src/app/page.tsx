@@ -4,6 +4,8 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Navbar from '@/components/Navbar';
 import HeroSection, { HeroProgressInfo } from '@/components/HeroSection';
 import FolderCategoryNav from '@/components/FolderCategoryNav';
+import CategoryStrip from '@/components/CategoryStrip';
+import CommerceFeed from '@/components/CommerceFeed';
 import Interactive3DShowcase from '@/components/Interactive3DShowcase';
 import ProductCard from '@/components/ProductCard';
 import ProductDetailModal from '@/components/ProductDetailModal';
@@ -13,7 +15,7 @@ import Footer from '@/components/Footer';
 import WishlistDrawer from '@/components/WishlistDrawer';
 import { Product, CategoryFolder, CartItem, Order } from '@/lib/types';
 import { initialCategories, initialProducts } from '@/lib/seed-data';
-import { Sparkles, Eye, ShieldCheck, Grid, ShoppingBag, ArrowUp } from 'lucide-react';
+import { Sparkles, Eye, ShieldCheck, Grid, ShoppingBag, ArrowUp, Tag } from 'lucide-react';
 
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>(initialProducts);
@@ -27,6 +29,7 @@ export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilterCategory, setSelectedFilterCategory] = useState<string>('all');
   const [only3D, setOnly3D] = useState(false);
+  const [onlyUnder499, setOnlyUnder499] = useState(false);
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'rating'>('featured');
   const [appliedDiscount, setAppliedDiscount] = useState<number>(0);
   const [lang, setLang] = useState<'en' | 'ml'>('en');
@@ -189,8 +192,9 @@ export default function HomePage() {
       (selectedFilterCategory === 'home' && (prod.categorySlug === 'home-appliances' || prod.categorySlug === 'ambient-living' || prod.categorySlug === 'modern-sanitation' || prod.category.toLowerCase().includes('home') || prod.category.toLowerCase().includes('appliances')));
 
     const matches3D = !only3D || prod.is3dAvailable;
+    const matchesUnder499 = !onlyUnder499 || prod.price <= 499;
 
-    return matchesSearch && matchesCategory && matches3D;
+    return matchesSearch && matchesCategory && matches3D && matchesUnder499;
   }).sort((a, b) => {
     if (sortBy === 'price-asc') return a.price - b.price;
     if (sortBy === 'price-desc') return b.price - a.price;
@@ -199,12 +203,14 @@ export default function HomePage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#111827] flex flex-col font-hatke-body">
+    <div className="min-h-screen bg-[#F6F2E9] text-[#1A1410] flex flex-col font-hatke-body">
       {/* Top Navigation Bar */}
       <Navbar
         ref={navbarRef}
         cart={cart}
         wishlist={wishlist}
+        products={products}
+        onSelectProduct={(p) => setSelectedProduct(p)}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenWishlist={() => setIsWishlistOpen(true)}
         onSearch={setSearchQuery}
@@ -217,7 +223,22 @@ export default function HomePage() {
         <HeroSection lang={lang} onProgressUpdate={handleHeroProgressUpdate} />
 
         {/* 2. Store Content in Clean Theme */}
-        <div id="store-content" className="relative z-10 bg-[#FAF9F6]">
+        <div id="store-content" className="relative z-10 bg-[#F6F2E9]">
+          {/* Flipkart-style Sticky Category Icon Strip */}
+          <CategoryStrip
+            activeSlug={selectedFilterCategory}
+            onlyUnder499={onlyUnder499}
+            only3D={only3D}
+            lang={lang}
+            onSelectCategory={(slug, opts) => {
+              setSelectedFilterCategory(slug);
+              if (opts?.under499 !== undefined) setOnlyUnder499(opts.under499);
+              if (opts?.is3d !== undefined) setOnly3D(opts.is3d);
+              const el = document.getElementById(opts?.targetId || 'products');
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+          />
+
           {/* Interactive Category Realms */}
           <FolderCategoryNav
             categories={categories}
@@ -225,6 +246,22 @@ export default function HomePage() {
             onSelectProduct={(p) => setSelectedProduct(p)}
             onAddToCart={(p) => handleAddToCart(p, 1)}
             onFilterCatalog={(slug) => setSelectedFilterCategory(slug)}
+            lang={lang}
+          />
+
+          {/* Flipkart x DeoDap Curated Deal Rails */}
+          <CommerceFeed
+            products={products}
+            onSelectProduct={(p) => setSelectedProduct(p)}
+            onAddToCart={(p) => handleAddToCart(p, 1)}
+            onQuickFilter={(opts) => {
+              if (opts.category !== undefined) setSelectedFilterCategory(opts.category);
+              if (opts.under499 !== undefined) setOnlyUnder499(opts.under499);
+              if (opts.is3d !== undefined) setOnly3D(opts.is3d);
+              if (opts.sort) setSortBy(opts.sort);
+              const el = document.getElementById('products');
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
             lang={lang}
           />
 
@@ -239,8 +276,8 @@ export default function HomePage() {
 
           {/* 4. Complete Catalog & Filtering Grid */}
           <section id="products" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
-            {/* Promo Banner Card in Haldi Yellow */}
-            <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-[#FACC15] border-3 border-[#111827] shadow-[5px_5px_0px_#111827] flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative">
+            {/* Promo Banner Card in Edition 03 Mango */}
+            <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-[#F4A62A] border-3 border-[#1A1410] shadow-[5px_5px_0px_#1A1410] flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative">
               <div className="max-w-xl z-10">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1F5C3A] text-white text-xs font-black uppercase tracking-wider mb-3 shadow-xs">
                   <span>✨ {lang === 'ml' ? 'ഈ ആഴ്ചയിലെ പുതിയ കണ്ടെത്തലുകൾ' : 'NEW THIS WEEK'}</span>
@@ -292,6 +329,18 @@ export default function HomePage() {
 
               {/* Filter and Sort Controls */}
               <div className="flex flex-wrap items-center gap-3">
+                <button
+                  onClick={() => setOnlyUnder499(!onlyUnder499)}
+                  className={`px-3.5 py-2 rounded-full text-xs font-black border-2 border-[#1A1410] transition-all flex items-center gap-1.5 cursor-pointer ${
+                    onlyUnder499
+                      ? 'bg-[#F4A62A] text-[#1A1410] shadow-[2px_2px_0px_#1A1410]'
+                      : 'bg-[#FFFFFF] text-[#1A1410] shadow-[2px_2px_0px_#1A1410] hover:bg-[#F6F2E9]'
+                  }`}
+                >
+                  <Tag className="w-3.5 h-3.5 text-[#1F5C3A]" />
+                  <span>{lang === 'ml' ? '₹499 താഴെ' : 'Under ₹499'}</span>
+                </button>
+
                 <button
                   onClick={() => setOnly3D(!only3D)}
                   className={`px-3.5 py-2 rounded-full text-xs font-black border-2 border-[#111827] transition-all flex items-center gap-1.5 cursor-pointer ${
@@ -366,6 +415,7 @@ export default function HomePage() {
                   onClick={() => {
                     setSelectedFilterCategory('all');
                     setOnly3D(false);
+                    setOnlyUnder499(false);
                     setSearchQuery('');
                   }}
                   className="mt-4 desi-btn hatke-btn-yellow text-xs px-5 py-2 cursor-pointer"
@@ -423,10 +473,13 @@ export default function HomePage() {
               </div>
 
               {/* Decorative Giant Hatke Watermark Wordmark */}
-              <div className="absolute -right-6 -bottom-10 opacity-5 pointer-events-none hidden md:block select-none">
-                <span className="text-[180px] font-black text-[#1F5C3A] font-hatke-title leading-none">
-                  Hat<span className="hatke-k-tilt text-[#FACC15]">k</span>e
-                </span>
+              <div className="absolute -right-4 -bottom-4 opacity-10 pointer-events-none hidden md:block select-none">
+                <img
+                  src="/brand/wordmark-leaf.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="w-72 lg:w-96 h-auto object-contain"
+                />
               </div>
             </div>
           </section>
@@ -460,6 +513,8 @@ export default function HomePage() {
         onClose={() => setSelectedProduct(null)}
         onAddToCart={(p, q) => handleAddToCart(p, q)}
         onBuyNow={(p, q) => handleBuyNow(p, q)}
+        isWishlisted={selectedProduct ? wishlist.includes(selectedProduct.id) : false}
+        onToggleWishlist={handleToggleWishlist}
         lang={lang}
       />
 

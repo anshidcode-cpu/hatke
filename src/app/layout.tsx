@@ -6,7 +6,11 @@ export const metadata: Metadata = {
   description: 'Desi at heart. Made for every Indian home. Launching first in Kerala. Useful first, honest prices, real delivery dates shown before you pay.',
   keywords: ['Hatke', 'Hatke Store', 'Kerala', 'Everyday finds', 'Desi at heart', 'Indian home products', 'Clever finds'],
   icons: {
-    icon: '/favicon.ico',
+    icon: [
+      { url: '/brand/k-symbol-mango.png', type: 'image/png' },
+      { url: '/favicon.ico' },
+    ],
+    apple: '/brand/k-symbol-mango.png',
   },
 };
 
