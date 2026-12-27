@@ -9013,6 +9013,7 @@ function buildTechDeskDiorama() {
 
     // Inject world-space procedural fBM weathering, ground dampness & Fresnel rim light
     function enhanceMaterialWithWorldShaders(mat, { noiseAmt = 0.08, dampAmt = 0.16, rimAmt = 0.18, rimColor = [1.0, 0.96, 0.90] } = {}) {
+      mat.customProgramCacheKey = () => `world_enh_${noiseAmt}_${dampAmt}_${rimAmt}_${rimColor.join(',')}`;
       mat.onBeforeCompile = (shader) => {
         shader.uniforms.uNoiseAmt = { value: noiseAmt };
         shader.uniforms.uDampAmt = { value: dampAmt };
@@ -10581,6 +10582,7 @@ function makeEaselPaintingTex() {
 ============================================================================ */
 function applyWorldWeatherAndFresnel(mat, opts = {}) {
   const { noiseStrength = 0.11, dampHeight = 0.55, dampStrength = 0.22, fresnelStrength = 0.14, fresnelColor = new THREE.Color('#fff1dc') } = opts;
+  mat.customProgramCacheKey = () => `world_weath_${noiseStrength}_${dampHeight}_${dampStrength}_${fresnelStrength}_${fresnelColor.getHexString()}`;
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uNoiseStr = { value: noiseStrength };
     shader.uniforms.uDampH = { value: dampHeight };
@@ -11799,6 +11801,275 @@ let lanternSwayGroup = null;
   addInst(bulbGeo, matBulb, bulbMats);
   for (const [lMat, matsArr] of lanternMatsByMat) addInst(sphereGeo, lMat, matsArr, true);
 }
+
+// =========================================================================
+// 12B. STATIC MESH & SMALL-INSTANCE DRAW-CALL BATCHING (PRESERVES MATERIALS, UV & SHADOWS)
+// =========================================================================
+(() => {
+  scene.updateMatrixWorld(true);
+  const excluded = new Set([skyDome, doorPivots.left, doorPivots.right]);
+  const isExcludedTree = (obj) => {
+    for (let o = obj; o; o = o.parent) {
+      if (excluded.has(o) || o.visible === false) return true;
+      // Keep terrain + animated wind-swayed lanterns + bird groups untouched
+      if (o.name === 'MarketTerrainSurroundings' || o.name === 'BazaarBirds') return true;
+    }
+    return false;
+  };
+
+  // Canonical shared PBR material pool (including deterministic world/arch shader variants)
+  const sharedSolidMats = new Map();
+  const getBatchMaterial = (mat) => {
+    const hasCustomOBC = mat.onBeforeCompile && mat.onBeforeCompile !== THREE.Material.prototype.onBeforeCompile;
+    const obcKey = hasCustomOBC ? (mat.customProgramCacheKey?.() || '') : '';
+    const isPoolableOBC = obcKey.startsWith('bazaar_arch_') || obcKey.startsWith('world_enh_') || obcKey.startsWith('world_weath_');
+    if (hasCustomOBC && !isPoolableOBC) {
+      return { mat, bakeMatColor: false };
+    }
+    const isStd = mat.type === 'MeshStandardMaterial';
+    const isPhys = mat.type === 'MeshPhysicalMaterial';
+    if (!isStd && !isPhys) return { mat, bakeMatColor: false };
+
+    const canBakeColor =
+      !mat.map && !mat.normalMap && !mat.roughnessMap && !mat.metalnessMap &&
+      !mat.aoMap && !mat.emissiveMap && !mat.alphaMap && !mat.bumpMap &&
+      (!mat.emissive || mat.emissive.getHex() === 0) &&
+      !mat.transparent && !mat.vertexColors;
+
+    const sig = [
+      mat.type,
+      obcKey,
+      canBakeColor ? 'VC' : (mat.color ? mat.color.getHexString() : 'fff'),
+      mat.emissive ? mat.emissive.getHexString() : '0',
+      mat.emissiveIntensity || 0,
+      Math.round((mat.roughness ?? 1) * 100),
+      Math.round((mat.metalness ?? 0) * 100),
+      mat.transparent ? 1 : 0,
+      Math.round((mat.opacity ?? 1) * 100),
+      mat.side,
+      mat.alphaTest || 0,
+      isPhys ? Math.round((mat.clearcoat || 0) * 100) : 0,
+      isPhys ? Math.round((mat.clearcoatRoughness || 0) * 100) : 0,
+      isPhys ? Math.round((mat.transmission || 0) * 100) : 0,
+      mat.map ? mat.map.uuid : '',
+      mat.normalMap ? mat.normalMap.uuid : '',
+      mat.roughnessMap ? mat.roughnessMap.uuid : '',
+      mat.aoMap ? mat.aoMap.uuid : '',
+      mat.emissiveMap ? mat.emissiveMap.uuid : '',
+      mat.vertexColors ? 1 : 0
+    ].join(':');
+
+    if (canBakeColor) {
+      let vcMat = sharedSolidMats.get(sig);
+      if (!vcMat) {
+        vcMat = mat.clone();
+        vcMat.color.setHex(0xffffff);
+        vcMat.vertexColors = true;
+        if (hasCustomOBC) {
+          vcMat.onBeforeCompile = mat.onBeforeCompile;
+          vcMat.customProgramCacheKey = mat.customProgramCacheKey;
+        }
+        vcMat.needsUpdate = true;
+        sharedSolidMats.set(sig, vcMat);
+      }
+      return { mat: vcMat, bakeMatColor: true, origColor: mat.color };
+    }
+    let eqMat = sharedSolidMats.get(sig);
+    if (!eqMat) { sharedSolidMats.set(sig, mat); eqMat = mat; }
+    return { mat: eqMat, bakeMatColor: false };
+  };
+
+  const buckets = new Map();
+  const candidates = [];
+  scene.traverse((obj) => {
+    if (!obj.isMesh || obj.isSkinnedMesh) return;
+    if (isExcludedTree(obj)) return;
+    // Keep huge instanced batches (>32) & animated wind lanterns (customProgramCacheKey contains lsway) instanced
+    if (obj.isInstancedMesh) {
+      const cacheKey = obj.material?.customProgramCacheKey?.() || '';
+      if (obj.count > 32 || cacheKey.includes('lsway')) return;
+    }
+    const mat = obj.material;
+    if (!mat || Array.isArray(mat) || mat.isShaderMaterial) return;
+    const geo = obj.geometry;
+    if (!geo || !geo.attributes || !geo.attributes.position) return;
+    if (obj.morphTargetInfluences && obj.morphTargetInfluences.length) return;
+    candidates.push(obj);
+  });
+
+  const tempToDispose = [];
+  const _instMat = new THREE.Matrix4();
+  const _worldMat = new THREE.Matrix4();
+  const _instCol = new THREE.Color();
+
+  for (const mesh of candidates) {
+    const origGeo = mesh.geometry;
+    let g = origGeo.index ? origGeo.toNonIndexed() : origGeo;
+    if (g !== origGeo) tempToDispose.push(g);
+    if (!g.attributes.normal) {
+      if (g === origGeo) {
+        g = origGeo.clone();
+        tempToDispose.push(g);
+      }
+      g.computeVertexNormals();
+    }
+    const posAttr = g.attributes.position;
+    const vc = posAttr ? posAttr.count : 0;
+    if (vc < 3 || vc % 3 !== 0) continue;
+
+    const resolved = getBatchMaterial(mesh.material);
+    const a = g.attributes;
+    const colSize = (a.color || resolved.bakeMatColor || (mesh.isInstancedMesh && mesh.instanceColor)) ? Math.max(3, a.color ? a.color.itemSize : 3) : 0;
+    const key = [
+      resolved.mat.uuid,
+      mesh.castShadow ? 1 : 0,
+      mesh.receiveShadow ? 1 : 0,
+      mesh.renderOrder || 0,
+      a.uv ? 1 : 0,
+      a.uv1 ? 1 : 0,
+      a.uv2 ? 1 : 0,
+      colSize
+    ].join('|');
+
+    let list = buckets.get(key);
+    if (!list) { list = []; buckets.set(key, list); }
+
+    if (mesh.isInstancedMesh) {
+      for (let idx = 0; idx < mesh.count; idx++) {
+        mesh.getMatrixAt(idx, _instMat);
+        const wm = new THREE.Matrix4().multiplyMatrices(mesh.matrixWorld, _instMat);
+        let mulCol = resolved.bakeMatColor && resolved.origColor ? resolved.origColor.clone() : null;
+        if (mesh.instanceColor) {
+          mesh.getColorAt(idx, _instCol);
+          mulCol = mulCol ? mulCol.multiply(_instCol) : _instCol.clone();
+        }
+        list.push({ mesh, geo: g, vc, matrixWorld: wm, mulColor: mulCol, batchMat: resolved.mat });
+      }
+    } else {
+      list.push({
+        mesh,
+        geo: g,
+        vc,
+        matrixWorld: mesh.matrixWorld,
+        mulColor: resolved.bakeMatColor && resolved.origColor ? resolved.origColor : null,
+        batchMat: resolved.mat
+      });
+    }
+  }
+
+  const batchRoot = new THREE.Group();
+  batchRoot.name = 'BatchedStaticScene';
+  const _v = new THREE.Vector3();
+  const _n = new THREE.Vector3();
+  const _nm = new THREE.Matrix3();
+  const removedMeshes = new Set();
+  let batchIdx = 0;
+
+  for (const items of buckets.values()) {
+    if (items.length < 2) continue;
+    let totalVerts = 0;
+    for (const it of items) totalVerts += it.vc;
+    if (totalVerts <= 0) continue;
+
+    let hasUv = true, hasUv1 = true, hasUv2 = true, colSize = 0;
+    for (const it of items) {
+      const a = it.geo.attributes;
+      if (!a.uv) hasUv = false;
+      if (!a.uv1) hasUv1 = false;
+      if (!a.uv2) hasUv2 = false;
+      if (a.color) colSize = Math.max(colSize, a.color.itemSize);
+      if (it.mulColor) colSize = Math.max(colSize, 3);
+    }
+
+    const posArr = new Float32Array(totalVerts * 3);
+    const normArr = new Float32Array(totalVerts * 3);
+    const uvArr = hasUv ? new Float32Array(totalVerts * 2) : null;
+    const uv1Arr = hasUv1 ? new Float32Array(totalVerts * 2) : null;
+    const uv2Arr = hasUv2 ? new Float32Array(totalVerts * 2) : null;
+    const colArr = colSize ? new Float32Array(totalVerts * colSize) : null;
+
+    let vOff = 0;
+    for (const it of items) {
+      const { mesh, geo, vc, matrixWorld: mw, mulColor } = it;
+      const flipWinding = mw.determinant() < 0;
+      _nm.getNormalMatrix(mw);
+      const pAttr = geo.attributes.position;
+      const nAttr = geo.attributes.normal;
+      const uAttr = hasUv ? geo.attributes.uv : null;
+      const u1Attr = hasUv1 ? geo.attributes.uv1 : null;
+      const u2Attr = hasUv2 ? geo.attributes.uv2 : null;
+      const cAttr = geo.attributes.color || null;
+
+      for (let i = 0; i < vc; i += 3) {
+        const triOrder = flipWinding ? [i, i + 2, i + 1] : [i, i + 1, i + 2];
+        for (let k = 0; k < 3; k++) {
+          const src = triOrder[k];
+          const dst = vOff++;
+
+          _v.fromBufferAttribute(pAttr, src).applyMatrix4(mw);
+          posArr[dst * 3] = _v.x;
+          posArr[dst * 3 + 1] = _v.y;
+          posArr[dst * 3 + 2] = _v.z;
+
+          _n.fromBufferAttribute(nAttr, src).applyMatrix3(_nm).normalize();
+          normArr[dst * 3] = _n.x;
+          normArr[dst * 3 + 1] = _n.y;
+          normArr[dst * 3 + 2] = _n.z;
+
+          if (uvArr) {
+            uvArr[dst * 2] = uAttr.getX(src);
+            uvArr[dst * 2 + 1] = uAttr.getY(src);
+          }
+          if (uv1Arr) {
+            uv1Arr[dst * 2] = u1Attr.getX(src);
+            uv1Arr[dst * 2 + 1] = u1Attr.getY(src);
+          }
+          if (uv2Arr) {
+            uv2Arr[dst * 2] = u2Attr.getX(src);
+            uv2Arr[dst * 2 + 1] = u2Attr.getY(src);
+          }
+          if (colArr) {
+            let r = 1, g0 = 1, b = 1, al = 1;
+            if (cAttr) {
+              r = cAttr.getX(src); g0 = cAttr.getY(src); b = cAttr.getZ(src);
+              if (cAttr.itemSize === 4) al = cAttr.getW(src);
+            }
+            if (mulColor) { r *= mulColor.r; g0 *= mulColor.g; b *= mulColor.b; }
+            colArr[dst * colSize] = r;
+            colArr[dst * colSize + 1] = g0;
+            colArr[dst * colSize + 2] = b;
+            if (colSize === 4) colArr[dst * 4 + 3] = al;
+          }
+        }
+      }
+      removedMeshes.add(mesh);
+    }
+
+    const mergedGeo = new THREE.BufferGeometry();
+    mergedGeo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+    mergedGeo.setAttribute('normal', new THREE.BufferAttribute(normArr, 3));
+    if (uvArr) mergedGeo.setAttribute('uv', new THREE.BufferAttribute(uvArr, 2));
+    if (uv1Arr) mergedGeo.setAttribute('uv1', new THREE.BufferAttribute(uv1Arr, 2));
+    if (uv2Arr) mergedGeo.setAttribute('uv2', new THREE.BufferAttribute(uv2Arr, 2));
+    if (colArr) mergedGeo.setAttribute('color', new THREE.BufferAttribute(colArr, colSize));
+    mergedGeo.computeBoundingBox();
+    mergedGeo.computeBoundingSphere();
+
+    const first = items[0];
+    const batchedMesh = new THREE.Mesh(mergedGeo, first.batchMat);
+    batchedMesh.name = 'BatchedStatic_' + (batchIdx++);
+    batchedMesh.castShadow = first.mesh.castShadow;
+    batchedMesh.receiveShadow = first.mesh.receiveShadow;
+    batchedMesh.renderOrder = first.mesh.renderOrder;
+    batchRoot.add(batchedMesh);
+  }
+
+  for (const m of removedMeshes) {
+    if (m.parent) m.parent.remove(m);
+  }
+  for (const tg of tempToDispose) tg.dispose();
+  if (batchRoot.children.length > 0) scene.add(batchRoot);
+})();
 
 // (Market people removed cleanly as requested)
 
