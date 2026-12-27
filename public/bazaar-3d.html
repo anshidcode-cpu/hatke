@@ -1578,12 +1578,25 @@ const getVPSize = () => ({
   w: Math.max(container.clientWidth || window.innerWidth || document.documentElement.clientWidth || 360, 1),
   h: Math.max(container.clientHeight || window.innerHeight || document.documentElement.clientHeight || 640, 1)
 });
+const IS_EMBED_MODE = new URLSearchParams(window.location.search).get('embed') === '1';
+if (IS_EMBED_MODE) {
+  document.documentElement.classList.add('embed-mode');
+  document.body.classList.add('embed-mode');
+}
+const getEffectiveDpr = (w, h) => {
+  const raw = window.devicePixelRatio || 1;
+  const isNarrow = Math.min(w, h) < 768;
+  return IS_EMBED_MODE
+    ? Math.min(raw, isNarrow ? 1.15 : 1.35)
+    : Math.min(raw, isNarrow ? 1.35 : 1.65);
+};
 const vp0 = getVPSize();
+const effectiveDpr0 = getEffectiveDpr(vp0.w, vp0.h);
 const camera = new THREE.PerspectiveCamera(52, vp0.w / vp0.h, 0.22, 390);
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ antialias: !IS_EMBED_MODE, powerPreference: 'high-performance' });
 if (!renderer || !renderer.getContext()) throw new Error('WebGL context could not be initialized.');
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+renderer.setPixelRatio(effectiveDpr0);
 renderer.setSize(vp0.w, vp0.h);
 renderer.domElement.style.display = 'block';
 renderer.shadowMap.enabled = true;
@@ -1609,7 +1622,7 @@ renderer.domElement.addEventListener('webglcontextrestored', () => {
 // =========================================================================
 // Procedural seamless cloud texture (R: billowy cumulus, G: wispy cirrus, B: fine edge detail)
 const cloudNoiseTex = (() => {
-  const S = 512;
+  const S = 256;
   const c = document.createElement('canvas'); c.width = c.height = S;
   const ctx = c.getContext('2d');
   const img = ctx.createImageData(S, S);
@@ -1736,29 +1749,13 @@ const skyMat = new THREE.ShaderMaterial({
       );
     }
 
-    // Domain-warped 5-octave volumetric FBM for sculptural, billowing real clouds
-    float cloudFbm(vec2 p) {
-      float v = 0.0;
-      float amp = 0.52;
-      mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
-      for (int i = 0; i < 5; i++) {
-        v += amp * vNoise(p);
-        p = rot * p * 2.06 + vec2(13.7, -9.2);
-        amp *= 0.50;
-      }
-      return v;
-    }
-
+    // Fast hardware-filtered cloud lookups from pre-baked seamless uCloudTex (R: cumulus, G: cirrus, B: puff detail)
     float evalCumulus(vec2 uv, float tDrift) {
-      vec2 p = uv + vec2(tDrift * 0.028, -tDrift * 0.011);
-      // Organic wind-shear domain warp so clouds have wispy billowy shapes
-      vec2 warp = vec2(
-        cloudFbm(p * 0.65 + vec2(4.2, 1.7)),
-        cloudFbm(p * 0.65 + vec2(-2.9, 6.4))
-      );
-      float base = cloudFbm(p + (warp - 0.5) * 1.15);
-      // Secondary puffy billow ridge
-      float billow = cloudFbm(p * 1.85 + vec2(7.1, -3.4));
+      vec2 p = uv * 0.23 + vec2(tDrift * 0.0055, -tDrift * 0.0022);
+      vec3 s1 = texture2D(uCloudTex, p).rgb;
+      vec3 s2 = texture2D(uCloudTex, p * 1.92 + vec2(0.37, -0.21)).rgb;
+      float base = s1.r * 0.72 + s2.r * 0.28;
+      float billow = s1.b * 0.62 + s2.b * 0.38;
       return base * 0.74 + billow * 0.26;
     }
 
@@ -1816,7 +1813,7 @@ const skyMat = new THREE.ShaderMaterial({
         // Subtle tilted Milky Way band across the night dome
         vec3 mwAxis = normalize(vec3(0.42, 0.54, -0.73));
         float mwBand = exp(-pow(dot(dir, mwAxis) * 4.6, 2.0));
-        float mwDust = cloudFbm(dir.xz / (dir.y + 0.42) * 2.2);
+        float mwDust = texture2D(uCloudTex, dir.xz / (dir.y + 0.42) * 0.42).r;
         sky += vec3(0.045, 0.068, 0.13) * mwBand * (0.35 + 0.85 * mwDust) * starVis;
 
         // 3 star magnitude layers (bright constellations + medium + dense pinpoint field)
@@ -1844,7 +1841,7 @@ const skyMat = new THREE.ShaderMaterial({
         vec2 pCir = (dir.xz / (dir.y + 0.34)) * 2.10;
 
         // Layer A: High wispy cirrus streaks (dawn, daylight, sunset)
-        float cirN = cloudFbm(pCir * vec2(1.4, 0.55) + vec2(uTime * 0.014, -uTime * 0.005));
+        float cirN = texture2D(uCloudTex, pCir * vec2(0.28, 0.11) + vec2(uTime * 0.0030, -uTime * 0.0010)).g;
         float cirrus = smoothstep(0.50, 0.76, cirN) * horizonMask * (1.0 - uNightMix * 0.80) * 0.58;
 
         // Layer B: Billowing volumetric cumulus cloud banks
@@ -11814,7 +11811,7 @@ scene.add(hemi);
 const sunKey = new THREE.DirectionalLight(0xffbe73, 2.85);
 sunKey.position.set(14, 13, -22);
 sunKey.castShadow = true;
-const shadowSz = Math.min(window.innerWidth < 768 ? 1024 : 2048, renderer.capabilities.maxTextureSize || 1024);
+const shadowSz = Math.min(window.innerWidth < 768 ? 1024 : (IS_EMBED_MODE ? 1536 : 2048), renderer.capabilities.maxTextureSize || 1024);
 sunKey.shadow.mapSize.set(shadowSz, shadowSz);
 sunKey.shadow.radius = 4;
 sunKey.shadow.camera.left = -32;
@@ -11998,22 +11995,22 @@ const SunRaysShader = {
       vec3 col = base.rgb;
 
       if (uRayStrength > 0.001) {
-        // Tracked & mapped radial occlusion: 24 deterministic steps (zero jitter = zero flicker)
-        vec2 delta = (vUv - uSunUV) * (0.76 / 24.0);
+        // Tracked & mapped radial occlusion: 16 deterministic steps (zero jitter = zero flicker)
+        vec2 delta = (vUv - uSunUV) * (0.76 / 16.0);
         vec2 tc = vUv;
         float illumDecay = 1.0;
         float accum = 0.0;
         vec3 rayNorm = normalize(max(uRayColor, vec3(0.05)));
 
-        for (int i = 0; i < 24; i++) {
+        for (int i = 0; i < 16; i++) {
           tc -= delta;
           if (tc.x >= 0.0 && tc.x <= 1.0 && tc.y >= 0.0 && tc.y <= 1.0) {
             vec3 s = texture2D(tDiffuse, tc).rgb;
             float luma = dot(s, vec3(0.2126, 0.7152, 0.0722));
             float skyMatch = smoothstep(0.52, 1.15, luma) * smoothstep(0.28, 1.05, dot(s, rayNorm));
-            accum += skyMatch * illumDecay * 0.16;
+            accum += skyMatch * illumDecay * 0.24;
           }
-          illumDecay *= 0.935;
+          illumDecay *= 0.905;
         }
 
         float radialDist = length((vUv - uSunUV) * vec2(uAspect, 1.0));
@@ -12032,12 +12029,15 @@ const SunRaysShader = {
 };
 
 const vpInit = getVPSize();
+const composerSamples = IS_EMBED_MODE
+  ? (Math.min(vpInit.w, vpInit.h) < 768 ? 0 : Math.min(2, renderer.capabilities.maxSamples || 0))
+  : Math.min(4, renderer.capabilities.maxSamples || 0);
 const composerRT = new THREE.WebGLRenderTarget(vpInit.w, vpInit.h, {
   type: THREE.HalfFloatType,
-  samples: Math.min(4, renderer.capabilities.maxSamples || 0)
+  samples: composerSamples
 });
 const composer = new EffectComposer(renderer, composerRT);
-composer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+composer.setPixelRatio(getEffectiveDpr(vpInit.w, vpInit.h));
 composer.setSize(vpInit.w, vpInit.h);
 
 const renderPass = new RenderPass(scene, camera);
@@ -12049,7 +12049,12 @@ renderPass.render = (r, wb, rb, delta, maskActive) => {
   _sceneStats.triangles = r.info.render.triangles;
 };
 const sunRaysPass = new ShaderPass(SunRaysShader);
-const bloomPass = new UnrealBloomPass(new THREE.Vector2(vpInit.w, vpInit.h), 0.20, 0.38, 0.96);
+const bloomPass = new UnrealBloomPass(
+  new THREE.Vector2(Math.max(1, Math.floor(vpInit.w * 0.5)), Math.max(1, Math.floor(vpInit.h * 0.5))),
+  0.20,
+  0.38,
+  0.96
+);
 const outputPass = new OutputPass();
 
 composer.addPass(renderPass);
@@ -12627,7 +12632,7 @@ function applyScrollToCamera(t) {
   const { w, h } = getVPSize();
   const asp = w / Math.max(1, h);
   const targetFov = desiredFovFor(t, true);
-  if (Math.abs(camera.fov - targetFov) > 0.02) {
+  if (Math.abs(camera.fov - targetFov) > 0.06) {
     camera.fov = targetFov;
     camera.updateProjectionMatrix();
   }
@@ -12648,7 +12653,7 @@ function applyScrollToCamera(t) {
   _lookTarget.copy(_walkPos).add(_lookVec);
   camera.lookAt(_lookTarget);
   doorOpenTarget = THREE.MathUtils.smoothstep(t, 0.62, 0.86);
-  updateScrollUI(t);
+  if (!IS_EMBED_MODE) updateScrollUI(t);
 }
 
 function setScrollTarget(t, resetLook = false) {
@@ -12891,13 +12896,16 @@ document.getElementById('btn-tour').addEventListener('click', () => {
 
 function handleResize() {
   const { w, h } = getVPSize();
+  const dpr = getEffectiveDpr(w, h);
   camera.aspect = w / h;
   camera.fov = desiredFovFor(scrollCur, scrollMode);
   camera.updateProjectionMatrix();
+  renderer.setPixelRatio(dpr);
   renderer.setSize(w, h);
+  composer.setPixelRatio(dpr);
   composer.setSize(w, h);
-  bloomPass.setSize(w, h);
-  updateScrollUI(scrollCur);
+  bloomPass.setSize(Math.max(1, Math.floor(w * 0.5)), Math.max(1, Math.floor(h * 0.5)));
+  if (!IS_EMBED_MODE) updateScrollUI(scrollCur);
 }
 window.addEventListener('resize', handleResize);
 if (typeof ResizeObserver !== 'undefined') new ResizeObserver(handleResize).observe(container);
@@ -12946,16 +12954,21 @@ function syncCamNow() {
   doorPivots.right.rotation.y = -openAngle;
 }
 
-// Expose QA & website embed hooks on window
-const IS_EMBED_MODE = new URLSearchParams(window.location.search).get('embed') === '1';
-if (IS_EMBED_MODE) {
-  document.documentElement.classList.add('embed-mode');
-  document.body.classList.add('embed-mode');
+// Expose QA & website embed hooks on window (IS_EMBED_MODE initialized above)
+let lastShadowDoor = 0;
+function maybeQueueDoorShadow(doorVal) {
+  if (
+    Math.abs(doorVal - lastShadowDoor) >= 0.055 ||
+    (doorVal <= 0.002 && lastShadowDoor > 0.002) ||
+    (doorVal >= 0.998 && lastShadowDoor < 0.998)
+  ) {
+    lastShadowDoor = doorVal;
+    renderer.shadowMap.needsUpdate = true;
+  }
 }
 
 function setEmbedScrollImmediate(t) {
   const clamped = Math.max(0, Math.min(1, Number(t) || 0));
-  const prevDoor = doorOpenCur;
   scrollMode = true;
   tourOn = false;
   scrollVel = 0;
@@ -12968,9 +12981,7 @@ function setEmbedScrollImmediate(t) {
   const openAngle = doorOpenCur * (Math.PI * 0.46);
   doorPivots.left.rotation.y  =  openAngle;
   doorPivots.right.rotation.y = -openAngle;
-  if (Math.abs(doorOpenCur - prevDoor) > 0.001) {
-    renderer.shadowMap.needsUpdate = true;
-  }
+  maybeQueueDoorShadow(doorOpenCur);
   if (qaPaused) renderScene();
 }
 
@@ -12978,7 +12989,11 @@ window.__BAZAAR_EMBED__ = {
   setScroll: setEmbedScrollImmediate,
   setSunTime,
   setMood,
-  setPaused: (v) => { qaPaused = Boolean(v); }
+  setPaused: (v) => {
+    const nextPaused = Boolean(v);
+    if (qaPaused && !nextPaused) lastT = performance.now();
+    qaPaused = nextPaused;
+  }
 };
 
 if (IS_EMBED_MODE) {
@@ -12992,6 +13007,8 @@ if (IS_EMBED_MODE) {
       setSunTime(msg.hours);
     } else if (msg.type === 'HATKE_SET_MOOD') {
       setMood(msg.mood);
+    } else if (msg.type === 'HATKE_SET_PAUSED') {
+      window.__BAZAAR_EMBED__.setPaused(msg.paused);
     }
   });
 }
@@ -13106,7 +13123,7 @@ function animate(now) {
     const openAngle = doorOpenCur * (Math.PI * 0.46);
     doorPivots.left.rotation.y  =  openAngle;
     doorPivots.right.rotation.y = -openAngle;
-    renderer.shadowMap.needsUpdate = true;
+    maybeQueueDoorShadow(doorOpenCur);
   }
 
   renderScene();
