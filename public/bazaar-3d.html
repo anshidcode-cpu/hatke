@@ -2388,30 +2388,61 @@ function createAwningTex(stripes = 18, colA = '#185335', colB = '#f2ebd9') {
 
 function createHatkeSignTex() {
   const w = 1024, h = 512, c = makeCanvas(w, h), ctx = c.getContext('2d');
-  ctx.fillStyle = '#f5eee0'; ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = 'rgba(160,130,85,0.05)';
-  for (let i = 0; i < 600; i++) ctx.fillRect(Math.random()*w, Math.random()*h, 6+Math.random()*14, 2);
-  ctx.save();
-  ctx.strokeStyle = '#c89b44'; ctx.lineWidth = 4; ctx.setLineDash([5, 7]);
-  ctx.beginPath();
-  ctx.moveTo(46, 126); ctx.lineTo(270, 126);
-  ctx.quadraticCurveTo(335, 126, 372, 74); ctx.quadraticCurveTo(512, 22, 652, 74); ctx.quadraticCurveTo(689, 126, 754, 126);
-  ctx.lineTo(978, 126); ctx.lineTo(978, 386); ctx.lineTo(754, 386);
-  ctx.quadraticCurveTo(689, 386, 652, 438); ctx.quadraticCurveTo(512, 490, 372, 438); ctx.quadraticCurveTo(335, 386, 270, 386);
-  ctx.lineTo(46, 386); ctx.closePath(); ctx.stroke();
-  ctx.restore();
-  ctx.fillStyle = '#2b3b31'; ctx.font = '700 22px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText('ESTD', w / 2 - 96, 102); ctx.fillText('2026', w / 2 + 96, 102);
-  ctx.beginPath(); ctx.arc(w / 2, 100, 34, 0, Math.PI * 2);
-  ctx.fillStyle = '#f5e8c8'; ctx.fill();
-  ctx.lineWidth = 3.5; ctx.strokeStyle = '#c89b44'; ctx.stroke();
+  const paintBase = () => {
+    ctx.fillStyle = '#f5eee0'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(160,130,85,0.05)';
+    for (let i = 0; i < 600; i++) ctx.fillRect((i * 73) % w, (i * 137) % h, 8 + (i % 14), 2);
+    ctx.save();
+    ctx.strokeStyle = '#c89b44'; ctx.lineWidth = 4; ctx.setLineDash([5, 7]);
+    ctx.beginPath();
+    ctx.moveTo(46, 126); ctx.lineTo(270, 126);
+    ctx.quadraticCurveTo(335, 126, 372, 74); ctx.quadraticCurveTo(512, 22, 652, 74); ctx.quadraticCurveTo(689, 126, 754, 126);
+    ctx.lineTo(978, 126); ctx.lineTo(978, 386); ctx.lineTo(754, 386);
+    ctx.quadraticCurveTo(689, 386, 652, 438); ctx.quadraticCurveTo(512, 490, 372, 438); ctx.quadraticCurveTo(335, 386, 270, 386);
+    ctx.lineTo(46, 386); ctx.closePath(); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#2b3b31'; ctx.font = '700 22px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('ESTD', w / 2 - 96, 102); ctx.fillText('2026', w / 2 + 96, 102);
+    ctx.beginPath(); ctx.arc(w / 2, 100, 34, 0, Math.PI * 2);
+    ctx.fillStyle = '#f5e8c8'; ctx.fill();
+    ctx.lineWidth = 3.5; ctx.strokeStyle = '#c89b44'; ctx.stroke();
+    ctx.fillStyle = '#223328'; ctx.font = '600 34px Inter, sans-serif';
+    ctx.fillText('Har cheez, thoda hatke.', w / 2, 412);
+  };
+  paintBase();
+  // Instant synchronous fallback before official PDF wordmark loads
   ctx.fillStyle = '#185234'; ctx.font = '800 38px "Plus Jakarta Sans", Inter, sans-serif';
   ctx.fillText('k', w / 2, 103);
-  ctx.fillStyle = '#185234'; ctx.font = '800 208px "Plus Jakarta Sans", Inter, sans-serif';
   ctx.fillText('Hatke', w / 2, 272);
-  ctx.fillStyle = '#223328'; ctx.font = '600 34px Inter, sans-serif';
-  ctx.fillText('Har cheez, thoda hatke.', w / 2, 410);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+
+  // Swap onto official Edition 03 PDF transparent logos as soon as loaded
+  const wmImg = new Image();
+  const kImg = new Image();
+  let loadedCount = 0;
+  const tryPaintBrand = () => {
+    loadedCount++;
+    paintBase();
+    if (kImg.complete && kImg.naturalWidth > 0) {
+      ctx.drawImage(kImg, w / 2 - 26, 74, 52, 52);
+    } else {
+      ctx.fillStyle = '#185234'; ctx.font = '800 38px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText('k', w / 2, 103);
+    }
+    if (wmImg.complete && wmImg.naturalWidth > 0) {
+      const targetH = 176;
+      const targetW = targetH * (wmImg.naturalWidth / wmImg.naturalHeight);
+      ctx.drawImage(wmImg, (w - targetW) / 2, 178, targetW, targetH);
+    } else {
+      ctx.fillStyle = '#185234'; ctx.font = '800 208px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText('Hatke', w / 2, 272);
+    }
+    tex.needsUpdate = true;
+  };
+  wmImg.onload = tryPaintBrand;
+  kImg.onload = tryPaintBrand;
+  wmImg.src = '/brand/wordmark-leaf.png';
+  kImg.src = '/brand/k-symbol-mango.png';
   return tex;
 }
 

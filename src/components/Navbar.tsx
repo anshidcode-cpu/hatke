@@ -165,35 +165,28 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
     >
       {/* Main Bar */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-2 lg:gap-3 pointer-events-auto">
-        {/* Left: Brand Logo */}
+        {/* Left: Official Edition 03 Horizontal Brand Lockup (PDF p.12) */}
         <a
           href="#top"
           onClick={scrollToTop}
           className="flex items-center gap-2 sm:gap-2.5 group cursor-pointer shrink-0 min-w-0"
         >
-          {/* Logo Badge: User's Hatke Cart Logo */}
-          <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-[#FAF8F0] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] sm:shadow-[2.5px_2.5px_0px_#111827] p-0.5 flex items-center justify-center overflow-hidden group-hover:translate-x-[1px] group-hover:translate-y-[1px] group-hover:shadow-[1.5px_1.5px_0px_#111827] transition-all shrink-0">
-            <img
-              src="/hatke-logo-cropped.jpg"
-              alt="Hatke Logo"
-              className="w-full h-full object-contain rounded-lg"
-            />
-          </div>
+          <img
+            src="/brand/k-symbol-mango.png"
+            alt="Hatke"
+            className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0 transition-transform group-hover:scale-105"
+          />
 
           <div className="flex flex-col min-w-0">
             <div className="flex items-center gap-1.5 sm:gap-2">
               <img
-                src="/hatke-wordmark.png"
+                src="/brand/wordmark-leaf.png"
                 alt="Hatke"
                 className="h-6 sm:h-7 w-auto object-contain"
               />
-              <span className="hidden sm:inline-block text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-[#FACC15] border-2 border-[#111827] shadow-[1.5px_1.5px_0px_#111827] text-[#111827]">
-                Desi Mart
-              </span>
             </div>
-            {/* Tagline: Indian Desi Mart */}
-            <span className="text-[8px] sm:text-[10px] text-[#1F5C3A] font-black tracking-wider font-mono truncate">
-              {lang === 'ml' ? 'ഇന്ത്യൻ ദേശി മാർട്ട്' : 'AUTHENTIC INDIAN DESI MART'}
+            <span className="text-[9px] sm:text-[10px] text-[#1A1410]/75 font-bold tracking-tight truncate">
+              {lang === 'ml' ? 'ഓരോന്നും, ഇത്തിരി ഹട്കെ.' : 'Har cheez, thoda hatke.'}
             </span>
           </div>
         </a>
@@ -497,50 +490,68 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
         transform: initialVisible ? 'translateY(0px)' : 'translateY(100%)',
       }}
     >
-      <div className="grid grid-cols-4 divide-x divide-[#111827]/20 py-2.5">
+      <div className="grid grid-cols-5 divide-x divide-[#111827]/15 py-2">
         {/* 1. Home */}
         <a
           href="#top"
           onClick={scrollToTop}
           className="flex flex-col items-center justify-center gap-0.5 text-[#1F5C3A] active:opacity-70 transition-opacity"
         >
-          <Home className="w-5 h-5 stroke-[2]" />
-          <span className="text-[11px] font-bold tracking-tight">Home</span>
+          <Home className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
+          <span className="text-[10px] font-bold tracking-tight">Home</span>
         </a>
 
-        {/* 2. Orders */}
-        <Link
-          href="/login"
-          className="flex flex-col items-center justify-center gap-0.5 text-[#111827] hover:text-[#1F5C3A] active:opacity-70 transition-opacity"
+        {/* 2. Shop / Categories */}
+        <a
+          href="#categories"
+          onClick={(e) => scrollToSection(e, 'categories')}
+          className="flex flex-col items-center justify-center gap-0.5 text-[#1A1410] hover:text-[#1F5C3A] active:opacity-70 transition-opacity"
         >
-          <Package className="w-5 h-5 stroke-[1.8]" />
-          <span className="text-[11px] font-medium tracking-tight">Orders</span>
-        </Link>
+          <Layers className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.9]" />
+          <span className="text-[10px] font-bold tracking-tight">Shop</span>
+        </a>
 
         {/* 3. Cart */}
         <button
           type="button"
           onClick={onOpenCart}
-          className="flex flex-col items-center justify-center gap-0.5 text-[#111827] hover:text-[#1F5C3A] active:opacity-70 transition-opacity cursor-pointer"
+          className="flex flex-col items-center justify-center gap-0.5 text-[#1A1410] hover:text-[#1F5C3A] active:opacity-70 transition-opacity cursor-pointer"
         >
           <div className="relative pt-0.5">
-            <ShoppingCart className="w-5 h-5 stroke-[1.8]" />
+            <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.9]" />
             {totalCartCount > 0 && (
-              <span className="absolute -top-1 -right-2 min-w-4 h-4 px-1 rounded-full bg-[#1F5C3A] text-white text-[9px] font-black flex items-center justify-center border border-[#111827]">
+              <span className="absolute -top-1 -right-2 min-w-4 h-4 px-1 rounded-full bg-[#F4A62A] text-[#1A1410] text-[9px] font-black flex items-center justify-center border border-[#111827]">
                 {totalCartCount}
               </span>
             )}
           </div>
-          <span className="text-[11px] font-medium tracking-tight">Cart</span>
+          <span className="text-[10px] font-bold tracking-tight">Cart</span>
         </button>
 
-        {/* 4. Profile */}
+        {/* 4. Saved / Wishlist */}
+        <button
+          type="button"
+          onClick={onOpenWishlist}
+          className="flex flex-col items-center justify-center gap-0.5 text-[#1A1410] hover:text-[#1F5C3A] active:opacity-70 transition-opacity cursor-pointer"
+        >
+          <div className="relative pt-0.5">
+            <Heart className={`w-4 h-4 sm:w-5 sm:h-5 stroke-[1.9] ${wishlist.length > 0 ? 'fill-[#1F5C3A] text-[#1F5C3A]' : ''}`} />
+            {wishlist.length > 0 && (
+              <span className="absolute -top-1 -right-2 min-w-4 h-4 px-1 rounded-full bg-[#1F5C3A] text-white text-[9px] font-black flex items-center justify-center border border-[#111827]">
+                {wishlist.length}
+              </span>
+            )}
+          </div>
+          <span className="text-[10px] font-bold tracking-tight">Saved</span>
+        </button>
+
+        {/* 5. Profile / Orders */}
         <Link
           href="/login"
-          className="flex flex-col items-center justify-center gap-0.5 text-[#111827] hover:text-[#1F5C3A] active:opacity-70 transition-opacity"
+          className="flex flex-col items-center justify-center gap-0.5 text-[#1A1410] hover:text-[#1F5C3A] active:opacity-70 transition-opacity"
         >
-          <User className="w-5 h-5 stroke-[1.8]" />
-          <span className="text-[11px] font-medium tracking-tight">Profile</span>
+          <User className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.9]" />
+          <span className="text-[10px] font-bold tracking-tight">Account</span>
         </Link>
       </div>
     </nav>

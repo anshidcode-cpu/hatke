@@ -412,38 +412,40 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
             </span>
           </div>
 
-          {/* Center Title Card */}
-          <div className="text-center max-w-xl mx-auto px-4 bg-[#FFFFFF]/95 p-6 sm:p-8 rounded-3xl border-3 border-[#111827] shadow-[6px_6px_0px_#111827]">
-            <div className="inline-flex items-center gap-2 mb-2">
-              <span className="w-2 h-2 rounded-full bg-[#FACC15]" />
+          {/* Center Title Card (Official PDF Wordmark Lockup p.13) */}
+          <div className="text-center max-w-xl mx-auto px-5 bg-[#F6F2E9]/95 p-6 sm:p-8 rounded-3xl border-3 border-[#111827] shadow-[6px_6px_0px_#111827]">
+            <div className="inline-flex items-center gap-2 mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#F4A62A]" />
               <span className="text-[11px] font-black uppercase tracking-widest text-[#1F5C3A] font-hatke-body">
-                Har cheez, thoda hatke
+                Har cheez, thoda hatke.
               </span>
-              <span className="w-2 h-2 rounded-full bg-[#FACC15]" />
+              <span className="w-2 h-2 rounded-full bg-[#F4A62A]" />
             </div>
-            <h1 className="text-5xl sm:text-7xl font-black tracking-tight text-[#111827] font-hatke-title drop-shadow-xs">
-              Hat<span className="hatke-k-tilt text-[#1F5C3A]">k</span>e
-            </h1>
-            <div className="w-16 h-1.5 bg-[#FACC15] mx-auto my-3 rounded-full" />
+            <img
+              src="/brand/wordmark-leaf.png"
+              alt="Hatke"
+              className="h-14 sm:h-20 w-auto mx-auto object-contain"
+            />
+            <div className="w-16 h-1.5 bg-[#F4A62A] mx-auto my-3.5 rounded-full" />
             <p className="text-base sm:text-lg font-bold text-[#1F5C3A] font-hatke-body tracking-tight">
               {lang === 'ml'
                 ? 'ദിവസേനയുള്ള കണ്ടെത്തലുകൾ, കുറച്ച് വ്യത്യസ്തമായി.'
                 : 'Everyday finds, a little different.'}
             </p>
-            <p className="mt-2 text-xs sm:text-sm text-[#111827]/80 font-medium font-hatke-body">
+            <p className="mt-2 text-xs sm:text-sm text-[#1A1410]/80 font-medium font-hatke-body">
               {lang === 'ml'
                 ? 'സാധനങ്ങൾ വിൽക്കാൻ മാത്രമല്ല, ദൈനംദിന ജീവിതം അല്പം കൂടുതൽ ആസ്വാദ്യകരമാക്കാൻ.'
                 : 'A store not just to sell things, but to make the everyday a little more fun.'}
             </p>
           </div>
 
-          {/* Bottom Animated Scroll Cue Button in Haldi Yellow */}
+          {/* Bottom Animated Scroll Cue Button in Mango */}
           <button
             onClick={handleSkipToStore}
             className="mb-6 flex flex-col items-center gap-2 pointer-events-auto cursor-pointer group"
             title="Click to enter Hatke Bazaar"
           >
-            <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#111827] px-4 py-1.5 rounded-full bg-[#FACC15] border-2 border-[#111827] shadow-[2.5px_2.5px_0px_#111827] group-hover:bg-[#EAB308] transition-colors font-hatke-body">
+            <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#1A1410] px-4 py-1.5 rounded-full bg-[#F4A62A] border-2 border-[#111827] shadow-[2.5px_2.5px_0px_#111827] group-hover:bg-[#E09214] transition-colors font-hatke-body">
               {lang === 'ml' ? 'അങ്ങാടി കാണാൻ ക്ലിക്ക് ചെയ്യുക / താഴേക്ക് സ്ക്രോൾ ചെയ്യുക' : 'Click to enter bazaar / Scroll down'}
             </span>
             <div className="w-6 h-10 rounded-full border-2 border-[#111827] flex items-start justify-center p-1 bg-[#FFFFFF] shadow-[2px_2px_0px_#111827]">
@@ -458,7 +460,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
           className="absolute top-4 left-4 right-4 flex items-center justify-between z-20 font-hatke-body transition-opacity duration-200"
           style={{ opacity: 0, pointerEvents: 'none' }}
         >
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border-2 border-[#111827] text-[#111827] text-xs font-bold shadow-[2px_2px_0px_#111827]">
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F6F2E9] border-2 border-[#111827] text-[#1A1410] text-xs font-bold shadow-[2px_2px_0px_#111827]">
             <span className="w-2.5 h-2.5 rounded-full bg-[#1F5C3A] animate-pulse" />
             <span ref={hudLocationTextRef}>
               {lang === 'ml' ? '🌄 ഹട്കെ താഴ്‌വര' : '🌄 Hatke Valley'}
@@ -469,7 +471,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
             <button
               onClick={cycleMood}
               aria-label="Cycle bazaar time of day lighting"
-              className="p-2.5 rounded-full bg-[#FFFFFF] border-2 border-[#111827] text-[#111827] hover:bg-[#FACC15] shadow-[2px_2px_0px_#111827] active:translate-x-[1px] active:translate-y-[1px] transition-colors cursor-pointer"
+              className="p-2.5 rounded-full bg-[#F6F2E9] border-2 border-[#111827] text-[#1A1410] hover:bg-[#F4A62A] shadow-[2px_2px_0px_#111827] active:translate-x-[1px] active:translate-y-[1px] transition-colors cursor-pointer"
               title={
                 mood === 'golden'
                   ? 'Sunset Mode (Click for Daylight)'
@@ -483,13 +485,13 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
               ) : mood === 'studio' ? (
                 <Sun className="w-4 h-4 text-[#D97706]" />
               ) : (
-                <Moon className="w-4 h-4 text-[#111827]" />
+                <Moon className="w-4 h-4 text-[#1A1410]" />
               )}
             </button>
 
             <button
               onClick={handleSkipToStore}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FACC15] border-2 border-[#111827] text-[#111827] text-xs font-black tracking-wide shadow-[2.5px_2.5px_0px_#111827] hover:bg-[#EAB308] active:translate-x-[1px] active:translate-y-[1px] transition-colors cursor-pointer font-hatke-body"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F4A62A] border-2 border-[#111827] text-[#1A1410] text-xs font-black tracking-wide shadow-[2.5px_2.5px_0px_#111827] hover:bg-[#E09214] active:translate-x-[1px] active:translate-y-[1px] transition-colors cursor-pointer font-hatke-body"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
               <span>{lang === 'ml' ? 'ഷോപ്പിലേക്ക്' : 'Skip to Store'}</span>
@@ -497,16 +499,16 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
           </div>
         </div>
 
-        {/* Bottom Progress Line in Haldi Yellow (GPU scaleX transform) */}
+        {/* Bottom Progress Line in Mango (GPU scaleX transform) */}
         <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-[#111827] z-20 pointer-events-none">
           <div
             ref={progressBarRef}
-            className="h-full w-full origin-left bg-[#FACC15] will-change-transform"
+            className="h-full w-full origin-left bg-[#F4A62A] will-change-transform"
             style={{ transform: 'scaleX(0)' }}
           />
         </div>
 
-        {/* End-of-Scroll Hatke Ivory (#FAF9F6) Canvas + Brand Philosophy Quote */}
+        {/* End-of-Scroll Hatke Coconut (#F6F2E9) Canvas + Official Brand Quote */}
         <div
           ref={exitOverlayRef}
           className="absolute inset-0 z-30 flex flex-col items-center justify-center px-6 pt-16 pb-10 bg-[#FAF9F6] will-change-[opacity]"
@@ -517,18 +519,31 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
             className="max-w-3xl mx-auto text-center will-change-[transform,opacity]"
             style={{ opacity: 0 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-[#FACC15] border-2 border-[#111827] shadow-[3px_3px_0px_#111827]">
+            <div className="flex items-center justify-center gap-3 mb-5">
+              <img
+                src="/brand/k-symbol-mango.png"
+                alt="Hatke"
+                className="w-10 h-10 object-contain"
+              />
+              <img
+                src="/brand/wordmark-leaf.png"
+                alt="Hatke"
+                className="h-7 sm:h-8 w-auto object-contain"
+              />
+            </div>
+
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full bg-[#F4A62A] border-2 border-[#111827] shadow-[3px_3px_0px_#111827]">
               <span className="w-2 h-2 rounded-full bg-[#1F5C3A]" />
-              <span className="text-[11px] sm:text-xs font-black uppercase tracking-[0.18em] text-[#111827] font-hatke-body">
+              <span className="text-[11px] sm:text-xs font-black uppercase tracking-[0.18em] text-[#1A1410] font-hatke-body">
                 {lang === 'ml' ? 'ഹട്കെ • അല്പം വ്യത്യസ്തം' : 'Har cheez, thoda hatke'}
               </span>
             </div>
 
-            <blockquote className="text-3xl sm:text-5xl md:text-[3.25rem] font-black leading-[1.15] tracking-tight text-[#111827] font-hatke-title">
+            <blockquote className="text-3xl sm:text-5xl md:text-[3.25rem] font-black leading-[1.15] tracking-tight text-[#1A1410] font-hatke-title">
               {lang === 'ml' ? (
                 <>
                   “സാധാരണ കാര്യങ്ങൾ എവിടെയും കിട്ടും. ദിവസവും{' '}
-                  <span className="text-[#1F5C3A] underline decoration-[#FACC15] decoration-4 underline-offset-4">
+                  <span className="text-[#1F5C3A] underline decoration-[#F4A62A] decoration-4 underline-offset-4">
                     പുഞ്ചിരി സമ്മാനിക്കുന്നവ
                   </span>{' '}
                   മാത്രമാണ് ഹട്കെ.”
@@ -536,7 +551,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
               ) : (
                 <>
                   “Life has enough ordinary things. Bring home what feels a little more{' '}
-                  <span className="text-[#1F5C3A] underline decoration-[#FACC15] decoration-4 underline-offset-8">
+                  <span className="text-[#1F5C3A] underline decoration-[#F4A62A] decoration-4 underline-offset-8">
                     hatke
                   </span>
                   .”
@@ -544,9 +559,9 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
               )}
             </blockquote>
 
-            <div className="w-20 h-1.5 bg-[#FACC15] border border-[#111827] rounded-full mx-auto my-6" />
+            <div className="w-20 h-1.5 bg-[#F4A62A] border border-[#111827] rounded-full mx-auto my-6" />
 
-            <p className="text-sm sm:text-base font-bold text-[#111827]/75 max-w-xl mx-auto font-hatke-body">
+            <p className="text-sm sm:text-base font-bold text-[#1A1410]/75 max-w-xl mx-auto font-hatke-body">
               {lang === 'ml'
                 ? 'കൈകൊണ്ട് തിരഞ്ഞെടുത്ത നിത്യോപയോഗ വസ്തുക്കൾ — ഓരോന്നും അല്പം വ്യത്യസ്തമായി.'
                 : 'Handpicked everyday essentials, playful finds, and keepsakes crafted to brighten ordinary corners.'}
@@ -554,7 +569,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
 
             <button
               onClick={handleSkipToStore}
-              className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFFFFF] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] hover:bg-[#FACC15] text-[#111827] text-xs sm:text-sm font-black uppercase tracking-wider transition-colors cursor-pointer font-hatke-body"
+              className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFFFFF] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] hover:bg-[#F4A62A] text-[#1A1410] text-xs sm:text-sm font-black uppercase tracking-wider transition-colors cursor-pointer font-hatke-body"
             >
               <span>{lang === 'ml' ? 'ശേഖരം കാണുക' : 'Step Into The Store'}</span>
               <ArrowDown className="w-4 h-4 text-[#1F5C3A] animate-bounce" />

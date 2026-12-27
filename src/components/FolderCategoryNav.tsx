@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { CategoryFolder, Product } from '@/lib/types';
-import AthangudiTileBanner from '@/components/AthangudiTileBanner';
 import { ChevronLeft, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
 
 interface FolderCategoryNavProps {
@@ -128,9 +127,15 @@ export default function FolderCategoryNav({
       id="categories"
       className="relative py-10 sm:py-16 bg-[#FAF8F0] text-[#111827] border-b-2 border-[#111827] scroll-mt-24 select-none"
     >
-      {/* Athangudi Indian Heritage Ribbon across top */}
-      <div className="absolute top-0 left-0 right-0">
-        <AthangudiTileBanner height={22} />
+      {/* Official Edition 03 Leaf & Coconut Scalloped Awning (PDF p.32 & Storefront Mockup) */}
+      <div className="w-full h-5 sm:h-6 flex overflow-hidden border-b-2 border-[#111827] bg-[#F6F2E9]">
+        {Array.from({ length: 48 }).map((_, i) => (
+          <div
+            key={i}
+            className="flex-1 min-w-[22px] h-full rounded-b-full border-x border-[#111827]/15"
+            style={{ backgroundColor: i % 2 === 0 ? '#1F5C3A' : '#F6F2E9' }}
+          />
+        ))}
       </div>
 
       <div className="max-w-4xl mx-auto px-3 sm:px-6 pt-5 font-hatke-body">
@@ -147,7 +152,7 @@ export default function FolderCategoryNav({
             {posterSlides.map((slide) => (
               <div
                 key={slide.id}
-                className="w-full shrink-0 px-4 py-5 sm:px-8 sm:py-7 flex items-center justify-between gap-3 sm:gap-6 relative"
+                className="w-full shrink-0 px-4 py-5 sm:px-14 sm:py-7 flex items-center justify-between gap-3 sm:gap-6 relative"
                 style={{ background: slide.bg, color: slide.textColor }}
               >
                 {/* Left Copy */}
@@ -332,12 +337,13 @@ export default function FolderCategoryNav({
               </button>
             </div>
 
-            {/* Fresh Finds Sticker Badge */}
-            <div className="-mb-4 mr-1 sm:mr-3 z-20 rotate-6">
-              <div className="w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-[#1F5C3A] border-2 border-[#F5B731] shadow-[2px_2px_0px_#111827] flex flex-col items-center justify-center text-center leading-tight">
-                <span className="text-[10px] sm:text-xs font-black text-[#FFFFFF]">fresh</span>
-                <span className="text-[10px] sm:text-xs font-black text-[#F5B731]">finds</span>
-              </div>
+            {/* Official Edition 03 Scalloped Seal Badge */}
+            <div className="-mb-5 mr-1 sm:mr-3 z-20 rotate-6">
+              <img
+                src="/brand/hatke-seal-mango.png"
+                alt="Har cheez, thoda hatke"
+                className="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow-sm"
+              />
             </div>
           </div>
 

@@ -117,19 +117,22 @@ export default function AdminSidebar({
               title="Return to Hatke Storefront"
             >
               <div className="flex items-center gap-2">
-                <span className="font-['Bricolage_Grotesque'] text-3xl font-extrabold tracking-tight text-[#fff8f5]">
-                  Hat
-                  <span className="inline-block transform rotate-[9deg] text-[#feae32] transition-transform group-hover:rotate-[18deg]">
-                    k
-                  </span>
-                  e
-                </span>
-                <span className="bg-[#feae32] text-[#211a16] text-[10px] font-['Bricolage_Grotesque'] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-[1px_1px_0px_#211a16]">
-                  Admin Hub
+                <img
+                  src="/brand/k-symbol-mango.png"
+                  alt="Hatke"
+                  className="w-7 h-7 object-contain"
+                />
+                <img
+                  src="/brand/wordmark-white.png"
+                  alt="Hatke"
+                  className="h-6 w-auto object-contain"
+                />
+                <span className="bg-[#F4A62A] text-[#1A1410] text-[10px] font-['Bricolage_Grotesque'] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-[1px_1px_0px_#1A1410]">
+                  Admin
                 </span>
               </div>
-              <p className="font-['DM_Sans'] text-xs text-[#94d2a7] mt-0.5 leading-snug">
-                Thoda sale, poora hatke!
+              <p className="font-['DM_Sans'] text-xs text-[#94d2a7] mt-1 leading-snug">
+                Har cheez, thoda hatke.
               </p>
             </Link>
 
