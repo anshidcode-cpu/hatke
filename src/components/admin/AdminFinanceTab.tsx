@@ -90,7 +90,7 @@ export default function AdminFinanceTab() {
   return (
     <div className="space-y-6">
       {/* Top P&L Executive Summary */}
-      <div className="p-6 rounded-3xl bg-white border border-[#ede0d9] shadow-xs space-y-4">
+      <div className="p-6 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
@@ -99,10 +99,10 @@ export default function AdminFinanceTab() {
                 AUDITED FINANCIAL STATEMENT • KERALA GST
               </span>
             </div>
-            <h2 className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#211a16]">
+            <h2 className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#1A1410]">
               Realized P&L & Margins Dashboard
             </h2>
-            <p className="text-xs sm:text-sm text-[#707971] font-['DM_Sans']">
+            <p className="text-xs sm:text-sm text-[#1A1410]/70 font-['DM_Sans']">
               Live cost-of-goods breakdown reconciled with Cochin bank accounts & payment gateways.
             </p>
           </div>
@@ -111,7 +111,7 @@ export default function AdminFinanceTab() {
             <button
               onClick={() => handleExport('csv')}
               disabled={exportingType !== null}
-              className="px-4 py-2 rounded-full bg-white border border-[#c0c9bf] hover:bg-[#fff8f5] text-xs font-['DM_Sans'] font-bold text-[#211a16] transition-all flex items-center gap-1.5 shadow-xs"
+              className="px-4 py-2 rounded-full bg-[#F6F2E9] border border-[#c0c9bf] hover:bg-[#F6F2E9] text-xs font-['DM_Sans'] font-bold text-[#1A1410] transition-all flex items-center gap-1.5 shadow-xs"
             >
               {exportingType === 'csv' ? (
                 <>
@@ -133,7 +133,7 @@ export default function AdminFinanceTab() {
             <button
               onClick={() => handleExport('pdf')}
               disabled={exportingType !== null}
-              className="px-4 py-2 rounded-full bg-[#1f5c3a] hover:bg-[#14462b] text-white text-xs font-['Bricolage_Grotesque'] font-bold transition-all flex items-center gap-1.5 shadow-[2px_2px_0px_#211a16]"
+              className="px-4 py-2 rounded-full bg-[#1f5c3a] hover:bg-[#14462b] text-[#F6F2E9] text-xs font-['Bricolage_Grotesque'] font-bold transition-all flex items-center gap-1.5 shadow-[2px_2px_0px_#1A1410]"
             >
               {exportingType === 'pdf' ? (
                 <>
@@ -152,41 +152,41 @@ export default function AdminFinanceTab() {
 
         {/* 5-part Financial Flow Cards */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3 pt-2">
-          <div className="p-4 rounded-2xl bg-[#fff8f5] border border-[#ede0d9]">
-            <span className="text-[11px] font-semibold text-[#707971] block">Gross Revenue</span>
-            <span className="text-xl font-['Bricolage_Grotesque'] font-bold text-[#211a16] mt-0.5 block">
+          <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9]">
+            <span className="text-[11px] font-semibold text-[#1A1410]/70 block">Gross Revenue</span>
+            <span className="text-xl font-['Bricolage_Grotesque'] font-bold text-[#1A1410] mt-0.5 block">
               ₹12,48,900
             </span>
             <span className="text-[10px] text-emerald-700 font-bold">100% Volume</span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#fff8f5] border border-[#ede0d9]">
-            <span className="text-[11px] font-semibold text-[#707971] block">Total COGS</span>
-            <span className="text-xl font-['Bricolage_Grotesque'] font-bold text-[#ba1a1a] mt-0.5 block">
+          <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9]">
+            <span className="text-[11px] font-semibold text-[#1A1410]/70 block">Total COGS</span>
+            <span className="text-xl font-['Bricolage_Grotesque'] font-bold text-[#B03A1E] mt-0.5 block">
               ₹5,18,300
             </span>
-            <span className="text-[10px] text-[#707971]">41.5% of sales</span>
+            <span className="text-[10px] text-[#1A1410]/70">41.5% of sales</span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#fff8f5] border border-[#ede0d9]">
-            <span className="text-[11px] font-semibold text-[#707971] block">Logistics & SLA</span>
+          <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9]">
+            <span className="text-[11px] font-semibold text-[#1A1410]/70 block">Logistics & SLA</span>
             <span className="text-xl font-['Bricolage_Grotesque'] font-bold text-[#835400] mt-0.5 block">
               ₹98,400
             </span>
-            <span className="text-[10px] text-[#707971]">7.9% Express route</span>
+            <span className="text-[10px] text-[#1A1410]/70">7.9% Express route</span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#fff8f5] border border-[#ede0d9]">
-            <span className="text-[11px] font-semibold text-[#707971] block">Meta & Google Ads</span>
+          <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9]">
+            <span className="text-[11px] font-semibold text-[#1A1410]/70 block">Meta & Google Ads</span>
             <span className="text-xl font-['Bricolage_Grotesque'] font-bold text-[#a2004e] mt-0.5 block">
               ₹1,42,000
             </span>
-            <span className="text-[10px] text-[#707971]">11.4% (ROAS 4.1x)</span>
+            <span className="text-[10px] text-[#1A1410]/70">11.4% (ROAS 4.1x)</span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#004425] text-white col-span-2 md:col-span-1 shadow-sm">
+          <div className="p-4 rounded-2xl bg-[#004425] text-[#F6F2E9] col-span-2 md:col-span-1 shadow-sm">
             <span className="text-[11px] font-semibold text-[#94d2a7] block">Net Op Margin</span>
-            <span className="text-xl font-['Bricolage_Grotesque'] font-extrabold text-[#feae32] mt-0.5 block">
+            <span className="text-xl font-['Bricolage_Grotesque'] font-extrabold text-[#F4A62A] mt-0.5 block">
               ₹4,34,800
             </span>
             <span className="text-[10px] text-[#94d2a7] font-bold">34.8% Realized Net</span>
@@ -195,13 +195,13 @@ export default function AdminFinanceTab() {
       </div>
 
       {/* P&L Cost Cluster Table */}
-      <div className="p-6 rounded-3xl bg-white border border-[#ede0d9] shadow-xs space-y-4">
+      <div className="p-6 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#211a16]">
+            <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#1A1410]">
               P&L Cost Cluster Matrix
             </h3>
-            <p className="text-xs text-[#707971] font-['DM_Sans']">
+            <p className="text-xs text-[#1A1410]/70 font-['DM_Sans']">
               Departmental velocity, unit economics, and GST classification
             </p>
           </div>
@@ -212,14 +212,14 @@ export default function AdminFinanceTab() {
               placeholder="Filter cluster name..."
               value={filterQuery}
               onChange={(e) => setFilterQuery(e.target.value)}
-              className="w-full bg-[#fff8f5] border border-[#c0c9bf] rounded-full px-3.5 py-1.5 text-xs text-[#211a16] focus:outline-none focus:border-[#1f5c3a]"
+              className="w-full bg-[#F6F2E9] border border-[#c0c9bf] rounded-full px-3.5 py-1.5 text-xs text-[#1A1410] focus:outline-none focus:border-[#1f5c3a]"
             />
           </div>
         </div>
 
         <div className="overflow-x-auto rounded-2xl border border-[#ede0d9]">
           <table className="w-full text-left text-xs font-['DM_Sans']">
-            <thead className="bg-[#fff8f5] text-[#707971] uppercase tracking-wider font-bold text-[10px] border-b border-[#ede0d9]">
+            <thead className="bg-[#F6F2E9] text-[#1A1410]/70 uppercase tracking-wider font-bold text-[10px] border-b border-[#ede0d9]">
               <tr>
                 <th className="py-3 px-4">Cost Cluster</th>
                 <th className="py-3 px-4">Dispatched Units</th>
@@ -230,13 +230,13 @@ export default function AdminFinanceTab() {
                 <th className="py-3 px-4 text-right">GST Filing</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#ede0d9] bg-white">
+            <tbody className="divide-y divide-[#ede0d9] bg-[#F6F2E9]">
               {filteredClusters.map((row, idx) => (
-                <tr key={idx} className="hover:bg-[#fff8f5] transition-colors">
-                  <td className="py-3 px-4 font-bold text-[#211a16] text-sm">{row.name}</td>
-                  <td className="py-3 px-4 text-[#707971]">{row.units}</td>
+                <tr key={idx} className="hover:bg-[#F6F2E9] transition-colors">
+                  <td className="py-3 px-4 font-bold text-[#1A1410] text-sm">{row.name}</td>
+                  <td className="py-3 px-4 text-[#1A1410]/70">{row.units}</td>
                   <td className="py-3 px-4 font-bold text-[#1f5c3a]">{row.revenue}</td>
-                  <td className="py-3 px-4 text-[#ba1a1a]">{row.cogs}</td>
+                  <td className="py-3 px-4 text-[#B03A1E]">{row.cogs}</td>
                   <td className="py-3 px-4 text-[#a2004e]">{row.ads}</td>
                   <td className="py-3 px-4">
                     <span
@@ -260,43 +260,43 @@ export default function AdminFinanceTab() {
 
       {/* Bottom 3 Reconciliation & SLA Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] shadow-xs flex items-center gap-3">
+        <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-[#b1f1c4] text-[#004425] flex items-center justify-center shrink-0">
             <span className="material-symbols-outlined text-[24px]">price_check</span>
           </div>
           <div>
-            <h4 className="font-['Bricolage_Grotesque'] font-bold text-sm text-[#211a16]">
+            <h4 className="font-['Bricolage_Grotesque'] font-bold text-sm text-[#1A1410]">
               ₹0 Unreconciled
             </h4>
-            <p className="text-xs text-[#707971] font-['DM_Sans']">
+            <p className="text-xs text-[#1A1410]/70 font-['DM_Sans']">
               Razorpay + PhonePe PG settlement accounts match books perfectly.
             </p>
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] shadow-xs flex items-center gap-3">
+        <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-[#ffddb5] text-[#835400] flex items-center justify-center shrink-0">
             <span className="material-symbols-outlined text-[24px]">local_shipping</span>
           </div>
           <div>
-            <h4 className="font-['Bricolage_Grotesque'] font-bold text-sm text-[#211a16]">
+            <h4 className="font-['Bricolage_Grotesque'] font-bold text-sm text-[#1A1410]">
               Kerala Express SLA
             </h4>
-            <p className="text-xs text-[#707971] font-['DM_Sans']">
+            <p className="text-xs text-[#1A1410]/70 font-['DM_Sans']">
               97.6% on-time hub dispatch across Cochin & Trivandrum.
             </p>
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] shadow-xs flex items-center gap-3">
+        <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-[#ffd9e1] text-[#a2004e] flex items-center justify-center shrink-0">
             <span className="material-symbols-outlined text-[24px]">verified_user</span>
           </div>
           <div>
-            <h4 className="font-['Bricolage_Grotesque'] font-bold text-sm text-[#211a16]">
+            <h4 className="font-['Bricolage_Grotesque'] font-bold text-sm text-[#1A1410]">
               Chartered Audit Signed
             </h4>
-            <p className="text-xs text-[#707971] font-['DM_Sans']">
+            <p className="text-xs text-[#1A1410]/70 font-['DM_Sans']">
               Audited by Menon & Associates, Ernakulam Branch.
             </p>
           </div>

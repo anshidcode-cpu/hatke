@@ -207,7 +207,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
     let lastNow = performance.now();
 
     const applyVisuals = (p: number) => {
-      // Smooth dissolve curve from 3D bazaar -> Hatke Ivory (#FAF9F6) + Brand Quote
+      // Smooth dissolve curve from 3D bazaar -> Hatke Ivory (#F6F2E9) + Brand Quote
       const rawExit = p > 0.72 ? Math.min(1, (p - 0.72) / 0.18) : 0;
       const exitFade = rawExit * rawExit * (3 - 2 * rawExit);
       const quoteT = p > 0.77 ? Math.min(1, (p - 0.77) / 0.14) : 0;
@@ -353,23 +353,23 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
     <div
       ref={containerRef}
       id="hero-scroll-container"
-      className="relative h-[280vh] sm:h-[320vh] bg-[#FAF9F6]"
+      className="relative h-[280vh] sm:h-[320vh] bg-[#F6F2E9]"
     >
       {/* Sticky Fullscreen Viewport Layer */}
-      <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden flex items-center justify-center bg-[#FAF9F6] select-none z-20">
-        {/* 3D Bazaar Scene + Soft Atmospheric Vignettes (fades cleanly to #FAF9F6 at scroll end) */}
+      <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden flex items-center justify-center bg-[#F6F2E9] select-none z-20">
+        {/* 3D Bazaar Scene + Soft Atmospheric Vignettes (fades cleanly to #F6F2E9 at scroll end) */}
         <div
           ref={sceneLayerRef}
-          className="absolute inset-0 bg-[#111827] will-change-[opacity]"
+          className="absolute inset-0 bg-[#1A1410] will-change-[opacity]"
         >
           {/* Loading Skeleton */}
           {!isSceneReady && (
-            <div className="absolute inset-0 z-0 flex flex-col items-center justify-center bg-[#FAF9F6]">
+            <div className="absolute inset-0 z-0 flex flex-col items-center justify-center bg-[#F6F2E9]">
               <div className="relative w-16 h-16 sm:w-20 sm:h-20">
                 <div className="absolute inset-0 rounded-full border-4 border-[#1F5C3A]/30 animate-ping"></div>
                 <div className="w-full h-full rounded-full border-4 border-[#1F5C3A] border-t-transparent animate-spin"></div>
               </div>
-              <p className="mt-4 text-xs tracking-wider uppercase font-hatke-body font-bold text-[#111827]">
+              <p className="mt-4 text-xs tracking-wider uppercase font-hatke-body font-bold text-[#1A1410]">
                 {lang === 'ml' ? 'ഹട്കെ അങ്ങാടി ഒരുങ്ങുന്നു...' : 'Opening Hatke Bazaar...'}
               </p>
             </div>
@@ -396,7 +396,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
 
           {/* Soft Vignettes */}
           <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black/75 via-black/25 to-transparent pointer-events-none z-10" />
-          <div className="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-[#FAF9F6] via-[#FAF9F6]/80 to-transparent pointer-events-none z-10" />
+          <div className="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-[#F6F2E9] via-[#F6F2E9]/80 to-transparent pointer-events-none z-10" />
         </div>
 
         {/* Intro Overlay: Hatke Brand Card */}
@@ -405,7 +405,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
           className="absolute inset-0 z-10 flex flex-col items-center justify-between p-6 sm:p-10 pointer-events-none will-change-[opacity]"
         >
           {/* Top Badge: Green & Yellow */}
-          <div className="mt-4 flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFFFF] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] text-[#111827]">
+          <div className="mt-4 flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F6F2E9] border-2 border-[#1A1410] shadow-[3px_3px_0px_#1A1410] text-[#1A1410]">
             <span className="w-2.5 h-2.5 rounded-full bg-[#1F5C3A] animate-ping" />
             <span className="text-[11px] sm:text-xs font-black tracking-wider uppercase font-hatke-body">
               {lang === 'ml' ? 'കേരളത്തിൽ ആരംഭിക്കുന്നു 🌴 • അല്പം വ്യത്യസ്തം' : 'LAUNCHING FIRST IN KERALA 🌴 • DESI AT HEART'}
@@ -413,7 +413,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
           </div>
 
           {/* Center Title Card (Official PDF Wordmark Lockup p.13) */}
-          <div className="text-center max-w-xl mx-auto px-5 bg-[#F6F2E9]/95 p-6 sm:p-8 rounded-3xl border-3 border-[#111827] shadow-[6px_6px_0px_#111827]">
+          <div className="text-center max-w-xl mx-auto px-5 bg-[#F6F2E9]/95 p-6 sm:p-8 rounded-3xl border-3 border-[#1A1410] shadow-[6px_6px_0px_#1A1410]">
             <div className="inline-flex items-center gap-2 mb-3">
               <span className="w-2 h-2 rounded-full bg-[#F4A62A]" />
               <span className="text-[11px] font-black uppercase tracking-widest text-[#1F5C3A] font-hatke-body">
@@ -445,10 +445,10 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
             className="mb-6 flex flex-col items-center gap-2 pointer-events-auto cursor-pointer group"
             title="Click to enter Hatke Bazaar"
           >
-            <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#1A1410] px-4 py-1.5 rounded-full bg-[#F4A62A] border-2 border-[#111827] shadow-[2.5px_2.5px_0px_#111827] group-hover:bg-[#E09214] transition-colors font-hatke-body">
+            <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#1A1410] px-4 py-1.5 rounded-full bg-[#F4A62A] border-2 border-[#1A1410] shadow-[2.5px_2.5px_0px_#1A1410] group-hover:bg-[#E09214] transition-colors font-hatke-body">
               {lang === 'ml' ? 'അങ്ങാടി കാണാൻ ക്ലിക്ക് ചെയ്യുക / താഴേക്ക് സ്ക്രോൾ ചെയ്യുക' : 'Click to enter bazaar / Scroll down'}
             </span>
-            <div className="w-6 h-10 rounded-full border-2 border-[#111827] flex items-start justify-center p-1 bg-[#FFFFFF] shadow-[2px_2px_0px_#111827]">
+            <div className="w-6 h-10 rounded-full border-2 border-[#1A1410] flex items-start justify-center p-1 bg-[#F6F2E9] shadow-[2px_2px_0px_#1A1410]">
               <div className="w-1.5 h-2.5 rounded-full bg-[#1F5C3A] animate-bounce" />
             </div>
           </button>
@@ -460,7 +460,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
           className="absolute top-4 left-4 right-4 flex items-center justify-between z-20 font-hatke-body transition-opacity duration-200"
           style={{ opacity: 0, pointerEvents: 'none' }}
         >
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F6F2E9] border-2 border-[#111827] text-[#1A1410] text-xs font-bold shadow-[2px_2px_0px_#111827]">
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F6F2E9] border-2 border-[#1A1410] text-[#1A1410] text-xs font-bold shadow-[2px_2px_0px_#1A1410]">
             <span className="w-2.5 h-2.5 rounded-full bg-[#1F5C3A] animate-pulse" />
             <span ref={hudLocationTextRef}>
               {lang === 'ml' ? '🌄 ഹട്കെ താഴ്‌വര' : '🌄 Hatke Valley'}
@@ -471,7 +471,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
             <button
               onClick={cycleMood}
               aria-label="Cycle bazaar time of day lighting"
-              className="p-2.5 rounded-full bg-[#F6F2E9] border-2 border-[#111827] text-[#1A1410] hover:bg-[#F4A62A] shadow-[2px_2px_0px_#111827] active:translate-x-[1px] active:translate-y-[1px] transition-colors cursor-pointer"
+              className="p-2.5 rounded-full bg-[#F6F2E9] border-2 border-[#1A1410] text-[#1A1410] hover:bg-[#F4A62A] shadow-[2px_2px_0px_#1A1410] active:translate-x-[1px] active:translate-y-[1px] transition-colors cursor-pointer"
               title={
                 mood === 'golden'
                   ? 'Sunset Mode (Click for Daylight)'
@@ -491,7 +491,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
 
             <button
               onClick={handleSkipToStore}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F4A62A] border-2 border-[#111827] text-[#1A1410] text-xs font-black tracking-wide shadow-[2.5px_2.5px_0px_#111827] hover:bg-[#E09214] active:translate-x-[1px] active:translate-y-[1px] transition-colors cursor-pointer font-hatke-body"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F4A62A] border-2 border-[#1A1410] text-[#1A1410] text-xs font-black tracking-wide shadow-[2.5px_2.5px_0px_#1A1410] hover:bg-[#E09214] active:translate-x-[1px] active:translate-y-[1px] transition-colors cursor-pointer font-hatke-body"
             >
               <ShoppingBag className="w-3.5 h-3.5" />
               <span>{lang === 'ml' ? 'ഷോപ്പിലേക്ക്' : 'Skip to Store'}</span>
@@ -500,7 +500,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
         </div>
 
         {/* Bottom Progress Line in Mango (GPU scaleX transform) */}
-        <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-[#111827] z-20 pointer-events-none">
+        <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-[#1A1410] z-20 pointer-events-none">
           <div
             ref={progressBarRef}
             className="h-full w-full origin-left bg-[#F4A62A] will-change-transform"
@@ -511,7 +511,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
         {/* End-of-Scroll Hatke Coconut (#F6F2E9) Canvas + Official Brand Quote */}
         <div
           ref={exitOverlayRef}
-          className="absolute inset-0 z-30 flex flex-col items-center justify-center px-6 pt-16 pb-10 bg-[#FAF9F6] will-change-[opacity]"
+          className="absolute inset-0 z-30 flex flex-col items-center justify-center px-6 pt-16 pb-10 bg-[#F6F2E9] will-change-[opacity]"
           style={{ opacity: 0, visibility: 'hidden', pointerEvents: 'none' }}
         >
           <div
@@ -532,7 +532,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
               />
             </div>
 
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full bg-[#F4A62A] border-2 border-[#111827] shadow-[3px_3px_0px_#111827]">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full bg-[#F4A62A] border-2 border-[#1A1410] shadow-[3px_3px_0px_#1A1410]">
               <span className="w-2 h-2 rounded-full bg-[#1F5C3A]" />
               <span className="text-[11px] sm:text-xs font-black uppercase tracking-[0.18em] text-[#1A1410] font-hatke-body">
                 {lang === 'ml' ? 'ഹട്കെ • അല്പം വ്യത്യസ്തം' : 'Har cheez, thoda hatke'}
@@ -559,7 +559,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
               )}
             </blockquote>
 
-            <div className="w-20 h-1.5 bg-[#F4A62A] border border-[#111827] rounded-full mx-auto my-6" />
+            <div className="w-20 h-1.5 bg-[#F4A62A] border border-[#1A1410] rounded-full mx-auto my-6" />
 
             <p className="text-sm sm:text-base font-bold text-[#1A1410]/75 max-w-xl mx-auto font-hatke-body">
               {lang === 'ml'
@@ -569,7 +569,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
 
             <button
               onClick={handleSkipToStore}
-              className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFFFFF] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] hover:bg-[#F4A62A] text-[#1A1410] text-xs sm:text-sm font-black uppercase tracking-wider transition-colors cursor-pointer font-hatke-body"
+              className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F6F2E9] border-2 border-[#1A1410] shadow-[3px_3px_0px_#1A1410] hover:bg-[#F4A62A] text-[#1A1410] text-xs sm:text-sm font-black uppercase tracking-wider transition-colors cursor-pointer font-hatke-body"
             >
               <span>{lang === 'ml' ? 'ശേഖരം കാണുക' : 'Step Into The Store'}</span>
               <ArrowDown className="w-4 h-4 text-[#1F5C3A] animate-bounce" />

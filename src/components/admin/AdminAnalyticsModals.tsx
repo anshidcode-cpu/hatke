@@ -136,22 +136,22 @@ export function AdminAIProfitModal({ isOpen, onClose, initialFocus = 'profit' }:
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#1A1410]/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-4xl bg-[#fff8f5] border-2 border-[#1f5c3a] rounded-3xl shadow-2xl overflow-hidden my-auto animate-fadeIn flex flex-col max-h-[92vh]"
+        className="w-full max-w-4xl bg-[#F6F2E9] border-2 border-[#1f5c3a] rounded-3xl shadow-2xl overflow-hidden my-auto animate-fadeIn flex flex-col max-h-[92vh]"
       >
         {/* Modal Header */}
-        <div className="px-6 py-4 bg-[#004425] text-white flex items-center justify-between">
+        <div className="px-6 py-4 bg-[#004425] text-[#F6F2E9] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#feae32] text-[#211a16] flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#111827]">
+            <div className="w-10 h-10 rounded-2xl bg-[#F4A62A] text-[#1A1410] flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#1A1410]">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
               <h3 className="font-['Bricolage_Grotesque'] text-lg sm:text-xl font-extrabold flex items-center gap-2">
                 <span>AI Profit & Loss Smart Filter</span>
-                <span className="text-[10px] bg-[#feae32] text-[#211a16] px-2 py-0.5 rounded-full uppercase">
+                <span className="text-[10px] bg-[#F4A62A] text-[#1A1410] px-2 py-0.5 rounded-full uppercase">
                   AI Engine
                 </span>
               </h3>
@@ -162,7 +162,7 @@ export function AdminAIProfitModal({ isOpen, onClose, initialFocus = 'profit' }:
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full bg-[#1f5c3a] hover:bg-[#feae32] hover:text-[#211a16] text-white transition-colors cursor-pointer"
+            className="p-2 rounded-full bg-[#1f5c3a] hover:bg-[#F4A62A] hover:text-[#1A1410] text-[#F6F2E9] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -179,11 +179,11 @@ export function AdminAIProfitModal({ isOpen, onClose, initialFocus = 'profit' }:
                 value={aiPrompt}
                 onChange={(e) => setAiPrompt(e.target.value)}
                 placeholder="Ask AI filter: e.g. 'high margin', 'loss rto', 'ads', 'vishu'..."
-                className="w-full bg-white border-2 border-[#c0c9bf] focus:border-[#1f5c3a] rounded-2xl pl-10 pr-4 py-2 text-xs sm:text-sm font-['DM_Sans'] text-[#211a16] focus:outline-none"
+                className="w-full bg-[#F6F2E9] border-2 border-[#c0c9bf] focus:border-[#1f5c3a] rounded-2xl pl-10 pr-4 py-2 text-xs sm:text-sm font-['DM_Sans'] text-[#1A1410] focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center gap-1 bg-white p-1 rounded-2xl border border-[#ede0d9] shrink-0 overflow-x-auto">
+            <div className="flex items-center gap-1 bg-[#F6F2E9] p-1 rounded-2xl border border-[#ede0d9] shrink-0 overflow-x-auto">
               {(
                 [
                   { id: 'today', label: 'Today (ഇന്ന്)' },
@@ -197,8 +197,8 @@ export function AdminAIProfitModal({ isOpen, onClose, initialFocus = 'profit' }:
                   onClick={() => setTimeframe(tf.id)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold font-['DM_Sans'] transition-all cursor-pointer whitespace-nowrap ${
                     timeframe === tf.id
-                      ? 'bg-[#1f5c3a] text-white shadow-xs'
-                      : 'text-[#404942] hover:bg-[#f9ebe4]'
+                      ? 'bg-[#1f5c3a] text-[#F6F2E9] shadow-xs'
+                      : 'text-[#404942] hover:bg-[#F6F2E9]'
                   }`}
                 >
                   {tf.label}
@@ -209,7 +209,7 @@ export function AdminAIProfitModal({ isOpen, onClose, initialFocus = 'profit' }:
 
           {/* AI Filter Chips */}
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-[11px] font-bold text-[#707971] flex items-center gap-1">
+            <span className="text-[11px] font-bold text-[#1A1410]/70 flex items-center gap-1">
               <Filter className="w-3.5 h-3.5" />
               AI Presets:
             </span>
@@ -231,8 +231,8 @@ export function AdminAIProfitModal({ isOpen, onClose, initialFocus = 'profit' }:
                 }}
                 className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer border ${
                   aiFilter === chip.id && !aiPrompt
-                    ? 'bg-[#feae32] text-[#211a16] border-[#211a16] shadow-[1px_1px_0px_#211a16]'
-                    : 'bg-white text-[#404942] border-[#ede0d9] hover:border-[#1f5c3a]'
+                    ? 'bg-[#F4A62A] text-[#1A1410] border-[#1A1410] shadow-[1px_1px_0px_#1A1410]'
+                    : 'bg-[#F6F2E9] text-[#404942] border-[#ede0d9] hover:border-[#1f5c3a]'
                 }`}
               >
                 {chip.label}
@@ -242,8 +242,8 @@ export function AdminAIProfitModal({ isOpen, onClose, initialFocus = 'profit' }:
 
           {/* Filtered Summary KPIs */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3.5 rounded-2xl bg-white border border-[#ede0d9]">
-              <span className="text-[10px] font-bold text-[#707971] uppercase">
+            <div className="p-3.5 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9]">
+              <span className="text-[10px] font-bold text-[#1A1410]/70 uppercase">
                 Filtered Net Profit
               </span>
               <div className="text-xl font-['Bricolage_Grotesque'] font-extrabold text-[#1f5c3a] mt-0.5">
@@ -254,47 +254,47 @@ export function AdminAIProfitModal({ isOpen, onClose, initialFocus = 'profit' }:
               </span>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-white border border-[#ede0d9]">
-              <span className="text-[10px] font-bold text-[#707971] uppercase">
+            <div className="p-3.5 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9]">
+              <span className="text-[10px] font-bold text-[#1A1410]/70 uppercase">
                 Period Loss / Leakage
               </span>
-              <div className="text-xl font-['Bricolage_Grotesque'] font-extrabold text-[#ba1a1a] mt-0.5">
+              <div className="text-xl font-['Bricolage_Grotesque'] font-extrabold text-[#B03A1E] mt-0.5">
                 ₹{totals.loss.toLocaleString('en-IN')}
               </div>
-              <span className="text-[10px] text-[#ba1a1a] font-semibold">
+              <span className="text-[10px] text-[#B03A1E] font-semibold">
                 RTO + Cancelled COD
               </span>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-white border border-[#ede0d9]">
-              <span className="text-[10px] font-bold text-[#707971] uppercase">
+            <div className="p-3.5 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9]">
+              <span className="text-[10px] font-bold text-[#1A1410]/70 uppercase">
                 Gross Volume
               </span>
-              <div className="text-xl font-['Bricolage_Grotesque'] font-extrabold text-[#211a16] mt-0.5">
+              <div className="text-xl font-['Bricolage_Grotesque'] font-extrabold text-[#1A1410] mt-0.5">
                 ₹{totals.rev.toLocaleString('en-IN')}
               </div>
-              <span className="text-[10px] text-[#707971]">Verified PG + COD</span>
+              <span className="text-[10px] text-[#1A1410]/70">Verified PG + COD</span>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-white border border-[#ede0d9]">
-              <span className="text-[10px] font-bold text-[#707971] uppercase">
+            <div className="p-3.5 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9]">
+              <span className="text-[10px] font-bold text-[#1A1410]/70 uppercase">
                 Avg Marketing %
               </span>
               <div className="text-xl font-['Bricolage_Grotesque'] font-extrabold text-[#a2004e] mt-0.5">
                 {totals.avgMkt}%
               </div>
-              <span className="text-[10px] text-[#707971]">Ad Spend Share</span>
+              <span className="text-[10px] text-[#1A1410]/70">Ad Spend Share</span>
             </div>
           </div>
 
           {/* Interactive Bar Comparison Chart inside Popup */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#ede0d9]">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9]">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h4 className="font-['Bricolage_Grotesque'] font-bold text-sm text-[#211a16]">
+                <h4 className="font-['Bricolage_Grotesque'] font-bold text-sm text-[#1A1410]">
                   Profit vs Loss Curve ({timeframe.toUpperCase()})
                 </h4>
-                <p className="text-[11px] text-[#707971]">
+                <p className="text-[11px] text-[#1A1410]/70">
                   Active AI Filter: <strong>{filterMultiplier.label}</strong>
                 </p>
               </div>
@@ -302,8 +302,8 @@ export function AdminAIProfitModal({ isOpen, onClose, initialFocus = 'profit' }:
                 <span className="flex items-center gap-1 text-[#1f5c3a]">
                   <span className="w-2.5 h-2.5 rounded-xs bg-[#1f5c3a]" /> Profit
                 </span>
-                <span className="flex items-center gap-1 text-[#ba1a1a]">
-                  <span className="w-2.5 h-2.5 rounded-xs bg-[#ba1a1a]" /> Loss
+                <span className="flex items-center gap-1 text-[#B03A1E]">
+                  <span className="w-2.5 h-2.5 rounded-xs bg-[#B03A1E]" /> Loss
                 </span>
               </div>
             </div>
@@ -318,19 +318,19 @@ export function AdminAIProfitModal({ isOpen, onClose, initialFocus = 'profit' }:
                     className="flex-1 flex flex-col items-center justify-end h-full group relative"
                   >
                     {/* Hover Tooltip */}
-                    <div className="hidden group-hover:flex flex-col absolute -top-12 left-1/2 -translate-x-1/2 bg-[#211a16] text-white text-[10px] px-2.5 py-1.5 rounded-xl z-20 whitespace-nowrap shadow-lg">
-                      <span className="font-bold text-[#feae32]">{pt.label}</span>
+                    <div className="hidden group-hover:flex flex-col absolute -top-12 left-1/2 -translate-x-1/2 bg-[#1A1410] text-[#F6F2E9] text-[10px] px-2.5 py-1.5 rounded-xl z-20 whitespace-nowrap shadow-lg">
+                      <span className="font-bold text-[#F4A62A]">{pt.label}</span>
                       <span>Profit: ₹{pt.profit.toLocaleString('en-IN')}</span>
                       <span className="text-red-300">Loss: ₹{pt.loss.toLocaleString('en-IN')}</span>
                     </div>
 
                     <div className="w-full flex items-end justify-center gap-1 h-full">
                       <div
-                        className="w-1/2 max-w-[20px] bg-[#1f5c3a] group-hover:bg-[#feae32] rounded-t-md transition-all duration-300"
+                        className="w-1/2 max-w-[20px] bg-[#1f5c3a] group-hover:bg-[#F4A62A] rounded-t-md transition-all duration-300"
                         style={{ height: `${profH}%` }}
                       />
                       <div
-                        className="w-1/3 max-w-[12px] bg-[#ba1a1a]/80 rounded-t-md transition-all duration-300"
+                        className="w-1/3 max-w-[12px] bg-[#B03A1E]/80 rounded-t-md transition-all duration-300"
                         style={{ height: `${lossH}%` }}
                       />
                     </div>
@@ -342,7 +342,7 @@ export function AdminAIProfitModal({ isOpen, onClose, initialFocus = 'profit' }:
               {series.map((pt, i) => (
                 <div
                   key={i}
-                  className="flex-1 text-center text-[10px] font-bold text-[#707971] truncate"
+                  className="flex-1 text-center text-[10px] font-bold text-[#1A1410]/70 truncate"
                 >
                   {pt.label}
                 </div>
@@ -357,17 +357,17 @@ export function AdminAIProfitModal({ isOpen, onClose, initialFocus = 'profit' }:
                 <TrendingUp className="w-4 h-4" />
                 <span>AI Profit Driver Insight (ലാഭ വർദ്ധനവ്)</span>
               </div>
-              <p className="text-xs text-[#211a16] leading-relaxed">
+              <p className="text-xs text-[#1A1410] leading-relaxed">
                 Kitchen Brass & Cookware generated <strong>42% of net profit</strong> with a 51.2% gross margin. Shifting ₹3,000 from slow tech ads into Kitchen Reels can boost weekly profit by <strong>+₹18,400</strong>.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#ffdad6]/50 border border-[#ba1a1a]/30">
-              <div className="flex items-center gap-2 text-[#ba1a1a] font-bold text-xs mb-1">
+            <div className="p-4 rounded-2xl bg-[#ffdad6]/50 border border-[#B03A1E]/30">
+              <div className="flex items-center gap-2 text-[#B03A1E] font-bold text-xs mb-1">
                 <ShieldAlert className="w-4 h-4" />
                 <span>AI Loss Reduction Alert (നഷ്ടം കുറയ്ക്കാൻ)</span>
               </div>
-              <p className="text-xs text-[#211a16] leading-relaxed">
+              <p className="text-xs text-[#1A1410] leading-relaxed">
                 <strong>Nov 23</strong> saw a +38% RTO spike on COD orders above ₹1,500 in North Malabar. Enabling WhatsApp OTP confirmation for COD orders cuts ongoing loss by <strong>₹2,100/day</strong>.
               </p>
             </div>
@@ -460,16 +460,16 @@ export function AdminProductAnalyticsModal({
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#1A1410]/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-5xl bg-[#fff8f5] border-2 border-[#1f5c3a] rounded-3xl shadow-2xl overflow-hidden my-auto animate-fadeIn flex flex-col max-h-[92vh]"
+        className="w-full max-w-5xl bg-[#F6F2E9] border-2 border-[#1f5c3a] rounded-3xl shadow-2xl overflow-hidden my-auto animate-fadeIn flex flex-col max-h-[92vh]"
       >
         {/* Header */}
-        <div className="px-6 py-4 bg-[#1f5c3a] text-white flex items-center justify-between">
+        <div className="px-6 py-4 bg-[#1f5c3a] text-[#F6F2E9] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#feae32] text-[#211a16] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#F4A62A] text-[#1A1410] flex items-center justify-center shrink-0">
               <BarChart3 className="w-5 h-5" />
             </div>
             <div>
@@ -483,7 +483,7 @@ export function AdminProductAnalyticsModal({
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full bg-[#004425] hover:bg-[#feae32] hover:text-[#211a16] text-white transition-colors cursor-pointer"
+            className="p-2 rounded-full bg-[#004425] hover:bg-[#F4A62A] hover:text-[#1A1410] text-[#F6F2E9] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -492,18 +492,18 @@ export function AdminProductAnalyticsModal({
         <div className="p-5 sm:p-6 space-y-5 overflow-y-auto">
           {/* Focused Single Product Banner (if user clicked a specific product) */}
           {focusedStats && (
-            <div className="p-4 rounded-2xl bg-[#feae32]/20 border-2 border-[#feae32] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="p-4 rounded-2xl bg-[#F4A62A]/20 border-2 border-[#F4A62A] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <img
                   src={focusedStats.product.image}
                   alt={focusedStats.product.name}
-                  className="w-14 h-14 rounded-xl object-contain bg-white border border-[#ede0d9] p-1"
+                  className="w-14 h-14 rounded-xl object-contain bg-[#F6F2E9] border border-[#ede0d9] p-1"
                 />
                 <div>
                   <span className="text-[10px] font-black uppercase tracking-wider text-[#835400]">
                     Selected Product Deep-Dive
                   </span>
-                  <h4 className="font-['Bricolage_Grotesque'] font-bold text-base text-[#211a16]">
+                  <h4 className="font-['Bricolage_Grotesque'] font-bold text-base text-[#1A1410]">
                     {focusedStats.product.name}
                   </h4>
                   <p className="font-['Baloo_Chettan_2'] text-xs text-[#1f5c3a] font-semibold">
@@ -512,26 +512,26 @@ export function AdminProductAnalyticsModal({
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-3 text-center">
-                <div className="bg-white px-3 py-2 rounded-xl border border-[#ede0d9]">
-                  <span className="text-[10px] text-[#707971] block">Sold (Today/Mo)</span>
+                <div className="bg-[#F6F2E9] px-3 py-2 rounded-xl border border-[#ede0d9]">
+                  <span className="text-[10px] text-[#1A1410]/70 block">Sold (Today/Mo)</span>
                   <span className="font-black text-sm text-[#1f5c3a]">
                     {focusedStats.unitsSoldToday} / {focusedStats.unitsSoldMonth}
                   </span>
                 </div>
-                <div className="bg-white px-3 py-2 rounded-xl border border-[#ede0d9]">
-                  <span className="text-[10px] text-[#707971] block">Benchmark</span>
+                <div className="bg-[#F6F2E9] px-3 py-2 rounded-xl border border-[#ede0d9]">
+                  <span className="text-[10px] text-[#1A1410]/70 block">Benchmark</span>
                   <span
                     className={`font-black text-sm ${
-                      focusedStats.benchmarkGrowth >= 0 ? 'text-emerald-700' : 'text-[#ba1a1a]'
+                      focusedStats.benchmarkGrowth >= 0 ? 'text-emerald-700' : 'text-[#B03A1E]'
                     }`}
                   >
                     {focusedStats.benchmarkGrowth >= 0 ? '+' : ''}
                     {focusedStats.benchmarkGrowth}%
                   </span>
                 </div>
-                <div className="bg-white px-3 py-2 rounded-xl border border-[#ede0d9]">
-                  <span className="text-[10px] text-[#707971] block">Return Loss</span>
-                  <span className="font-black text-sm text-[#ba1a1a]">
+                <div className="bg-[#F6F2E9] px-3 py-2 rounded-xl border border-[#ede0d9]">
+                  <span className="text-[10px] text-[#1A1410]/70 block">Return Loss</span>
+                  <span className="font-black text-sm text-[#B03A1E]">
                     ₹{focusedStats.lossReturned.toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -541,11 +541,11 @@ export function AdminProductAnalyticsModal({
 
           {/* Top 4 Summary Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="p-4 rounded-2xl bg-white border border-[#ede0d9]">
-              <span className="text-[11px] font-bold text-[#707971] block">
+            <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9]">
+              <span className="text-[11px] font-bold text-[#1A1410]/70 block">
                 Total Catalog Products
               </span>
-              <div className="text-2xl font-['Bricolage_Grotesque'] font-extrabold text-[#211a16] mt-0.5">
+              <div className="text-2xl font-['Bricolage_Grotesque'] font-extrabold text-[#1A1410] mt-0.5">
                 {products.length} SKUs
               </div>
               <span className="text-[11px] text-[#1f5c3a] font-bold">
@@ -565,11 +565,11 @@ export function AdminProductAnalyticsModal({
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#ffddb5]/40 border border-[#feae32]">
+            <div className="p-4 rounded-2xl bg-[#ffddb5]/40 border border-[#F4A62A]">
               <span className="text-[11px] font-bold text-[#835400] block">
                 #1 Best Seller (ഏറ്റവും കൂടുതൽ)
               </span>
-              <div className="text-sm font-['Bricolage_Grotesque'] font-extrabold text-[#211a16] mt-1 line-clamp-1">
+              <div className="text-sm font-['Bricolage_Grotesque'] font-extrabold text-[#1A1410] mt-1 line-clamp-1">
                 {bestSellers[0]?.product.name}
               </div>
               <span className="text-[11px] text-[#835400] font-bold">
@@ -577,14 +577,14 @@ export function AdminProductAnalyticsModal({
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#ffdad6]/50 border border-[#ba1a1a]/30">
-              <span className="text-[11px] font-bold text-[#ba1a1a] block">
+            <div className="p-4 rounded-2xl bg-[#ffdad6]/50 border border-[#B03A1E]/30">
+              <span className="text-[11px] font-bold text-[#B03A1E] block">
                 Unsold / Slow Stock (വിറ്റുപോകാത്തവ)
               </span>
-              <div className="text-2xl font-['Bricolage_Grotesque'] font-extrabold text-[#ba1a1a] mt-0.5">
+              <div className="text-2xl font-['Bricolage_Grotesque'] font-extrabold text-[#B03A1E] mt-0.5">
                 {unsoldItems.length} SKUs
               </div>
-              <span className="text-[11px] text-[#ba1a1a] font-semibold">
+              <span className="text-[11px] text-[#B03A1E] font-semibold">
                 Needs clearance / promo push
               </span>
             </div>
@@ -606,8 +606,8 @@ export function AdminProductAnalyticsModal({
                   onClick={() => setViewMode(tab.id)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                     viewMode === tab.id
-                      ? 'bg-[#1f5c3a] text-white shadow-xs'
-                      : 'bg-white border border-[#ede0d9] text-[#404942] hover:bg-[#f9ebe4]'
+                      ? 'bg-[#1f5c3a] text-[#F6F2E9] shadow-xs'
+                      : 'bg-[#F6F2E9] border border-[#ede0d9] text-[#404942] hover:bg-[#F6F2E9]'
                   }`}
                 >
                   {tab.label}
@@ -616,21 +616,21 @@ export function AdminProductAnalyticsModal({
             </div>
 
             <div className="relative w-full sm:w-60">
-              <Search className="w-3.5 h-3.5 text-[#707971] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#1A1410]/70 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Filter products..."
-                className="w-full bg-white border border-[#c0c9bf] rounded-full pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:border-[#1f5c3a]"
+                className="w-full bg-[#F6F2E9] border border-[#c0c9bf] rounded-full pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:border-[#1f5c3a]"
               />
             </div>
           </div>
 
           {/* Product Analytics Table */}
-          <div className="overflow-x-auto rounded-2xl border border-[#ede0d9] bg-white">
+          <div className="overflow-x-auto rounded-2xl border border-[#ede0d9] bg-[#F6F2E9]">
             <table className="w-full text-left text-xs font-['DM_Sans']">
-              <thead className="bg-[#fff8f5] text-[#707971] uppercase tracking-wider font-bold text-[10px] border-b border-[#ede0d9]">
+              <thead className="bg-[#F6F2E9] text-[#1A1410]/70 uppercase tracking-wider font-bold text-[10px] border-b border-[#ede0d9]">
                 <tr>
                   <th className="py-3 px-4">Product</th>
                   <th className="py-3 px-4">Sold Today / Month</th>
@@ -642,27 +642,27 @@ export function AdminProductAnalyticsModal({
               </thead>
               <tbody className="divide-y divide-[#ede0d9]">
                 {displayedList.map((item) => (
-                  <tr key={item.product.id} className="hover:bg-[#fff8f5] transition-colors">
+                  <tr key={item.product.id} className="hover:bg-[#F6F2E9] transition-colors">
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2.5">
                         <img
                           src={item.product.image}
                           alt={item.product.name}
-                          className="w-9 h-9 rounded-lg object-contain bg-[#fff8f5] border border-[#ede0d9] p-0.5 shrink-0"
+                          className="w-9 h-9 rounded-lg object-contain bg-[#F6F2E9] border border-[#ede0d9] p-0.5 shrink-0"
                         />
                         <div>
-                          <span className="font-bold text-[#211a16] block line-clamp-1">
+                          <span className="font-bold text-[#1A1410] block line-clamp-1">
                             {item.product.name}
                           </span>
-                          <span className="text-[10px] text-[#707971]">
+                          <span className="text-[10px] text-[#1A1410]/70">
                             ₹{item.product.price} • {item.product.category}
                           </span>
                         </div>
                       </div>
                     </td>
                     <td className="py-3 px-4">
-                      <span className="font-bold text-[#211a16]">{item.unitsSoldToday} today</span>
-                      <span className="block text-[10px] text-[#707971]">
+                      <span className="font-bold text-[#1A1410]">{item.unitsSoldToday} today</span>
+                      <span className="block text-[10px] text-[#1A1410]/70">
                         {item.unitsSoldMonth} this month
                       </span>
                     </td>
@@ -673,7 +673,7 @@ export function AdminProductAnalyticsModal({
                             ? 'bg-[#b1f1c4] text-[#00210f]'
                             : item.benchmarkGrowth >= 0
                             ? 'bg-[#ffddb5] text-[#835400]'
-                            : 'bg-[#ffdad6] text-[#ba1a1a]'
+                            : 'bg-[#ffdad6] text-[#B03A1E]'
                         }`}
                       >
                         {item.benchmarkGrowth >= 0 ? (
@@ -685,23 +685,23 @@ export function AdminProductAnalyticsModal({
                         {item.benchmarkGrowth}%
                       </span>
                     </td>
-                    <td className="py-3 px-4 font-bold text-[#211a16]">
+                    <td className="py-3 px-4 font-bold text-[#1A1410]">
                       {item.product.stock} pcs
                     </td>
-                    <td className="py-3 px-4 text-[#ba1a1a] font-semibold">
+                    <td className="py-3 px-4 text-[#B03A1E] font-semibold">
                       ₹{item.lossReturned.toLocaleString('en-IN')}
                     </td>
                     <td className="py-3 px-4 text-right">
                       {item.isUnsold ? (
-                        <span className="px-2 py-0.5 rounded-full bg-[#ffdad6] text-[#ba1a1a] text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-[#ffdad6] text-[#B03A1E] text-[10px] font-bold">
                           Slow / Unsold
                         </span>
                       ) : item.isBenchmarkRising ? (
-                        <span className="px-2 py-0.5 rounded-full bg-[#1f5c3a] text-[#feae32] text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-[#1f5c3a] text-[#F4A62A] text-[10px] font-bold">
                           🚀 Rising Star
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full bg-[#f9ebe4] text-[#404942] text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-[#F6F2E9] text-[#404942] text-[10px] font-bold">
                           Steady
                         </span>
                       )}

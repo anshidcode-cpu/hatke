@@ -107,24 +107,24 @@ export default function AdminProductModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
-      <div className="bg-white border-2 border-[#1f5c3a] rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#1A1410]/60 backdrop-blur-xs overflow-y-auto">
+      <div className="bg-[#F6F2E9] border-2 border-[#1f5c3a] rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="px-6 py-4 bg-[#fff8f5] border-b border-[#ede0d9] flex items-center justify-between">
+        <div className="px-6 py-4 bg-[#F6F2E9] border-b border-[#ede0d9] flex items-center justify-between">
           <div>
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#1f5c3a]" />
-              <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#211a16]">
+              <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#1A1410]">
                 {editingProduct ? 'Edit Hatke Product' : 'Add New Hatke Product'}
               </h3>
             </div>
-            <p className="text-xs text-[#707971] mt-0.5">
+            <p className="text-xs text-[#1A1410]/70 mt-0.5">
               List a new product to your Hatke catalog
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-[#ede0d9] text-[#707971] transition-colors"
+            className="p-1.5 rounded-full hover:bg-[#ede0d9] text-[#1A1410]/70 transition-colors"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
@@ -134,7 +134,7 @@ export default function AdminProductModal({
         <div className="p-6 space-y-4 overflow-y-auto font-['DM_Sans'] text-sm">
           {/* Product Title */}
           <div>
-            <label className="block text-xs font-bold text-[#211a16] mb-1">
+            <label className="block text-xs font-bold text-[#1A1410] mb-1">
               Product Title *
             </label>
             <input
@@ -142,7 +142,7 @@ export default function AdminProductModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Classic Brass Diya"
-              className="w-full bg-[#fff8f5] border border-[#c0c9bf] rounded-xl px-3 py-2 text-sm focus:border-[#1f5c3a] focus:ring-1 focus:ring-[#1f5c3a] focus:outline-none"
+              className="w-full bg-[#F6F2E9] border border-[#c0c9bf] rounded-xl px-3 py-2 text-sm focus:border-[#1f5c3a] focus:ring-1 focus:ring-[#1f5c3a] focus:outline-none"
               required
             />
           </div>
@@ -150,11 +150,11 @@ export default function AdminProductModal({
           {/* Category & Badge */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-[#211a16] mb-1">Aisle / Category</label>
+              <label className="block text-xs font-bold text-[#1A1410] mb-1">Aisle / Category</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full bg-[#fff8f5] border border-[#c0c9bf] rounded-xl px-3 py-2 text-xs font-semibold focus:border-[#1f5c3a] focus:outline-none"
+                className="w-full bg-[#F6F2E9] border border-[#c0c9bf] rounded-xl px-3 py-2 text-xs font-semibold focus:border-[#1f5c3a] focus:outline-none"
               >
                 <option value="Kitchen & Appliances">Kitchen &amp; Appliances</option>
                 <option value="Dress & Fashion">Dress &amp; Fashion</option>
@@ -172,11 +172,11 @@ export default function AdminProductModal({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#211a16] mb-1">Badge Tag</label>
+              <label className="block text-xs font-bold text-[#1A1410] mb-1">Badge Tag</label>
               <select
                 value={badge}
                 onChange={(e) => setBadge(e.target.value)}
-                className="w-full bg-[#fff8f5] border border-[#c0c9bf] rounded-xl px-3 py-2 text-xs font-semibold focus:border-[#1f5c3a] focus:outline-none"
+                className="w-full bg-[#F6F2E9] border border-[#c0c9bf] rounded-xl px-3 py-2 text-xs font-semibold focus:border-[#1f5c3a] focus:outline-none"
               >
                 <option value="New find">New find</option>
                 <option value="Only at Hatke">Only at Hatke</option>
@@ -188,56 +188,56 @@ export default function AdminProductModal({
           </div>
 
           {/* Pricing Matrix (4 Fields: Margin Price, Original Price, MRP Price, Service / Delivery Charge) */}
-          <div className="p-4 rounded-2xl bg-[#fff8f5] border border-[#ede0d9] space-y-3">
-            <span className="text-xs font-['Bricolage_Grotesque'] font-bold text-[#211a16] uppercase tracking-wider block">
+          <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] space-y-3">
+            <span className="text-xs font-['Bricolage_Grotesque'] font-bold text-[#1A1410] uppercase tracking-wider block">
               Pricing &amp; Charges
             </span>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold text-[#707971] mb-1">
+                <label className="block text-[11px] font-semibold text-[#1A1410]/70 mb-1">
                   Margin / Sale Price (₹) *
                 </label>
                 <input
                   type="number"
                   value={price}
                   onChange={(e) => setPrice(Number(e.target.value))}
-                  className="w-full bg-white border border-[#c0c9bf] rounded-xl px-3 py-1.5 text-sm font-bold text-[#1f5c3a] focus:outline-none"
+                  className="w-full bg-[#F6F2E9] border border-[#c0c9bf] rounded-xl px-3 py-1.5 text-sm font-bold text-[#1f5c3a] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-[#707971] mb-1">
+                <label className="block text-[11px] font-semibold text-[#1A1410]/70 mb-1">
                   Original Price (₹)
                 </label>
                 <input
                   type="number"
                   value={costPrice}
                   onChange={(e) => setCostPrice(Number(e.target.value))}
-                  className="w-full bg-white border border-[#c0c9bf] rounded-xl px-3 py-1.5 text-sm text-[#211a16] focus:outline-none"
+                  className="w-full bg-[#F6F2E9] border border-[#c0c9bf] rounded-xl px-3 py-1.5 text-sm text-[#1A1410] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-[#707971] mb-1">
+                <label className="block text-[11px] font-semibold text-[#1A1410]/70 mb-1">
                   MRP Price (₹)
                 </label>
                 <input
                   type="number"
                   value={originalPrice}
                   onChange={(e) => setOriginalPrice(Number(e.target.value))}
-                  className="w-full bg-white border border-[#c0c9bf] rounded-xl px-3 py-1.5 text-sm line-through text-[#707971] focus:outline-none"
+                  className="w-full bg-[#F6F2E9] border border-[#c0c9bf] rounded-xl px-3 py-1.5 text-sm line-through text-[#1A1410]/70 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-[#707971] mb-1">
+                <label className="block text-[11px] font-semibold text-[#1A1410]/70 mb-1">
                   Service / Delivery (₹)
                 </label>
                 <input
                   type="number"
                   value={serviceCharge}
                   onChange={(e) => setServiceCharge(Number(e.target.value))}
-                  className="w-full bg-white border border-[#c0c9bf] rounded-xl px-3 py-1.5 text-sm text-[#211a16] focus:outline-none"
+                  className="w-full bg-[#F6F2E9] border border-[#c0c9bf] rounded-xl px-3 py-1.5 text-sm text-[#1A1410] focus:outline-none"
                 />
               </div>
 
@@ -256,10 +256,10 @@ export default function AdminProductModal({
             </div>
 
             <div className="flex items-center justify-between pt-2 border-t border-[#ede0d9] text-xs">
-              <span className="text-[#707971]">
+              <span className="text-[#1A1410]/70">
                 Customer Discount: <strong className="text-emerald-700">{discountPercent}% OFF</strong>
               </span>
-              <span className="font-bold text-[#211a16]">
+              <span className="font-bold text-[#1A1410]">
                 Net Profit:{' '}
                 <span
                   className={`px-2 py-0.5 rounded-full text-[11px] font-['Bricolage_Grotesque'] ${
@@ -275,9 +275,9 @@ export default function AdminProductModal({
           </div>
 
           {/* Image Upload, Remove BG & URL */}
-          <div className="p-3.5 rounded-2xl bg-[#fff8f5] border border-[#ede0d9] space-y-3">
+          <div className="p-3.5 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="block text-xs font-bold text-[#211a16]">
+              <label className="block text-xs font-bold text-[#1A1410]">
                 Product Image (JPG / PNG / URL)
               </label>
               <div className="flex items-center gap-2">
@@ -318,11 +318,11 @@ export default function AdminProductModal({
                     };
                     img.src = image;
                   }}
-                  className="px-3 py-1 rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#111827] text-[11px] font-black cursor-pointer transition-colors"
+                  className="px-3 py-1 rounded-full bg-[#F4A62A] hover:bg-[#F4A62A] text-[#1A1410] border border-[#1A1410] text-[11px] font-black cursor-pointer transition-colors"
                 >
                   ✨ Remove BG
                 </button>
-                <label className="px-3 py-1 rounded-full bg-[#1f5c3a] hover:bg-[#14462b] text-white text-[11px] font-bold cursor-pointer transition-colors">
+                <label className="px-3 py-1 rounded-full bg-[#1f5c3a] hover:bg-[#14462b] text-[#F6F2E9] text-[11px] font-bold cursor-pointer transition-colors">
                   Upload Photo
                   <input
                     type="file"
@@ -364,7 +364,7 @@ export default function AdminProductModal({
             <div className="flex items-center gap-3">
               {image && (
                 <div
-                  className="w-16 h-16 rounded-2xl border-2 border-[#111827] overflow-hidden shrink-0 flex items-center justify-center p-1"
+                  className="w-16 h-16 rounded-2xl border-2 border-[#1A1410] overflow-hidden shrink-0 flex items-center justify-center p-1"
                   style={{ backgroundColor: tileColor }}
                 >
                   <img src={image} alt="Preview" className="w-full h-full object-contain" />
@@ -375,7 +375,7 @@ export default function AdminProductModal({
                 value={image}
                 onChange={(e) => setImage(e.target.value)}
                 placeholder="Paste image URL (https://...) or upload JPG/PNG above"
-                className="flex-1 bg-white border border-[#c0c9bf] rounded-xl px-3 py-2 text-xs focus:border-[#1f5c3a] focus:outline-none font-mono"
+                className="flex-1 bg-[#F6F2E9] border border-[#c0c9bf] rounded-xl px-3 py-2 text-xs focus:border-[#1f5c3a] focus:outline-none font-mono"
               />
             </div>
 
@@ -391,8 +391,8 @@ export default function AdminProductModal({
                     onClick={() => setTileColor(hex)}
                     className={`w-7 h-7 rounded-full border-2 cursor-pointer transition-transform ${
                       tileColor === hex
-                        ? 'border-[#111827] ring-2 ring-[#1f5c3a] scale-110'
-                        : 'border-[#111827]/40 hover:scale-105'
+                        ? 'border-[#1A1410] ring-2 ring-[#1f5c3a] scale-110'
+                        : 'border-[#1A1410]/40 hover:scale-105'
                     }`}
                     style={{ backgroundColor: hex }}
                   />
@@ -400,7 +400,7 @@ export default function AdminProductModal({
               </div>
               {/* Row 2: Solid Theme Colors (Deep Green, Bold Yellow, Pure White) */}
               <div className="flex items-center gap-2.5">
-                {['#1F5C3A', '#FACC15', '#FFFFFF'].map((hex) => (
+                {['#1F5C3A', '#F4A62A', '#F6F2E9'].map((hex) => (
                   <button
                     key={hex}
                     type="button"
@@ -408,8 +408,8 @@ export default function AdminProductModal({
                     onClick={() => setTileColor(hex)}
                     className={`w-7 h-7 rounded-full border-2 cursor-pointer transition-transform ${
                       tileColor === hex
-                        ? 'border-[#111827] ring-2 ring-[#1f5c3a] scale-110'
-                        : 'border-[#111827]/40 hover:scale-105'
+                        ? 'border-[#1A1410] ring-2 ring-[#1f5c3a] scale-110'
+                        : 'border-[#1A1410]/40 hover:scale-105'
                     }`}
                     style={{ backgroundColor: hex }}
                   />
@@ -420,7 +420,7 @@ export default function AdminProductModal({
 
           {/* Product Description */}
           <div>
-            <label className="block text-xs font-bold text-[#211a16] mb-1.5">
+            <label className="block text-xs font-bold text-[#1A1410] mb-1.5">
               Product Description
             </label>
             <textarea
@@ -428,17 +428,17 @@ export default function AdminProductModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Write a clear description of the product, material, and features..."
-              className="w-full bg-[#fff8f5] border border-[#c0c9bf] rounded-xl p-3 text-xs focus:border-[#1f5c3a] focus:ring-1 focus:ring-[#1f5c3a] focus:outline-none leading-relaxed"
+              className="w-full bg-[#F6F2E9] border border-[#c0c9bf] rounded-xl p-3 text-xs focus:border-[#1f5c3a] focus:ring-1 focus:ring-[#1f5c3a] focus:outline-none leading-relaxed"
             />
           </div>
         </div>
 
         {/* Modal Sticky Footer Actions */}
-        <div className="px-6 py-4 bg-[#fff8f5] border-t border-[#ede0d9] flex items-center justify-between">
+        <div className="px-6 py-4 bg-[#F6F2E9] border-t border-[#ede0d9] flex items-center justify-between">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-full text-xs font-bold text-[#707971] hover:bg-[#ede0d9] transition-colors"
+            className="px-4 py-2 rounded-full text-xs font-bold text-[#1A1410]/70 hover:bg-[#ede0d9] transition-colors"
           >
             Discard Changes
           </button>
@@ -448,7 +448,7 @@ export default function AdminProductModal({
               type="button"
               disabled={isSubmitting || !name}
               onClick={() => handleSubmit('draft')}
-              className="px-4 py-2 rounded-full text-xs font-bold text-[#1f5c3a] bg-white border border-[#1f5c3a] hover:bg-[#1f5c3a]/10 transition-colors"
+              className="px-4 py-2 rounded-full text-xs font-bold text-[#1f5c3a] bg-[#F6F2E9] border border-[#1f5c3a] hover:bg-[#1f5c3a]/10 transition-colors"
             >
               Save Draft
             </button>
@@ -456,7 +456,7 @@ export default function AdminProductModal({
               type="button"
               disabled={isSubmitting || !name}
               onClick={() => handleSubmit('published')}
-              className="px-5 py-2.5 rounded-full text-xs font-['Bricolage_Grotesque'] font-bold text-white bg-[#1f5c3a] hover:bg-[#14462b] shadow-[2px_2px_0px_#211a16] transition-all flex items-center gap-1.5"
+              className="px-5 py-2.5 rounded-full text-xs font-['Bricolage_Grotesque'] font-bold text-[#F6F2E9] bg-[#1f5c3a] hover:bg-[#14462b] shadow-[2px_2px_0px_#1A1410] transition-all flex items-center gap-1.5"
             >
               <span className="material-symbols-outlined text-[16px]">cloud_done</span>
               <span>{isSubmitting ? 'Syncing...' : 'Publish to Live Bazaar'}</span>

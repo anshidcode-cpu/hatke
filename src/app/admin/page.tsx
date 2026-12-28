@@ -217,18 +217,18 @@ export default function AdminPage() {
   // -------------------------------------------------------------
   if (!isAuthenticated) {
     return (
-      <main className="min-h-screen bg-[#fff8f5] flex items-center justify-center p-4 selection:bg-[#feae32]">
-        <div className="max-w-md w-full bg-white border-2 border-[#1f5c3a] rounded-[32px] p-6 sm:p-8 shadow-[6px_6px_0px_#1f5c3a] text-center animate-in fade-in zoom-in-95 duration-200">
+      <main className="min-h-screen bg-[#F6F2E9] flex items-center justify-center p-4 selection:bg-[#F4A62A]">
+        <div className="max-w-md w-full bg-[#F6F2E9] border-2 border-[#1f5c3a] rounded-[32px] p-6 sm:p-8 shadow-[6px_6px_0px_#1f5c3a] text-center animate-in fade-in zoom-in-95 duration-200">
           {/* Logo */}
           <div className="flex flex-col items-center mb-6">
             <span className="font-['Bricolage_Grotesque'] text-4xl font-extrabold tracking-tight text-[#1f5c3a]">
               Hat
-              <span className="inline-block transform rotate-[9deg] text-[#feae32]">
+              <span className="inline-block transform rotate-[9deg] text-[#F4A62A]">
                 k
               </span>
               e
             </span>
-            <span className="bg-[#feae32] text-[#211a16] text-[11px] font-['Bricolage_Grotesque'] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-[1px_1px_0px_#211a16] mt-1">
+            <span className="bg-[#F4A62A] text-[#1A1410] text-[11px] font-['Bricolage_Grotesque'] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-[1px_1px_0px_#1A1410] mt-1">
               Admin Hub
             </span>
             <p className="font-['Baloo_Chettan_2'] text-xs text-[#835400] mt-1.5 font-semibold">
@@ -238,7 +238,7 @@ export default function AdminPage() {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-['DM_Sans'] font-bold text-[#211a16] mb-2">
+              <label className="block text-xs font-['DM_Sans'] font-bold text-[#1A1410] mb-2">
                 Enter 4-Digit Security PIN
               </label>
               <input
@@ -247,20 +247,20 @@ export default function AdminPage() {
                 value={pin}
                 onChange={(e) => setPin(e.target.value)}
                 placeholder="PIN (Default: 1234)"
-                className="w-full text-center text-2xl tracking-[0.4em] font-mono py-2.5 px-4 bg-[#fff8f5] border-2 border-[#c0c9bf] rounded-2xl focus:border-[#1f5c3a] focus:outline-none focus:ring-2 focus:ring-[#1f5c3a]/20"
+                className="w-full text-center text-2xl tracking-[0.4em] font-mono py-2.5 px-4 bg-[#F6F2E9] border-2 border-[#c0c9bf] rounded-2xl focus:border-[#1f5c3a] focus:outline-none focus:ring-2 focus:ring-[#1f5c3a]/20"
                 autoFocus
               />
             </div>
 
             {authError && (
-              <p className="text-xs font-['DM_Sans'] text-[#ba1a1a] font-medium bg-[#ffdad6] p-2 rounded-xl">
+              <p className="text-xs font-['DM_Sans'] text-[#B03A1E] font-medium bg-[#ffdad6] p-2 rounded-xl">
                 {authError}
               </p>
             )}
 
             <button
               type="submit"
-              className="w-full py-3 rounded-2xl bg-[#1f5c3a] hover:bg-[#14462b] text-white font-['Bricolage_Grotesque'] font-bold text-sm shadow-[3px_3px_0px_#211a16] transition-all flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-2xl bg-[#1f5c3a] hover:bg-[#14462b] text-[#F6F2E9] font-['Bricolage_Grotesque'] font-bold text-sm shadow-[3px_3px_0px_#1A1410] transition-all flex items-center justify-center gap-2"
             >
               <span className="material-symbols-outlined text-[18px]">lock_open</span>
               <span>Unlock Admin Console</span>
@@ -275,7 +275,7 @@ export default function AdminPage() {
                 setIsAuthenticated(true);
                 showToast('Super Admin authenticated.');
               }}
-              className="w-full py-2 rounded-xl bg-[#fff8f5] hover:bg-[#ede0d9] text-xs font-['DM_Sans'] font-bold text-[#835400] transition-colors flex items-center justify-center gap-1.5"
+              className="w-full py-2 rounded-xl bg-[#F6F2E9] hover:bg-[#ede0d9] text-xs font-['DM_Sans'] font-bold text-[#835400] transition-colors flex items-center justify-center gap-1.5"
             >
               <span className="material-symbols-outlined text-[16px]">verified_user</span>
               <span>Quick Enter as Shafeeq K. (Super Admin)</span>
@@ -283,7 +283,7 @@ export default function AdminPage() {
 
             <Link
               href="/"
-              className="inline-block mt-3 text-xs text-[#707971] hover:text-[#1f5c3a] underline font-['DM_Sans']"
+              className="inline-block mt-3 text-xs text-[#1A1410]/70 hover:text-[#1f5c3a] underline font-['DM_Sans']"
             >
               ← Back to Customer Storefront
             </Link>
@@ -297,11 +297,11 @@ export default function AdminPage() {
   // AUTHENTICATED ADMIN LAYOUT
   // -------------------------------------------------------------
   return (
-    <div className="min-h-screen bg-[#fff8f5] text-[#211a16] selection:bg-[#feae32] selection:text-[#211a16] flex flex-col">
+    <div className="min-h-screen bg-[#F6F2E9] text-[#1A1410] selection:bg-[#F4A62A] selection:text-[#1A1410] flex flex-col">
       {/* Toast Notification Container */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 bg-[#1f5c3a] text-white rounded-2xl shadow-2xl border-2 border-[#feae32] animate-in fade-in slide-in-from-bottom-4 duration-200">
-          <span className="material-symbols-outlined text-[20px] text-[#feae32]">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 bg-[#1f5c3a] text-[#F6F2E9] rounded-2xl shadow-2xl border-2 border-[#F4A62A] animate-in fade-in slide-in-from-bottom-4 duration-200">
+          <span className="material-symbols-outlined text-[20px] text-[#F4A62A]">
             check_circle
           </span>
           <span className="text-xs font-['DM_Sans'] font-bold">{toastMessage}</span>

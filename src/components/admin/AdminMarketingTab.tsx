@@ -87,8 +87,8 @@ export default function AdminMarketingTab() {
     <div className="space-y-6">
       {/* Top Marketing KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-3xl bg-white border border-[#ede0d9] shadow-xs">
-          <span className="text-xs font-['DM_Sans'] text-[#707971] uppercase tracking-wider font-semibold block">
+        <div className="p-5 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs">
+          <span className="text-xs font-['DM_Sans'] text-[#1A1410]/70 uppercase tracking-wider font-semibold block">
             Blended ROAS
           </span>
           <div className="text-3xl font-['Bricolage_Grotesque'] font-extrabold text-[#1f5c3a] mt-1">
@@ -99,11 +99,11 @@ export default function AdminMarketingTab() {
           </span>
         </div>
 
-        <div className="p-5 rounded-3xl bg-white border border-[#ede0d9] shadow-xs">
-          <span className="text-xs font-['DM_Sans'] text-[#707971] uppercase tracking-wider font-semibold block">
+        <div className="p-5 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs">
+          <span className="text-xs font-['DM_Sans'] text-[#1A1410]/70 uppercase tracking-wider font-semibold block">
             Acquisition CAC
           </span>
-          <div className="text-3xl font-['Bricolage_Grotesque'] font-extrabold text-[#211a16] mt-1">
+          <div className="text-3xl font-['Bricolage_Grotesque'] font-extrabold text-[#1A1410] mt-1">
             ₹84
           </div>
           <span className="text-[11px] text-emerald-700 font-bold block mt-1">
@@ -111,20 +111,20 @@ export default function AdminMarketingTab() {
           </span>
         </div>
 
-        <div className="p-5 rounded-3xl bg-white border border-[#ede0d9] shadow-xs">
-          <span className="text-xs font-['DM_Sans'] text-[#707971] uppercase tracking-wider font-semibold block">
+        <div className="p-5 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs">
+          <span className="text-xs font-['DM_Sans'] text-[#1A1410]/70 uppercase tracking-wider font-semibold block">
             Repeat Purchase Rate
           </span>
-          <div className="text-3xl font-['Bricolage_Grotesque'] font-extrabold text-[#feae32] mt-1">
+          <div className="text-3xl font-['Bricolage_Grotesque'] font-extrabold text-[#F4A62A] mt-1">
             36.4%
           </div>
-          <span className="text-[11px] text-[#707971] block mt-1">
+          <span className="text-[11px] text-[#1A1410]/70 block mt-1">
             Vishu festive loyalty loop
           </span>
         </div>
 
-        <div className="p-5 rounded-3xl bg-white border border-[#ede0d9] shadow-xs">
-          <span className="text-xs font-['DM_Sans'] text-[#707971] uppercase tracking-wider font-semibold block">
+        <div className="p-5 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs">
+          <span className="text-xs font-['DM_Sans'] text-[#1A1410]/70 uppercase tracking-wider font-semibold block">
             WhatsApp Deliverability
           </span>
           <div className="text-3xl font-['Bricolage_Grotesque'] font-extrabold text-[#1f5c3a] mt-1">
@@ -137,7 +137,7 @@ export default function AdminMarketingTab() {
       </div>
 
       {/* WhatsApp Broadcast Campaign Manager */}
-      <div className="p-6 rounded-3xl bg-white border border-[#ede0d9] shadow-xs space-y-4">
+      <div className="p-6 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
@@ -146,10 +146,10 @@ export default function AdminMarketingTab() {
                 WHATSAPP AUTOMATED BROADCAST ENGINE
               </span>
             </div>
-            <h3 className="font-['Bricolage_Grotesque'] text-xl font-bold text-[#211a16]">
+            <h3 className="font-['Bricolage_Grotesque'] text-xl font-bold text-[#1A1410]">
               Kerala Regional Customer Outreach
             </h3>
-            <p className="text-xs text-[#707971] font-['DM_Sans']">
+            <p className="text-xs text-[#1A1410]/70 font-['DM_Sans']">
               Official WhatsApp Business API integration with localized Malayalam copy
             </p>
           </div>
@@ -157,7 +157,7 @@ export default function AdminMarketingTab() {
           <button
             onClick={handleSendBroadcast}
             disabled={broadcastSent}
-            className="px-5 py-2.5 rounded-full bg-[#1f5c3a] hover:bg-[#14462b] text-white text-xs font-['Bricolage_Grotesque'] font-bold shadow-[2px_2px_0px_#211a16] transition-all flex items-center gap-1.5 shrink-0"
+            className="px-5 py-2.5 rounded-full bg-[#1f5c3a] hover:bg-[#14462b] text-[#F6F2E9] text-xs font-['Bricolage_Grotesque'] font-bold shadow-[2px_2px_0px_#1A1410] transition-all flex items-center gap-1.5 shrink-0"
           >
             <span className="material-symbols-outlined text-[16px]">send</span>
             <span>
@@ -176,17 +176,17 @@ export default function AdminMarketingTab() {
                 onClick={() => setSelectedTemplate(tpl.id)}
                 className={`p-4 rounded-2xl cursor-pointer border-2 transition-all flex flex-col justify-between ${
                   isSelected
-                    ? 'bg-[#fff8f5] border-[#1f5c3a] shadow-md'
-                    : 'bg-white border-[#ede0d9] hover:border-[#c0c9bf]'
+                    ? 'bg-[#F6F2E9] border-[#1f5c3a] shadow-md'
+                    : 'bg-[#F6F2E9] border-[#ede0d9] hover:border-[#c0c9bf]'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="font-['DM_Sans'] font-bold text-xs text-[#211a16]">
+                    <h4 className="font-['DM_Sans'] font-bold text-xs text-[#1A1410]">
                       {tpl.name}
                     </h4>
                     {isSelected && (
-                      <span className="text-[9px] font-bold bg-[#1f5c3a] text-white px-2 py-0.5 rounded-full uppercase">
+                      <span className="text-[9px] font-bold bg-[#1f5c3a] text-[#F6F2E9] px-2 py-0.5 rounded-full uppercase">
                         Selected
                       </span>
                     )}
@@ -194,12 +194,12 @@ export default function AdminMarketingTab() {
                   <p className="font-['Baloo_Chettan_2'] text-xs text-[#835400] font-semibold mb-2">
                     {tpl.nameMl}
                   </p>
-                  <p className="text-[11px] text-[#404942] bg-[#fff8f5] p-2.5 rounded-xl border border-[#ede0d9] font-['DM_Sans'] line-clamp-3">
+                  <p className="text-[11px] text-[#404942] bg-[#F6F2E9] p-2.5 rounded-xl border border-[#ede0d9] font-['DM_Sans'] line-clamp-3">
                     "{tpl.preview}"
                   </p>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-[#ede0d9] flex items-center justify-between text-[10px] text-[#707971]">
+                <div className="mt-3 pt-2 border-t border-[#ede0d9] flex items-center justify-between text-[10px] text-[#1A1410]/70">
                   <span>{tpl.sentCount}</span>
                   <span className="font-bold text-emerald-700">{tpl.openRate} open rate</span>
                 </div>
@@ -212,62 +212,62 @@ export default function AdminMarketingTab() {
       {/* Regional Clusters & Top Kerala Buyers */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Regional Acquisition Breakdown (5 cols) */}
-        <div className="lg:col-span-5 p-6 rounded-3xl bg-white border border-[#ede0d9] shadow-xs flex flex-col justify-between">
+        <div className="lg:col-span-5 p-6 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs flex flex-col justify-between">
           <div>
-            <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#211a16] mb-1">
+            <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#1A1410] mb-1">
               Kerala Regional Acquisition
             </h3>
-            <p className="text-xs text-[#707971] font-['DM_Sans'] mb-4">
+            <p className="text-xs text-[#1A1410]/70 font-['DM_Sans'] mb-4">
               Geographic split of today's customer conversion
             </p>
 
             <div className="space-y-3">
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-[#211a16] mb-1">
+                <div className="flex items-center justify-between text-xs font-bold text-[#1A1410] mb-1">
                   <span>Malabar Cluster (കോഴിക്കോട്, കണ്ണൂർ, മലപ്പുറം)</span>
                   <span>46%</span>
                 </div>
-                <div className="w-full h-2.5 bg-[#f9ebe4] rounded-full overflow-hidden">
+                <div className="w-full h-2.5 bg-[#F6F2E9] rounded-full overflow-hidden">
                   <div className="h-full bg-[#1f5c3a] rounded-full" style={{ width: '46%' }} />
                 </div>
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-[#211a16] mb-1">
+                <div className="flex items-center justify-between text-xs font-bold text-[#1A1410] mb-1">
                   <span>Central Cochin (എറണാകുളം, തൃശ്ശൂർ)</span>
                   <span>34%</span>
                 </div>
-                <div className="w-full h-2.5 bg-[#f9ebe4] rounded-full overflow-hidden">
-                  <div className="h-full bg-[#feae32] rounded-full" style={{ width: '34%' }} />
+                <div className="w-full h-2.5 bg-[#F6F2E9] rounded-full overflow-hidden">
+                  <div className="h-full bg-[#F4A62A] rounded-full" style={{ width: '34%' }} />
                 </div>
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-[#211a16] mb-1">
+                <div className="flex items-center justify-between text-xs font-bold text-[#1A1410] mb-1">
                   <span>Travancore & South (തിരുവനന്തപുരം, കൊല്ലം)</span>
                   <span>20%</span>
                 </div>
-                <div className="w-full h-2.5 bg-[#f9ebe4] rounded-full overflow-hidden">
+                <div className="w-full h-2.5 bg-[#F6F2E9] rounded-full overflow-hidden">
                   <div className="h-full bg-[#a2004e] rounded-full" style={{ width: '20%' }} />
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-[#fff8f5] border border-[#ede0d9] mt-4 flex items-center justify-between text-xs">
-            <span className="text-[#707971]">Peak buying hour:</span>
+          <div className="p-3.5 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] mt-4 flex items-center justify-between text-xs">
+            <span className="text-[#1A1410]/70">Peak buying hour:</span>
             <span className="font-bold text-[#1f5c3a]">7:30 PM - 10:00 PM IST</span>
           </div>
         </div>
 
         {/* High-Velocity Kerala Buyers (7 cols) */}
-        <div className="lg:col-span-7 p-6 rounded-3xl bg-white border border-[#ede0d9] shadow-xs">
+        <div className="lg:col-span-7 p-6 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#211a16]">
+              <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#1A1410]">
                 High-Velocity Kerala Buyers
               </h3>
-              <p className="text-xs text-[#707971] font-['DM_Sans']">
+              <p className="text-xs text-[#1A1410]/70 font-['DM_Sans']">
                 Repeat customers driving highest lifetime value (LTV)
               </p>
             </div>
@@ -278,7 +278,7 @@ export default function AdminMarketingTab() {
 
           <div className="overflow-x-auto rounded-2xl border border-[#ede0d9]">
             <table className="w-full text-left text-xs font-['DM_Sans']">
-              <thead className="bg-[#fff8f5] text-[#707971] uppercase tracking-wider font-bold text-[10px] border-b border-[#ede0d9]">
+              <thead className="bg-[#F6F2E9] text-[#1A1410]/70 uppercase tracking-wider font-bold text-[10px] border-b border-[#ede0d9]">
                 <tr>
                   <th className="py-3 px-4">Customer</th>
                   <th className="py-3 px-4">District / City</th>
@@ -287,15 +287,15 @@ export default function AdminMarketingTab() {
                   <th className="py-3 px-4 text-right">Badge</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ede0d9] bg-white">
+              <tbody className="divide-y divide-[#ede0d9] bg-[#F6F2E9]">
                 {buyers.map((b, i) => (
-                  <tr key={i} className="hover:bg-[#fff8f5] transition-colors">
+                  <tr key={i} className="hover:bg-[#F6F2E9] transition-colors">
                     <td className="py-3 px-4">
-                      <div className="font-bold text-[#211a16]">{b.name}</div>
-                      <div className="text-[10px] text-[#707971] font-mono">{b.phone}</div>
+                      <div className="font-bold text-[#1A1410]">{b.name}</div>
+                      <div className="text-[10px] text-[#1A1410]/70 font-mono">{b.phone}</div>
                     </td>
                     <td className="py-3 px-4 text-[#404942]">{b.city}</td>
-                    <td className="py-3 px-4 font-bold text-[#211a16]">{b.orders} orders</td>
+                    <td className="py-3 px-4 font-bold text-[#1A1410]">{b.orders} orders</td>
                     <td className="py-3 px-4 font-bold text-[#1f5c3a]">{b.ltv}</td>
                     <td className="py-3 px-4 text-right">
                       <span

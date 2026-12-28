@@ -279,13 +279,13 @@ export default function HomePage() {
             {/* Promo Banner Card in Edition 03 Mango */}
             <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-[#F4A62A] border-3 border-[#1A1410] shadow-[5px_5px_0px_#1A1410] flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative">
               <div className="max-w-xl z-10">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1F5C3A] text-white text-xs font-black uppercase tracking-wider mb-3 shadow-xs">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1F5C3A] text-[#F6F2E9] text-xs font-black uppercase tracking-wider mb-3 shadow-xs">
                   <span>✨ {lang === 'ml' ? 'ഈ ആഴ്ചയിലെ പുതിയ കണ്ടെത്തലുകൾ' : 'NEW THIS WEEK'}</span>
                 </div>
-                <h3 className="text-3xl sm:text-4xl font-black text-[#111827] font-hatke-title mb-2">
+                <h3 className="text-3xl sm:text-4xl font-black text-[#1A1410] font-hatke-title mb-2">
                   {lang === 'ml' ? '7 കിടിലൻ അടുക്കള കണ്ടെത്തലുകൾ' : '7 clever kitchen finds this week.'}
                 </h3>
-                <p className="text-sm text-[#111827]/85 font-medium leading-relaxed mb-4">
+                <p className="text-sm text-[#1A1410]/85 font-medium leading-relaxed mb-4">
                   {lang === 'ml'
                     ? 'ഓരോ ദിവസത്തെയും ചെറിയ ചെറിയ പ്രശ്നങ്ങൾ പരിഹരിക്കുന്ന വിഭവങ്ങൾ. ഓർഡർ ചെയ്യും മുൻപേ ഡെലിവറി തീയതി അറിയാം.'
                     : 'Every find solves a small daily problem: kitchen, desk, car, kids. Your delivery date, shown before you pay.'}
@@ -297,19 +297,19 @@ export default function HomePage() {
                   }}
                   className="desi-btn hatke-btn-black text-xs px-6 py-3 cursor-pointer uppercase tracking-wider"
                 >
-                  <ShoppingBag className="w-4 h-4 text-[#FACC15]" />
+                  <ShoppingBag className="w-4 h-4 text-[#F4A62A]" />
                   <span>{lang === 'ml' ? 'ഇപ്പോൾ കാണുക' : 'Shop Kitchen Finds'}</span>
                 </button>
               </div>
 
               {/* Product Preview Tile */}
-              <div className="relative w-44 h-44 sm:w-56 sm:h-56 rounded-2xl bg-white border-2 border-[#111827] p-4 flex items-center justify-center shadow-[3px_3px_0px_#111827] shrink-0 rotate-3 hover:rotate-0 transition-transform">
+              <div className="relative w-44 h-44 sm:w-56 sm:h-56 rounded-2xl bg-[#F6F2E9] border-2 border-[#1A1410] p-4 flex items-center justify-center shadow-[3px_3px_0px_#1A1410] shrink-0 rotate-3 hover:rotate-0 transition-transform">
                 <img
                   src="/categories/kitchen-cookware.jpg"
                   alt="Clever Kitchen Find"
                   className="w-full h-full object-contain drop-shadow-md"
                 />
-                <div className="absolute -bottom-2 -left-2 px-2.5 py-0.5 rounded-full bg-[#1F5C3A] text-white text-[10px] font-black border border-[#111827] shadow-xs">
+                <div className="absolute -bottom-2 -left-2 px-2.5 py-0.5 rounded-full bg-[#1F5C3A] text-[#F6F2E9] text-[10px] font-black border border-[#1A1410] shadow-xs">
                   ₹299 onwards
                 </div>
               </div>
@@ -318,11 +318,11 @@ export default function HomePage() {
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1F5C3A] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-white text-xs font-black uppercase tracking-wider mb-2">
-                  <Grid className="w-3.5 h-3.5 text-[#FACC15]" />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1F5C3A] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] text-[#F6F2E9] text-xs font-black uppercase tracking-wider mb-2">
+                  <Grid className="w-3.5 h-3.5 text-[#F4A62A]" />
                   <span>{lang === 'ml' ? 'സമ്പൂർണ്ണ കാറ്റലോഗ്' : 'CURATED DESI BAZAAR'}</span>
                 </div>
-                <h2 className="text-3xl sm:text-5xl font-black text-[#111827] font-hatke-title">
+                <h2 className="text-3xl sm:text-5xl font-black text-[#1A1410] font-hatke-title">
                   {lang === 'ml' ? 'അല്പം ഹട്കെ, തികച്ചും ഉപകാരം' : 'Thoda hatke, poora useful.'}
                 </h2>
               </div>
@@ -334,7 +334,7 @@ export default function HomePage() {
                   className={`px-3.5 py-2 rounded-full text-xs font-black border-2 border-[#1A1410] transition-all flex items-center gap-1.5 cursor-pointer ${
                     onlyUnder499
                       ? 'bg-[#F4A62A] text-[#1A1410] shadow-[2px_2px_0px_#1A1410]'
-                      : 'bg-[#FFFFFF] text-[#1A1410] shadow-[2px_2px_0px_#1A1410] hover:bg-[#F6F2E9]'
+                      : 'bg-[#F6F2E9] text-[#1A1410] shadow-[2px_2px_0px_#1A1410] hover:bg-[#F6F2E9]'
                   }`}
                 >
                   <Tag className="w-3.5 h-3.5 text-[#1F5C3A]" />
@@ -343,20 +343,20 @@ export default function HomePage() {
 
                 <button
                   onClick={() => setOnly3D(!only3D)}
-                  className={`px-3.5 py-2 rounded-full text-xs font-black border-2 border-[#111827] transition-all flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-full text-xs font-black border-2 border-[#1A1410] transition-all flex items-center gap-1.5 cursor-pointer ${
                     only3D
-                      ? 'bg-[#1F5C3A] text-white shadow-[2px_2px_0px_#111827]'
-                      : 'bg-[#FFFFFF] text-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#FAF9F6]'
+                      ? 'bg-[#1F5C3A] text-[#F6F2E9] shadow-[2px_2px_0px_#1A1410]'
+                      : 'bg-[#F6F2E9] text-[#1A1410] shadow-[2px_2px_0px_#1A1410] hover:bg-[#F6F2E9]'
                   }`}
                 >
-                  <Eye className="w-3.5 h-3.5 text-[#FACC15]" />
+                  <Eye className="w-3.5 h-3.5 text-[#F4A62A]" />
                   <span>3D Ready Only</span>
                 </button>
 
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
-                  className="bg-[#FFFFFF] border-2 border-[#111827] rounded-full px-4 py-2 text-xs font-black text-[#111827] shadow-[2px_2px_0px_#111827] focus:outline-none cursor-pointer"
+                  className="bg-[#F6F2E9] border-2 border-[#1A1410] rounded-full px-4 py-2 text-xs font-black text-[#1A1410] shadow-[2px_2px_0px_#1A1410] focus:outline-none cursor-pointer"
                 >
                   <option value="featured">Featured / Hatke Pick</option>
                   <option value="price-asc">Price: Low to High</option>
@@ -370,10 +370,10 @@ export default function HomePage() {
             <div className="flex items-center gap-2 overflow-x-auto pb-4 scrollbar-none mb-8">
               <button
                 onClick={() => setSelectedFilterCategory('all')}
-                className={`px-4 py-2 rounded-full text-xs font-black border-2 border-[#111827] whitespace-nowrap transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-full text-xs font-black border-2 border-[#1A1410] whitespace-nowrap transition-all cursor-pointer ${
                   selectedFilterCategory === 'all'
-                    ? 'bg-[#FACC15] text-[#111827] shadow-[2.5px_2.5px_0px_#111827]'
-                    : 'bg-[#FFFFFF] text-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#FAF9F6]'
+                    ? 'bg-[#F4A62A] text-[#1A1410] shadow-[2.5px_2.5px_0px_#1A1410]'
+                    : 'bg-[#F6F2E9] text-[#1A1410] shadow-[2px_2px_0px_#1A1410] hover:bg-[#F6F2E9]'
                 }`}
               >
                 All Finds ({products.length})
@@ -382,10 +382,10 @@ export default function HomePage() {
                 <button
                   key={c.id}
                   onClick={() => setSelectedFilterCategory(c.slug)}
-                  className={`px-4 py-2 rounded-full text-xs font-black border-2 border-[#111827] whitespace-nowrap transition-all cursor-pointer ${
+                  className={`px-4 py-2 rounded-full text-xs font-black border-2 border-[#1A1410] whitespace-nowrap transition-all cursor-pointer ${
                     selectedFilterCategory === c.slug
-                      ? 'bg-[#FACC15] text-[#111827] shadow-[2.5px_2.5px_0px_#111827]'
-                      : 'bg-[#FFFFFF] text-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#FAF9F6]'
+                      ? 'bg-[#F4A62A] text-[#1A1410] shadow-[2.5px_2.5px_0px_#1A1410]'
+                      : 'bg-[#F6F2E9] text-[#1A1410] shadow-[2px_2px_0px_#1A1410] hover:bg-[#F6F2E9]'
                   }`}
                 >
                   {lang === 'ml' ? c.nameMl : c.name}
@@ -407,8 +407,8 @@ export default function HomePage() {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-24 bg-[#FFFFFF] rounded-3xl border-2 border-dashed border-[#111827] shadow-[3px_3px_0px_#111827]">
-                <p className="text-[#111827] font-black text-base font-hatke-title">
+              <div className="text-center py-24 bg-[#F6F2E9] rounded-3xl border-2 border-dashed border-[#1A1410] shadow-[3px_3px_0px_#1A1410]">
+                <p className="text-[#1A1410] font-black text-base font-hatke-title">
                   {lang === 'ml' ? 'ഫിൽട്ടറുകൾക്ക് അനുയോജ്യമായ ഉൽപ്പന്നങ്ങൾ കണ്ടെത്തിയില്ല.' : 'No items match your selected filter or search.'}
                 </p>
                 <button
@@ -427,19 +427,19 @@ export default function HomePage() {
           </section>
 
           {/* 5. Brand Vision Section */}
-          <section id="story" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t-2 border-[#111827] scroll-mt-24">
-            <div className="relative rounded-3xl p-8 sm:p-14 bg-[#FFFFFF] border-3 border-[#111827] shadow-[6px_6px_0px_#111827] overflow-hidden">
+          <section id="story" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t-2 border-[#1A1410] scroll-mt-24">
+            <div className="relative rounded-3xl p-8 sm:p-14 bg-[#F6F2E9] border-3 border-[#1A1410] shadow-[6px_6px_0px_#1A1410] overflow-hidden">
               <div className="max-w-2xl relative z-10">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FACC15] border-2 border-[#111827] text-[#111827] text-xs font-black mb-4 shadow-[2px_2px_0px_#111827]">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4A62A] border-2 border-[#1A1410] text-[#1A1410] text-xs font-black mb-4 shadow-[2px_2px_0px_#1A1410]">
                   <Sparkles className="w-3.5 h-3.5 text-[#1F5C3A]" />
                   <span>{lang === 'ml' ? 'ബ്രാൻഡ് ദർശനം' : 'DESI AT HEART • EDITION 02 • 2026'}</span>
                 </div>
-                <h2 className="text-4xl sm:text-6xl font-black font-hatke-title text-[#111827] mb-4 leading-tight">
+                <h2 className="text-4xl sm:text-6xl font-black font-hatke-title text-[#1A1410] mb-4 leading-tight">
                   {lang === 'ml'
                     ? 'വ്യത്യസ്തത നമ്മുടെ ദേശിയിലാണ്.'
                     : 'Different is in our desi.'}
                 </h2>
-                <p className="text-sm sm:text-base text-[#111827]/85 font-medium leading-relaxed mb-6 font-hatke-body">
+                <p className="text-sm sm:text-base text-[#1A1410]/85 font-medium leading-relaxed mb-6 font-hatke-body">
                   {lang === 'ml'
                     ? 'നമ്മുടെ ലക്ഷ്യം ഓൺലൈനിലെ ഏറ്റവും വിശ്വസ്തവും സൗഹൃദപരവുമായ ദേശി സ്റ്റോർ ആവുക എന്നതാണ്: കൃത്യമായ വിലകൾ, വാങ്ങുന്നതിന് മുൻപേ കാണിക്കുന്ന ഡെലിവറി തീയതികൾ, ആളുകളെ "അരേ, കൊള്ളാമല്ലോ!" എന്ന് പറയിപ്പിക്കുന്ന കണ്ടെത്തലുകൾ.'
                     : 'Our vision is to be the friendliest desi store online: honest prices, real delivery dates, and finds that make people say "arre, nice!". Made for every Indian home. Launching first in Kerala.'}
@@ -447,17 +447,17 @@ export default function HomePage() {
 
                 {/* 3 Core Values Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
-                  <div className="p-4 rounded-2xl bg-[#FAF9F6] border-2 border-[#111827] shadow-[2px_2px_0px_#111827]">
+                  <div className="p-4 rounded-2xl bg-[#F6F2E9] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410]">
                     <h4 className="font-black text-xs text-[#1F5C3A] uppercase tracking-wider mb-1">Useful first</h4>
-                    <p className="text-[11px] text-[#111827]/80">Kitchen, desk, car, kids daily problem solvers.</p>
+                    <p className="text-[11px] text-[#1A1410]/80">Kitchen, desk, car, kids daily problem solvers.</p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#FEF08A] border-2 border-[#111827] shadow-[2px_2px_0px_#111827]">
-                    <h4 className="font-black text-xs text-[#111827] uppercase tracking-wider mb-1">Desi at heart</h4>
-                    <p className="text-[11px] text-[#111827]/80">Made for every Indian home. First in Kerala.</p>
+                  <div className="p-4 rounded-2xl bg-[#FEF08A] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410]">
+                    <h4 className="font-black text-xs text-[#1A1410] uppercase tracking-wider mb-1">Desi at heart</h4>
+                    <p className="text-[11px] text-[#1A1410]/80">Made for every Indian home. First in Kerala.</p>
                   </div>
-                  <div className="p-4 rounded-2xl bg-[#1F5C3A] text-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827]">
-                    <h4 className="font-black text-xs text-[#FACC15] uppercase tracking-wider mb-1">One small twist</h4>
-                    <p className="text-[11px] text-white/80">Never loud, always a little unexpected.</p>
+                  <div className="p-4 rounded-2xl bg-[#1F5C3A] text-[#F6F2E9] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410]">
+                    <h4 className="font-black text-xs text-[#F4A62A] uppercase tracking-wider mb-1">One small twist</h4>
+                    <p className="text-[11px] text-[#F6F2E9]/80">Never loud, always a little unexpected.</p>
                   </div>
                 </div>
 
@@ -466,7 +466,7 @@ export default function HomePage() {
                     href="/admin"
                     className="desi-btn hatke-btn-yellow px-6 py-3 text-xs uppercase tracking-wider cursor-pointer"
                   >
-                    <ShieldCheck className="w-4 h-4 text-[#111827]" />
+                    <ShieldCheck className="w-4 h-4 text-[#1A1410]" />
                     <span>{lang === 'ml' ? 'അഡ്മിൻ പാനലിലേക്ക് കടക്കുക' : 'Access Admin Dashboard'}</span>
                   </a>
                 </div>
@@ -499,7 +499,7 @@ export default function HomePage() {
       {showScrollTop && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40 p-3 rounded-full bg-[#FACC15] text-[#111827] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] hover:bg-[#EAB308] active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-black animate-fadeIn"
+          className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40 p-3 rounded-full bg-[#F4A62A] text-[#1A1410] border-2 border-[#1A1410] shadow-[3px_3px_0px_#1A1410] hover:bg-[#F4A62A] active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-black animate-fadeIn"
           title="Back to Top"
         >
           <ArrowUp className="w-4 h-4 stroke-[3]" />

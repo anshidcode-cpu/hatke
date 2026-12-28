@@ -25,17 +25,14 @@ export default function Footer({ lang, onSelectCategory }: FooterProps) {
   ];
 
   return (
-    <footer className="w-full bg-[#1F5C3A] text-[#F6F2E9] border-t-4 border-[#111827] select-none overflow-hidden pb-16 md:pb-0">
-      {/* Edition 03 Coconut & Mango Scalloped Awning Trim */}
-      <div className="w-full h-5 flex overflow-hidden border-b-2 border-[#111827]">
-        {Array.from({ length: 48 }).map((_, i) => (
-          <div
-            key={i}
-            className="flex-1 min-w-[24px] h-full rounded-b-full"
-            style={{ backgroundColor: i % 2 === 0 ? '#F4A62A' : '#F6F2E9' }}
-          />
-        ))}
-      </div>
+    <footer className="w-full bg-[#1F5C3A] text-[#F6F2E9] border-t-4 border-[#1A1410] select-none overflow-hidden pb-16 md:pb-0">
+      {/* Edition 03 pattern border strip above the footer. Source: Pattern v2 p3 "3 Border strip - tape,
+          website footer, receipt edge, like a kasavu border". Cropped from the supplied PDF. */}
+      <div
+        aria-hidden="true"
+        className="w-full h-8 sm:h-10 border-b-2 border-[#1A1410] bg-[#F6F2E9] bg-repeat-x bg-left"
+        style={{ backgroundImage: 'url(/brand/pattern-tape.png)', backgroundSize: 'auto 100%' }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 font-hatke-body">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
@@ -43,7 +40,7 @@ export default function Footer({ lang, onSelectCategory }: FooterProps) {
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-4">
               <img
-                src="/brand/wordmark-mango.png"
+                src="/brand/wordmark-coconut.png"
                 alt="Hatke"
                 className="h-11 sm:h-12 w-auto object-contain"
               />
@@ -98,14 +95,14 @@ export default function Footer({ lang, onSelectCategory }: FooterProps) {
             <div className="flex flex-wrap gap-2">
               <Link
                 href="/login"
-                className="px-4 py-2 rounded-full bg-[#F6F2E9] text-[#1A1410] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-xs font-black hover:bg-[#F4A62A] transition-colors"
+                className="px-4 py-2 rounded-full bg-[#F6F2E9] text-[#1A1410] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] text-xs font-black hover:bg-[#F4A62A] transition-colors"
               >
                 {lang === 'ml' ? 'അക്കൗണ്ട്' : 'Account & Orders'}
               </Link>
               <button
                 type="button"
                 onClick={handleScrollTop}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F4A62A] text-[#1A1410] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-xs font-black hover:bg-[#E09214] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F4A62A] text-[#1A1410] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] text-xs font-black hover:bg-[#E09214] transition-colors cursor-pointer"
               >
                 <ArrowUp className="w-3.5 h-3.5 stroke-[2.5]" />
                 <span>{lang === 'ml' ? 'മുകളിലേക്ക്' : 'Top'}</span>

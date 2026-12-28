@@ -27,12 +27,12 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#111827] font-hatke-body flex flex-col justify-between select-none">
+    <div className="min-h-screen bg-[#F6F2E9] text-[#1A1410] font-hatke-body flex flex-col justify-between select-none">
       {/* Top Header */}
-      <header className="w-full bg-[#FFFFFF] border-b-2 border-[#111827] px-4 py-3 sm:px-8 flex items-center justify-between shadow-xs">
+      <header className="w-full bg-[#F6F2E9] border-b-2 border-[#1A1410] px-4 py-3 sm:px-8 flex items-center justify-between shadow-xs">
         <Link
           href="/"
-          className="flex items-center gap-2 text-xs font-black text-[#111827] hover:text-[#1F5C3A] transition-colors"
+          className="flex items-center gap-2 text-xs font-black text-[#1A1410] hover:text-[#1F5C3A] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>തിരികെ അങ്ങാടിയിലേക്ക് (Back to Store)</span>
@@ -55,15 +55,15 @@ export default function LoginPage() {
 
       {/* Main Login / Register Card */}
       <main className="flex-1 flex items-center justify-center p-4 sm:p-6">
-        <div className="w-full max-w-md bg-[#FFFFFF] border-3 border-[#111827] shadow-[8px_8px_0px_#111827] rounded-3xl overflow-hidden">
+        <div className="w-full max-w-md bg-[#F6F2E9] border-3 border-[#1A1410] shadow-[8px_8px_0px_#1A1410] rounded-3xl overflow-hidden">
           {/* Top Brand Banner */}
-          <div className="bg-[#FAF9F6] border-b-2 border-[#111827] p-6 text-center">
+          <div className="bg-[#F6F2E9] border-b-2 border-[#1A1410] p-6 text-center">
             <img
               src="/brand/k-symbol-mango.png"
               alt="Hatke"
               className="w-16 h-16 mx-auto object-contain mb-3"
             />
-            <h1 className="text-2xl font-black text-[#111827] font-hatke-title tracking-tight">
+            <h1 className="text-2xl font-black text-[#1A1410] font-hatke-title tracking-tight">
               {tab === 'signin' ? 'അക്കൗണ്ടിലേക്ക് സ്വാഗതം' : 'പുതിയ അക്കൗണ്ട് തുറക്കുക'}
             </h1>
             <p className="text-xs font-black text-[#1F5C3A] font-hatke-body uppercase tracking-wider mt-1">
@@ -71,7 +71,7 @@ export default function LoginPage() {
             </p>
 
             {/* Toggle Tabs */}
-            <div className="flex items-center bg-[#FFFFFF] border-2 border-[#111827] rounded-xl p-1 mt-5 shadow-[2px_2px_0px_#111827]">
+            <div className="flex items-center bg-[#F6F2E9] border-2 border-[#1A1410] rounded-xl p-1 mt-5 shadow-[2px_2px_0px_#1A1410]">
               <button
                 type="button"
                 onClick={() => {
@@ -80,8 +80,8 @@ export default function LoginPage() {
                 }}
                 className={`flex-1 py-2 text-xs font-black rounded-lg transition-all cursor-pointer ${
                   tab === 'signin'
-                    ? 'bg-[#111827] text-[#FFFFFF] shadow-sm'
-                    : 'text-[#111827]/70 hover:text-[#111827]'
+                    ? 'bg-[#1A1410] text-[#F6F2E9] shadow-sm'
+                    : 'text-[#1A1410]/70 hover:text-[#1A1410]'
                 }`}
               >
                 Sign In (ലോഗിൻ)
@@ -94,8 +94,8 @@ export default function LoginPage() {
                 }}
                 className={`flex-1 py-2 text-xs font-black rounded-lg transition-all cursor-pointer ${
                   tab === 'signup'
-                    ? 'bg-[#111827] text-[#FFFFFF] shadow-sm'
-                    : 'text-[#111827]/70 hover:text-[#111827]'
+                    ? 'bg-[#1A1410] text-[#F6F2E9] shadow-sm'
+                    : 'text-[#1A1410]/70 hover:text-[#1A1410]'
                 }`}
               >
                 Create Account (രജിസ്റ്റർ)
@@ -114,43 +114,43 @@ export default function LoginPage() {
 
             {tab === 'signup' && (
               <div>
-                <label className="block text-xs font-black text-[#111827] uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-black text-[#1A1410] uppercase tracking-wider mb-1.5">
                   നിങ്ങളുടെ പേര് (Full Name)
                 </label>
                 <div className="relative">
-                  <User className="absolute left-3 top-3 w-4 h-4 text-[#111827]/50" />
+                  <User className="absolute left-3 top-3 w-4 h-4 text-[#1A1410]/50" />
                   <input
                     type="text"
                     required
                     placeholder="e.g. അൻഷിദ് / Anshid"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-[#FAF9F6] border-2 border-[#111827] rounded-xl pl-9 pr-3 py-2.5 text-xs font-bold text-[#111827] focus:bg-[#FFFFFF] focus:outline-none"
+                    className="w-full bg-[#F6F2E9] border-2 border-[#1A1410] rounded-xl pl-9 pr-3 py-2.5 text-xs font-bold text-[#1A1410] focus:bg-[#F6F2E9] focus:outline-none"
                   />
                 </div>
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-black text-[#111827] uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-black text-[#1A1410] uppercase tracking-wider mb-1.5">
                 ഫോൺ നമ്പർ അല്ലെങ്കിൽ ഇമെയിൽ (Mobile / Email)
               </label>
               <div className="relative">
-                <Mail className="absolute left-3 top-3 w-4 h-4 text-[#111827]/50" />
+                <Mail className="absolute left-3 top-3 w-4 h-4 text-[#1A1410]/50" />
                 <input
                   type="text"
                   required
                   placeholder="name@example.com അല്ലെങ്കിൽ 9876543210"
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
-                  className="w-full bg-[#FAF9F6] border-2 border-[#111827] rounded-xl pl-9 pr-3 py-2.5 text-xs font-bold text-[#111827] focus:bg-[#FFFFFF] focus:outline-none"
+                  className="w-full bg-[#F6F2E9] border-2 border-[#1A1410] rounded-xl pl-9 pr-3 py-2.5 text-xs font-bold text-[#1A1410] focus:bg-[#F6F2E9] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-black text-[#111827] uppercase tracking-wider">
+                <label className="block text-xs font-black text-[#1A1410] uppercase tracking-wider">
                   പാസ്‌വേഡ് (Password)
                 </label>
                 {tab === 'signin' && (
@@ -160,14 +160,14 @@ export default function LoginPage() {
                 )}
               </div>
               <div className="relative">
-                <Lock className="absolute left-3 top-3 w-4 h-4 text-[#111827]/50" />
+                <Lock className="absolute left-3 top-3 w-4 h-4 text-[#1A1410]/50" />
                 <input
                   type="password"
                   required
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-[#FAF9F6] border-2 border-[#111827] rounded-xl pl-9 pr-3 py-2.5 text-xs font-bold text-[#111827] focus:bg-[#FFFFFF] focus:outline-none"
+                  className="w-full bg-[#F6F2E9] border-2 border-[#1A1410] rounded-xl pl-9 pr-3 py-2.5 text-xs font-bold text-[#1A1410] focus:bg-[#F6F2E9] focus:outline-none"
                 />
               </div>
             </div>
@@ -175,9 +175,9 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3.5 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] text-[#111827] font-black text-sm tracking-wide transition-all active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#111827] cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-xl bg-[#F4A62A] hover:bg-[#F4A62A] border-2 border-[#1A1410] shadow-[3px_3px_0px_#1A1410] text-[#1A1410] font-black text-sm tracking-wide transition-all active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#1A1410] cursor-pointer flex items-center justify-center gap-2"
             >
-              <Sparkles className="w-4 h-4 text-[#111827]" />
+              <Sparkles className="w-4 h-4 text-[#1A1410]" />
               <span>
                 {isSubmitting
                   ? 'പ്രോസസ്സ് ചെയ്യുന്നു...'
@@ -188,7 +188,7 @@ export default function LoginPage() {
             </button>
 
             {/* Note for developer / user */}
-            <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#111827]/20 text-[11px] text-[#111827]/70 text-center font-medium">
+            <div className="p-3 rounded-xl bg-[#F6F2E9] border border-[#1A1410]/20 text-[11px] text-[#1A1410]/70 text-center font-medium">
               ℹ️ ഈ ലോഗിൻ പേജ് നിങ്ങൾക്ക് ഇഷ്ടാനുസരണം Firebase, NextAuth അല്ലെങ്കിൽ സ്വന്തം API വഴി ബന്ധിപ്പിക്കാം.
             </div>
           </form>

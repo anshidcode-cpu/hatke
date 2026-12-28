@@ -50,7 +50,7 @@ function ProductRail({
       <div className="flex items-end justify-between gap-3 mb-4">
         <div>
           <span
-            className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border-2 border-[#111827] text-[10px] font-black uppercase tracking-wider mb-1.5 shadow-[1.5px_1.5px_0px_#111827]"
+            className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border-2 border-[#1A1410] text-[10px] font-black uppercase tracking-wider mb-1.5 shadow-[1.5px_1.5px_0px_#1A1410]"
             style={{ backgroundColor: badgeBg, color: badgeText }}
           >
             <Flame className="w-3 h-3" />
@@ -70,7 +70,7 @@ function ProductRail({
               type="button"
               onClick={() => scrollByCards(-1)}
               aria-label="Scroll rail left"
-              className="w-8 h-8 rounded-full bg-[#FFFFFF] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#F4A62A] flex items-center justify-center cursor-pointer"
+              className="w-8 h-8 rounded-full bg-[#F6F2E9] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] hover:bg-[#F4A62A] flex items-center justify-center cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
             </button>
@@ -78,7 +78,7 @@ function ProductRail({
               type="button"
               onClick={() => scrollByCards(1)}
               aria-label="Scroll rail right"
-              className="w-8 h-8 rounded-full bg-[#FFFFFF] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#F4A62A] flex items-center justify-center cursor-pointer"
+              className="w-8 h-8 rounded-full bg-[#F6F2E9] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] hover:bg-[#F4A62A] flex items-center justify-center cursor-pointer"
             >
               <ChevronRight className="w-4 h-4 stroke-[2.5]" />
             </button>
@@ -86,7 +86,7 @@ function ProductRail({
           <button
             type="button"
             onClick={onSeeAll}
-            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#F4A62A] text-xs font-black text-[#1A1410] cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#F6F2E9] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] hover:bg-[#F4A62A] text-xs font-black text-[#1A1410] cursor-pointer transition-colors"
           >
             <span>{lang === 'ml' ? 'എല്ലാം കാണുക' : 'View All'}</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#1F5C3A]" />
@@ -135,7 +135,7 @@ export default function CommerceFeed({
         <button
           type="button"
           onClick={() => onQuickFilter({ category: 'all', under499: true, is3d: false, sort: 'price-asc' })}
-          className="text-left p-5 rounded-2xl bg-[#F4A62A] border-2 border-[#111827] shadow-[4px_4px_0px_#111827] hover:-translate-y-0.5 transition-all cursor-pointer flex items-center justify-between gap-3"
+          className="text-left p-5 rounded-2xl bg-[#F4A62A] border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] hover:-translate-y-0.5 transition-all cursor-pointer flex items-center justify-between gap-3"
         >
           <div>
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1A1410] text-[#F6F2E9] text-[10px] font-black uppercase tracking-wider mb-1.5">
@@ -149,7 +149,7 @@ export default function CommerceFeed({
               Daily kitchen &amp; home hacks that pay for themselves
             </p>
           </div>
-          <span className="w-9 h-9 rounded-full bg-[#FFFFFF] border-2 border-[#111827] flex items-center justify-center shrink-0">
+          <span className="w-9 h-9 rounded-full bg-[#F6F2E9] border-2 border-[#1A1410] flex items-center justify-center shrink-0">
             <ArrowRight className="w-4 h-4 text-[#1F5C3A] stroke-[2.5]" />
           </span>
         </button>
@@ -157,10 +157,10 @@ export default function CommerceFeed({
         <button
           type="button"
           onClick={() => onQuickFilter({ category: 'all', under499: false, is3d: false, sort: 'rating' })}
-          className="text-left p-5 rounded-2xl bg-[#D5E6B5] border-2 border-[#111827] shadow-[4px_4px_0px_#111827] hover:-translate-y-0.5 transition-all cursor-pointer flex items-center justify-between gap-3"
+          className="text-left p-5 rounded-2xl bg-[#D5E6B5] border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] hover:-translate-y-0.5 transition-all cursor-pointer flex items-center justify-between gap-3"
         >
           <div>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1F5C3A] text-[#FFFFFF] text-[10px] font-black uppercase tracking-wider mb-1.5">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1F5C3A] text-[#F6F2E9] text-[10px] font-black uppercase tracking-wider mb-1.5">
               <Sparkles className="w-3 h-3 text-[#F4A62A]" />
               <span>Customer Favorites</span>
             </span>
@@ -171,7 +171,7 @@ export default function CommerceFeed({
               Top picks loved across Kochi, Kozhikode &amp; India
             </p>
           </div>
-          <span className="w-9 h-9 rounded-full bg-[#FFFFFF] border-2 border-[#111827] flex items-center justify-center shrink-0">
+          <span className="w-9 h-9 rounded-full bg-[#F6F2E9] border-2 border-[#1A1410] flex items-center justify-center shrink-0">
             <ArrowRight className="w-4 h-4 text-[#1F5C3A] stroke-[2.5]" />
           </span>
         </button>
@@ -179,10 +179,10 @@ export default function CommerceFeed({
         <button
           type="button"
           onClick={() => onQuickFilter({ category: 'all', under499: false, is3d: true, sort: 'featured' })}
-          className="text-left p-5 rounded-2xl bg-[#FCE3B0] border-2 border-[#111827] shadow-[4px_4px_0px_#111827] hover:-translate-y-0.5 transition-all cursor-pointer flex items-center justify-between gap-3"
+          className="text-left p-5 rounded-2xl bg-[#FCE3B0] border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] hover:-translate-y-0.5 transition-all cursor-pointer flex items-center justify-between gap-3"
         >
           <div>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1F5C3A] text-[#FFFFFF] text-[10px] font-black uppercase tracking-wider mb-1.5">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1F5C3A] text-[#F6F2E9] text-[10px] font-black uppercase tracking-wider mb-1.5">
               <Eye className="w-3 h-3 text-[#F4A62A]" />
               <span>360° Interactive</span>
             </span>
@@ -193,7 +193,7 @@ export default function CommerceFeed({
               Rotate craft details &amp; check exact arrival dates
             </p>
           </div>
-          <span className="w-9 h-9 rounded-full bg-[#FFFFFF] border-2 border-[#111827] flex items-center justify-center shrink-0">
+          <span className="w-9 h-9 rounded-full bg-[#F6F2E9] border-2 border-[#1A1410] flex items-center justify-center shrink-0">
             <ArrowRight className="w-4 h-4 text-[#1F5C3A] stroke-[2.5]" />
           </span>
         </button>
@@ -219,7 +219,7 @@ export default function CommerceFeed({
       <ProductRail
         badge={lang === 'ml' ? 'ഏറ്റവും വിറ്റഴിക്കപ്പെടുന്നവ' : 'TOP RATED PICKS'}
         badgeBg="#1F5C3A"
-        badgeText="#FFFFFF"
+        badgeText="#F6F2E9"
         title={lang === 'ml' ? 'ബസാറിലെ താരങ്ങൾ' : 'Most Loved Across Indian Homes'}
         subtitle={
           lang === 'ml'

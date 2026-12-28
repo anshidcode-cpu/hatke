@@ -11,7 +11,7 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#111827] antialiased selection:bg-[#FACC15] selection:text-[#111827] font-hatke-body">
+    <div className="min-h-screen bg-[#F6F2E9] text-[#1A1410] antialiased selection:bg-[#F4A62A] selection:text-[#1A1410] font-hatke-body">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

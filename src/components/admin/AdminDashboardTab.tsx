@@ -132,14 +132,14 @@ export default function AdminDashboardTab({
       <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 p-5 rounded-3xl bg-[#fff1ea] border border-[#ede0d9]">
         <div>
           <div className="flex items-center gap-2.5 mb-1.5 flex-wrap">
-            <span className="px-3 py-0.5 rounded-full bg-[#1f5c3a] text-white text-[11px] font-['Bricolage_Grotesque'] font-bold tracking-wider uppercase">
+            <span className="px-3 py-0.5 rounded-full bg-[#1f5c3a] text-[#F6F2E9] text-[11px] font-['Bricolage_Grotesque'] font-bold tracking-wider uppercase">
               LIVE BAZAAR METRICS
             </span>
             <span className="text-xs text-[#835400] font-semibold">
               Live Storefront • Advanced Analytics
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-['Bricolage_Grotesque'] font-extrabold text-[#211a16] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-['Bricolage_Grotesque'] font-extrabold text-[#1A1410] tracking-tight">
             Kerala Hub Daily Command Center
           </h2>
           <p className="text-xs sm:text-sm text-[#404942] font-['DM_Sans'] mt-0.5">
@@ -153,7 +153,7 @@ export default function AdminDashboardTab({
               setProfitModalFocus('profit');
               setProfitModalOpen(true);
             }}
-            className="px-4 py-2 rounded-full bg-[#211a16] text-[#feae32] text-xs font-['DM_Sans'] font-bold hover:bg-[#1f5c3a] hover:text-white transition-all flex items-center gap-1.5 shadow-[2px_2px_0px_#feae32] cursor-pointer"
+            className="px-4 py-2 rounded-full bg-[#1A1410] text-[#F4A62A] text-xs font-['DM_Sans'] font-bold hover:bg-[#1f5c3a] hover:text-[#F6F2E9] transition-all flex items-center gap-1.5 shadow-[2px_2px_0px_#F4A62A] cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
             <span>AI Profit Filter</span>
@@ -161,7 +161,7 @@ export default function AdminDashboardTab({
 
           <button
             onClick={() => onSelectTab('orders')}
-            className="px-4 py-2 rounded-full bg-[#1f5c3a] text-white text-xs font-['DM_Sans'] font-bold hover:bg-[#14462b] transition-all flex items-center gap-1.5 shadow-[2px_2px_0px_#211a16] cursor-pointer"
+            className="px-4 py-2 rounded-full bg-[#1f5c3a] text-[#F6F2E9] text-xs font-['DM_Sans'] font-bold hover:bg-[#14462b] transition-all flex items-center gap-1.5 shadow-[2px_2px_0px_#1A1410] cursor-pointer"
           >
             <Truck className="w-4 h-4" />
             <span>Rush Orders ({pendingOrders.length})</span>
@@ -169,7 +169,7 @@ export default function AdminDashboardTab({
 
           <button
             onClick={() => onSelectTab('festival')}
-            className="px-4 py-2 rounded-full bg-[#feae32] text-[#211a16] text-xs font-['DM_Sans'] font-bold hover:bg-[#e59d28] transition-all flex items-center gap-1.5 shadow-[2px_2px_0px_#211a16] cursor-pointer"
+            className="px-4 py-2 rounded-full bg-[#F4A62A] text-[#1A1410] text-xs font-['DM_Sans'] font-bold hover:bg-[#e59d28] transition-all flex items-center gap-1.5 shadow-[2px_2px_0px_#1A1410] cursor-pointer"
           >
             <PartyPopper className="w-4 h-4" />
             <span>Festival Themes</span>
@@ -180,22 +180,22 @@ export default function AdminDashboardTab({
       {/* 2. 5 Executive Interactive KPI Cards (Sales, Profit -> AI Popup, Loss, Products -> Deep Dive, Marketing %) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
         {/* Card 1: Daily Gross Sales */}
-        <div className="p-5 rounded-3xl bg-white border border-[#ede0d9] shadow-xs flex flex-col justify-between">
+        <div className="p-5 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs flex flex-col justify-between">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <span className="text-[11px] font-['DM_Sans'] text-[#707971] uppercase tracking-wider font-bold">
+              <span className="text-[11px] font-['DM_Sans'] text-[#1A1410]/70 uppercase tracking-wider font-bold">
                 Today&apos;s Sales
               </span>
-              <h3 className="text-2xl font-['Bricolage_Grotesque'] font-extrabold text-[#211a16] mt-1">
+              <h3 className="text-2xl font-['Bricolage_Grotesque'] font-extrabold text-[#1A1410] mt-1">
                 ₹1,84,320
               </h3>
-              <p className="text-[11px] text-[#707971] font-['DM_Sans']">
+              <p className="text-[11px] text-[#1A1410]/70 font-['DM_Sans']">
                 Goal: ₹2,20,000
               </p>
             </div>
             <div className="relative w-12 h-12 shrink-0">
               <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
-                <circle cx="18" cy="18" r="14" fill="none" stroke="#f9ebe4" strokeWidth="3.5" />
+                <circle cx="18" cy="18" r="14" fill="none" stroke="#F6F2E9" strokeWidth="3.5" />
                 <circle
                   cx="18"
                   cy="18"
@@ -213,12 +213,12 @@ export default function AdminDashboardTab({
               </span>
             </div>
           </div>
-          <div className="mt-4 pt-3 border-t border-[#f9ebe4] flex items-center justify-between text-xs">
+          <div className="mt-4 pt-3 border-t border-[#F6F2E9] flex items-center justify-between text-xs">
             <span className="text-emerald-700 font-bold flex items-center gap-1">
               <TrendingUp className="w-3.5 h-3.5" />
               +18.4%
             </span>
-            <span className="text-[#707971] font-semibold">342 Orders</span>
+            <span className="text-[#1A1410]/70 font-semibold">342 Orders</span>
           </div>
         </div>
 
@@ -229,19 +229,19 @@ export default function AdminDashboardTab({
             setProfitModalFocus('profit');
             setProfitModalOpen(true);
           }}
-          className="text-left p-5 rounded-3xl bg-[#004425] text-white shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col justify-between relative overflow-hidden cursor-pointer group border-2 border-[#004425] hover:border-[#feae32]"
+          className="text-left p-5 rounded-3xl bg-[#004425] text-[#F6F2E9] shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col justify-between relative overflow-hidden cursor-pointer group border-2 border-[#004425] hover:border-[#F4A62A]"
         >
           <div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-['DM_Sans'] text-[#94d2a7] uppercase tracking-wider font-bold">
                 Today&apos;s Net Profit
               </span>
-              <span className="px-2 py-0.5 rounded-full bg-[#feae32] text-[#211a16] text-[9px] font-['Bricolage_Grotesque'] font-black flex items-center gap-1">
+              <span className="px-2 py-0.5 rounded-full bg-[#F4A62A] text-[#1A1410] text-[9px] font-['Bricolage_Grotesque'] font-black flex items-center gap-1">
                 <Sparkles className="w-2.5 h-2.5" />
                 AI Filter
               </span>
             </div>
-            <h3 className="text-2xl font-['Bricolage_Grotesque'] font-extrabold text-white mt-1">
+            <h3 className="text-2xl font-['Bricolage_Grotesque'] font-extrabold text-[#F6F2E9] mt-1">
               ₹64,143
             </h3>
             <p className="text-[11px] text-[#94d2a7] font-['DM_Sans'] mt-0.5">
@@ -249,11 +249,11 @@ export default function AdminDashboardTab({
             </p>
           </div>
           <div className="mt-4 pt-3 border-t border-[#1f5c3a] flex items-center justify-between text-xs text-[#94d2a7]">
-            <span className="flex items-center gap-1 text-[#feae32] font-bold">
+            <span className="flex items-center gap-1 text-[#F4A62A] font-bold">
               <ArrowUpRight className="w-3.5 h-3.5" />
               +₹7,420 vs y&apos;day
             </span>
-            <span className="underline text-[11px] group-hover:text-[#feae32]">Open AI →</span>
+            <span className="underline text-[11px] group-hover:text-[#F4A62A]">Open AI →</span>
           </div>
         </button>
 
@@ -264,30 +264,30 @@ export default function AdminDashboardTab({
             setProfitModalFocus('loss');
             setProfitModalOpen(true);
           }}
-          className="text-left p-5 rounded-3xl bg-white border-2 border-[#ffdad6] hover:border-[#ba1a1a] shadow-xs hover:-translate-y-0.5 transition-all flex flex-col justify-between cursor-pointer group"
+          className="text-left p-5 rounded-3xl bg-[#F6F2E9] border-2 border-[#ffdad6] hover:border-[#B03A1E] shadow-xs hover:-translate-y-0.5 transition-all flex flex-col justify-between cursor-pointer group"
         >
           <div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-['DM_Sans'] text-[#ba1a1a] uppercase tracking-wider font-bold">
+              <span className="text-[11px] font-['DM_Sans'] text-[#B03A1E] uppercase tracking-wider font-bold">
                 Today&apos;s Loss
               </span>
-              <span className="w-7 h-7 rounded-full bg-[#ffdad6] text-[#ba1a1a] flex items-center justify-center shrink-0">
+              <span className="w-7 h-7 rounded-full bg-[#ffdad6] text-[#B03A1E] flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-4 h-4" />
               </span>
             </div>
-            <h3 className="text-2xl font-['Bricolage_Grotesque'] font-extrabold text-[#ba1a1a] mt-1">
+            <h3 className="text-2xl font-['Bricolage_Grotesque'] font-extrabold text-[#B03A1E] mt-1">
               ₹4,820
             </h3>
-            <p className="text-[11px] text-[#707971] font-['DM_Sans'] mt-0.5">
-              Month Total Loss: <strong className="text-[#211a16]">₹28,450</strong>
+            <p className="text-[11px] text-[#1A1410]/70 font-['DM_Sans'] mt-0.5">
+              Month Total Loss: <strong className="text-[#1A1410]">₹28,450</strong>
             </p>
           </div>
-          <div className="mt-4 pt-3 border-t border-[#f9ebe4] flex items-center justify-between text-xs">
-            <span className="text-[#ba1a1a] font-bold flex items-center gap-1">
+          <div className="mt-4 pt-3 border-t border-[#F6F2E9] flex items-center justify-between text-xs">
+            <span className="text-[#B03A1E] font-bold flex items-center gap-1">
               <TrendingDown className="w-3.5 h-3.5" />
               2.6% of rev
             </span>
-            <span className="text-[#707971] group-hover:text-[#ba1a1a] font-semibold">
+            <span className="text-[#1A1410]/70 group-hover:text-[#B03A1E] font-semibold">
               Inspect →
             </span>
           </div>
@@ -297,37 +297,37 @@ export default function AdminDashboardTab({
         <button
           type="button"
           onClick={() => openProductDeepDive(null)}
-          className="text-left p-5 rounded-3xl bg-[#feae32] text-[#211a16] shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between cursor-pointer group"
+          className="text-left p-5 rounded-3xl bg-[#F4A62A] text-[#1A1410] shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between cursor-pointer group"
         >
           <div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-['DM_Sans'] text-[#211a16]/80 uppercase tracking-wider font-bold">
+              <span className="text-[11px] font-['DM_Sans'] text-[#1A1410]/80 uppercase tracking-wider font-bold">
                 Catalog &amp; Units Sold
               </span>
-              <span className="w-7 h-7 rounded-full bg-[#211a16] text-[#feae32] flex items-center justify-center shrink-0">
+              <span className="w-7 h-7 rounded-full bg-[#1A1410] text-[#F4A62A] flex items-center justify-center shrink-0">
                 <Package className="w-4 h-4" />
               </span>
             </div>
             <div className="flex items-baseline gap-2 mt-1">
-              <h3 className="text-2xl font-['Bricolage_Grotesque'] font-extrabold text-[#211a16]">
+              <h3 className="text-2xl font-['Bricolage_Grotesque'] font-extrabold text-[#1A1410]">
                 {products.length} SKUs
               </h3>
-              <span className="text-xs font-bold bg-[#211a16] text-[#feae32] px-2 py-0.5 rounded-full">
+              <span className="text-xs font-bold bg-[#1A1410] text-[#F4A62A] px-2 py-0.5 rounded-full">
                 {totalSoldToday} Sold Today
               </span>
             </div>
-            <p className="text-[11px] text-[#211a16]/85 font-['DM_Sans'] mt-0.5 font-medium">
+            <p className="text-[11px] text-[#1A1410]/85 font-['DM_Sans'] mt-0.5 font-medium">
               {totalSoldMonth.toLocaleString('en-IN')} sold this month
             </p>
           </div>
-          <div className="mt-4 pt-3 border-t border-[#211a16]/20 flex items-center justify-between text-xs font-bold">
+          <div className="mt-4 pt-3 border-t border-[#1A1410]/20 flex items-center justify-between text-xs font-bold">
             <span>Benchmark &amp; Unsold</span>
             <span className="underline">Deep Dive →</span>
           </div>
         </button>
 
         {/* Card 5: DAILY MARKETING % & DROP TRACKER */}
-        <div className="p-5 rounded-3xl bg-[#a2004e] text-white shadow-xs flex flex-col justify-between">
+        <div className="p-5 rounded-3xl bg-[#a2004e] text-[#F6F2E9] shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-['DM_Sans'] text-[#ffadc2] uppercase tracking-wider font-bold">
@@ -338,10 +338,10 @@ export default function AdminDashboardTab({
               </span>
             </div>
             <div className="flex items-baseline gap-2 mt-1">
-              <h3 className="text-2xl font-['Bricolage_Grotesque'] font-extrabold text-white">
+              <h3 className="text-2xl font-['Bricolage_Grotesque'] font-extrabold text-[#F6F2E9]">
                 11.4%
               </h3>
-              <span className="text-[10px] font-bold bg-[#feae32] text-[#211a16] px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-bold bg-[#F4A62A] text-[#1A1410] px-2 py-0.5 rounded-full">
                 ROAS 4.1x
               </span>
             </div>
@@ -350,7 +350,7 @@ export default function AdminDashboardTab({
             </p>
           </div>
           <div className="mt-4 pt-3 border-t border-[#780038] flex items-center justify-between text-xs text-[#ffadc2]">
-            <span className="font-bold text-[#feae32] flex items-center gap-1">
+            <span className="font-bold text-[#F4A62A] flex items-center gap-1">
               <ArrowUpRight className="w-3.5 h-3.5" />
               +1.6% today
             </span>
@@ -360,23 +360,23 @@ export default function AdminDashboardTab({
       </div>
 
       {/* 3. MASSIVE MULTI-TIMEFRAME GRAPH ANALYTICS (Today / Weekly / Last Month / Last Year) */}
-      <div className="p-6 rounded-3xl bg-white border border-[#ede0d9] shadow-xs space-y-5">
+      <div className="p-6 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <BarChart3 className="w-5 h-5 text-[#1f5c3a]" />
-              <h3 className="font-['Bricolage_Grotesque'] text-xl font-bold text-[#211a16]">
+              <h3 className="font-['Bricolage_Grotesque'] text-xl font-bold text-[#1A1410]">
                 Multi-Timeframe Business Graph Analytics
               </h3>
             </div>
-            <p className="text-xs text-[#707971] font-['DM_Sans']">
+            <p className="text-xs text-[#1A1410]/70 font-['DM_Sans']">
               Today • Weekly • Last Month • Last Year — Interactive Revenue, Profit, Loss &amp; Marketing %
             </p>
           </div>
 
           {/* Timeframe Switcher */}
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1 bg-[#fff8f5] p-1 rounded-2xl border border-[#ede0d9]">
+            <div className="flex items-center gap-1 bg-[#F6F2E9] p-1 rounded-2xl border border-[#ede0d9]">
               {(
                 [
                   { id: 'today', label: 'Today' },
@@ -390,7 +390,7 @@ export default function AdminDashboardTab({
                   onClick={() => setTimeframe(tf.id)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold font-['DM_Sans'] transition-all cursor-pointer ${
                     timeframe === tf.id
-                      ? 'bg-[#1f5c3a] text-white shadow-xs'
+                      ? 'bg-[#1f5c3a] text-[#F6F2E9] shadow-xs'
                       : 'text-[#404942] hover:bg-[#ede0d9]/60'
                   }`}
                 >
@@ -402,14 +402,14 @@ export default function AdminDashboardTab({
         </div>
 
         {/* Metric Toggle Pills */}
-        <div className="flex items-center justify-between flex-wrap gap-3 pb-2 border-b border-[#f9ebe4]">
+        <div className="flex items-center justify-between flex-wrap gap-3 pb-2 border-b border-[#F6F2E9]">
           <div className="flex items-center gap-2 flex-wrap">
             {(
               [
-                { id: 'profit', label: 'Net Profit', color: 'bg-[#1f5c3a] text-white' },
-                { id: 'revenue', label: 'Gross Revenue', color: 'bg-[#feae32] text-[#211a16]' },
-                { id: 'loss', label: 'Loss / RTO', color: 'bg-[#ba1a1a] text-white' },
-                { id: 'marketingPct', label: 'Marketing %', color: 'bg-[#a2004e] text-white' },
+                { id: 'profit', label: 'Net Profit', color: 'bg-[#1f5c3a] text-[#F6F2E9]' },
+                { id: 'revenue', label: 'Gross Revenue', color: 'bg-[#F4A62A] text-[#1A1410]' },
+                { id: 'loss', label: 'Loss / RTO', color: 'bg-[#B03A1E] text-[#F6F2E9]' },
+                { id: 'marketingPct', label: 'Marketing %', color: 'bg-[#a2004e] text-[#F6F2E9]' },
               ] as { id: ChartMetric; label: string; color: string }[]
             ).map((m) => (
               <button
@@ -417,8 +417,8 @@ export default function AdminDashboardTab({
                 onClick={() => setChartMetric(m.id)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
                   chartMetric === m.id
-                    ? `${m.color} border-[#211a16] shadow-[1.5px_1.5px_0px_#211a16]`
-                    : 'bg-[#fff8f5] text-[#404942] border-[#ede0d9] hover:border-[#211a16]'
+                    ? `${m.color} border-[#1A1410] shadow-[1.5px_1.5px_0px_#1A1410]`
+                    : 'bg-[#F6F2E9] text-[#404942] border-[#ede0d9] hover:border-[#1A1410]'
                 }`}
               >
                 {m.label}
@@ -449,14 +449,14 @@ export default function AdminDashboardTab({
 
               const barColor =
                 chartMetric === 'profit'
-                  ? 'bg-[#1f5c3a] hover:bg-[#feae32]'
+                  ? 'bg-[#1f5c3a] hover:bg-[#F4A62A]'
                   : chartMetric === 'revenue'
-                  ? 'bg-[#feae32] hover:bg-[#1f5c3a]'
+                  ? 'bg-[#F4A62A] hover:bg-[#1f5c3a]'
                   : chartMetric === 'loss'
-                  ? 'bg-[#ba1a1a] hover:bg-[#93000a]'
+                  ? 'bg-[#B03A1E] hover:bg-[#93000a]'
                   : isDropDay
-                  ? 'bg-[#ba1a1a] hover:bg-[#93000a]'
-                  : 'bg-[#a2004e] hover:bg-[#feae32]';
+                  ? 'bg-[#B03A1E] hover:bg-[#93000a]'
+                  : 'bg-[#a2004e] hover:bg-[#F4A62A]';
 
               return (
                 <div
@@ -464,8 +464,8 @@ export default function AdminDashboardTab({
                   className="flex-1 flex flex-col items-center justify-end h-full group relative"
                 >
                   {/* Floating Hover Tooltip */}
-                  <div className="hidden group-hover:flex flex-col absolute -top-24 left-1/2 -translate-x-1/2 bg-[#211a16] text-white text-[10px] px-3 py-2 rounded-xl z-20 whitespace-nowrap shadow-xl border border-[#feae32]">
-                    <span className="font-bold text-[#feae32] text-xs mb-0.5">{pt.label}</span>
+                  <div className="hidden group-hover:flex flex-col absolute -top-24 left-1/2 -translate-x-1/2 bg-[#1A1410] text-[#F6F2E9] text-[10px] px-3 py-2 rounded-xl z-20 whitespace-nowrap shadow-xl border border-[#F4A62A]">
+                    <span className="font-bold text-[#F4A62A] text-xs mb-0.5">{pt.label}</span>
                     <span>Revenue: ₹{pt.revenue.toLocaleString('en-IN')}</span>
                     <span className="text-emerald-300">
                       Profit: ₹{pt.profit.toLocaleString('en-IN')}
@@ -508,13 +508,13 @@ export default function AdminDashboardTab({
       </div>
 
       {/* 4. PRODUCT INTELLIGENCE (Most Sold / Benchmark Growing / Unsold) */}
-      <div className="p-6 rounded-3xl bg-white border border-[#ede0d9] shadow-xs space-y-4">
+      <div className="p-6 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#211a16]">
+            <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#1A1410]">
               Product Performance &amp; Benchmark Intelligence
             </h3>
-            <p className="text-xs text-[#707971] font-['DM_Sans']">
+            <p className="text-xs text-[#1A1410]/70 font-['DM_Sans']">
               Ranked #1 highest-selling to lowest — Click any product for full breakdown
             </p>
           </div>
@@ -532,8 +532,8 @@ export default function AdminDashboardTab({
                 onClick={() => setProductIntelTab(t.id)}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   productIntelTab === t.id
-                    ? 'bg-[#1f5c3a] text-white shadow-xs'
-                    : 'bg-[#fff8f5] text-[#404942] hover:bg-[#ede0d9]'
+                    ? 'bg-[#1f5c3a] text-[#F6F2E9] shadow-xs'
+                    : 'bg-[#F6F2E9] text-[#404942] hover:bg-[#ede0d9]'
                 }`}
               >
                 {t.label}
@@ -542,7 +542,7 @@ export default function AdminDashboardTab({
 
             <button
               onClick={() => openProductDeepDive(null)}
-              className="px-3 py-1.5 rounded-full bg-[#feae32] text-[#211a16] text-xs font-bold hover:bg-[#e59d28] transition-colors flex items-center gap-1 cursor-pointer"
+              className="px-3 py-1.5 rounded-full bg-[#F4A62A] text-[#1A1410] text-xs font-bold hover:bg-[#e59d28] transition-colors flex items-center gap-1 cursor-pointer"
             >
               <Eye className="w-3.5 h-3.5" />
               <span>View All ({products.length})</span>
@@ -555,26 +555,26 @@ export default function AdminDashboardTab({
             <div
               key={item.product.id}
               onClick={() => openProductDeepDive(item.product)}
-              className="flex items-center justify-between p-4 rounded-2xl bg-[#fff8f5] border border-[#ede0d9] hover:border-[#1f5c3a] hover:bg-[#fff1ea] transition-all cursor-pointer"
+              className="flex items-center justify-between p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] hover:border-[#1f5c3a] hover:bg-[#fff1ea] transition-all cursor-pointer"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <span className="w-7 h-7 rounded-full bg-[#1f5c3a] text-white text-xs font-['Bricolage_Grotesque'] font-bold flex items-center justify-center shrink-0">
+                <span className="w-7 h-7 rounded-full bg-[#1f5c3a] text-[#F6F2E9] text-xs font-['Bricolage_Grotesque'] font-bold flex items-center justify-center shrink-0">
                   {idx + 1}
                 </span>
                 <img
                   src={item.product.image}
                   alt={item.product.name}
-                  className="w-11 h-11 rounded-xl object-contain bg-white border border-[#ede0d9] p-1 shrink-0"
+                  className="w-11 h-11 rounded-xl object-contain bg-[#F6F2E9] border border-[#ede0d9] p-1 shrink-0"
                 />
                 <div className="min-w-0">
-                  <h4 className="text-sm font-['DM_Sans'] font-bold text-[#211a16] truncate">
+                  <h4 className="text-sm font-['DM_Sans'] font-bold text-[#1A1410] truncate">
                     {item.product.name}
                   </h4>
                   <div className="flex items-center gap-2 mt-0.5">
                     <span className="text-[11px] font-bold text-[#1f5c3a]">
                       {idx === 0 ? '#1 Top Seller' : `#${idx + 1} Ranked`}
                     </span>
-                    <span className="text-[11px] text-[#707971]">
+                    <span className="text-[11px] text-[#1A1410]/70">
                       ₹{item.product.price}
                     </span>
                   </div>
@@ -583,7 +583,7 @@ export default function AdminDashboardTab({
 
               <div className="flex items-center gap-3 shrink-0 ml-2">
                 <div className="text-right">
-                  <span className="text-xs font-['Bricolage_Grotesque'] font-bold text-[#211a16] block">
+                  <span className="text-xs font-['Bricolage_Grotesque'] font-bold text-[#1A1410] block">
                     {item.soldToday} Today / {item.soldMonth} Mo
                   </span>
                   <span
@@ -592,7 +592,7 @@ export default function AdminDashboardTab({
                         ? 'bg-[#b1f1c4] text-[#00210f]'
                         : item.benchmarkGrowth >= 0
                         ? 'bg-[#ffddb5] text-[#835400]'
-                        : 'bg-[#ffdad6] text-[#ba1a1a]'
+                        : 'bg-[#ffdad6] text-[#B03A1E]'
                     }`}
                   >
                     {item.benchmarkGrowth >= 0 ? '+' : ''}
@@ -606,7 +606,7 @@ export default function AdminDashboardTab({
                     e.stopPropagation();
                     onStockDelta(item.product.id, 5);
                   }}
-                  className="px-2 py-1 text-xs font-bold rounded-lg bg-white border border-[#c0c9bf] hover:bg-[#1f5c3a] hover:text-white text-[#1f5c3a] transition-colors flex items-center gap-0.5 cursor-pointer"
+                  className="px-2 py-1 text-xs font-bold rounded-lg bg-[#F6F2E9] border border-[#c0c9bf] hover:bg-[#1f5c3a] hover:text-[#F6F2E9] text-[#1f5c3a] transition-colors flex items-center gap-0.5 cursor-pointer"
                   title="Quick Restock +5"
                 >
                   <Plus className="w-3 h-3" />5
@@ -620,11 +620,11 @@ export default function AdminDashboardTab({
       {/* 5. LOSS TRACKER ("എത്ര ലോസ് വന്നു vs വരുന്നു") + DAILY MARKETING % DROP STRIP */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Loss Tracker (5 cols) */}
-        <div className="lg:col-span-5 p-6 rounded-3xl bg-white border border-[#ede0d9] shadow-xs flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-5 p-6 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs flex flex-col justify-between space-y-4">
           <div>
             <div className="flex items-center justify-between mb-2">
-              <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#211a16] flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-[#ba1a1a]" />
+              <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#1A1410] flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5 text-[#B03A1E]" />
                 <span>Loss Telemetry (Past &amp; Today)</span>
               </h3>
               <button
@@ -632,28 +632,28 @@ export default function AdminDashboardTab({
                   setProfitModalFocus('loss');
                   setProfitModalOpen(true);
                 }}
-                className="text-xs font-bold text-[#ba1a1a] hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#B03A1E] hover:underline cursor-pointer"
               >
                 AI Filter →
               </button>
             </div>
 
             <div className="grid grid-cols-2 gap-3 my-3">
-              <div className="p-3.5 rounded-2xl bg-[#ffdad6]/40 border border-[#ba1a1a]/20">
-                <span className="text-[10px] font-bold text-[#ba1a1a] uppercase block">
+              <div className="p-3.5 rounded-2xl bg-[#ffdad6]/40 border border-[#B03A1E]/20">
+                <span className="text-[10px] font-bold text-[#B03A1E] uppercase block">
                   Past Loss
                 </span>
-                <span className="text-xl font-['Bricolage_Grotesque'] font-extrabold text-[#ba1a1a]">
+                <span className="text-xl font-['Bricolage_Grotesque'] font-extrabold text-[#B03A1E]">
                   ₹28,450
                 </span>
-                <span className="text-[10px] text-[#707971] block">Last 30 days total</span>
+                <span className="text-[10px] text-[#1A1410]/70 block">Last 30 days total</span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#fff8f5] border border-[#ede0d9]">
+              <div className="p-3.5 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9]">
                 <span className="text-[10px] font-bold text-[#835400] uppercase block">
                   Ongoing Today
                 </span>
-                <span className="text-xl font-['Bricolage_Grotesque'] font-extrabold text-[#211a16]">
+                <span className="text-xl font-['Bricolage_Grotesque'] font-extrabold text-[#1A1410]">
                   ₹4,820
                 </span>
                 <span className="text-[10px] text-emerald-700 font-bold block">
@@ -665,19 +665,19 @@ export default function AdminDashboardTab({
             {/* Loss Breakdown Bars */}
             <div className="space-y-2.5 pt-2 text-xs">
               {[
-                { label: 'RTO Returns', pct: 44, amt: '₹12,518', color: 'bg-[#ba1a1a]' },
+                { label: 'RTO Returns', pct: 44, amt: '₹12,518', color: 'bg-[#B03A1E]' },
                 { label: 'Cancelled COD Orders', pct: 26, amt: '₹7,397', color: 'bg-[#e65100]' },
                 { label: 'Ad Burn on Low-ROAS Sets', pct: 16, amt: '₹4,552', color: 'bg-[#a2004e]' },
                 { label: 'Transit Damage / Fragile', pct: 14, amt: '₹3,983', color: 'bg-[#835400]' },
               ].map((l, idx) => (
                 <div key={idx}>
-                  <div className="flex justify-between font-semibold text-[#211a16] mb-1">
+                  <div className="flex justify-between font-semibold text-[#1A1410] mb-1">
                     <span>{l.label}</span>
                     <span>
                       {l.amt} ({l.pct}%)
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-[#f9ebe4] rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-[#F6F2E9] rounded-full overflow-hidden">
                     <div className={`h-full rounded-full ${l.color}`} style={{ width: `${l.pct}%` }} />
                   </div>
                 </div>
@@ -687,15 +687,15 @@ export default function AdminDashboardTab({
         </div>
 
         {/* Daily Marketing % & Drop Detector (7 cols) */}
-        <div className="lg:col-span-7 p-6 rounded-3xl bg-white border border-[#ede0d9] shadow-xs flex flex-col justify-between">
+        <div className="lg:col-span-7 p-6 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
-                <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#211a16] flex items-center gap-2">
+                <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#1A1410] flex items-center gap-2">
                   <Percent className="w-5 h-5 text-[#a2004e]" />
                   <span>Daily Marketing % &amp; Drop Alert</span>
                 </h3>
-                <p className="text-xs text-[#707971] font-['DM_Sans']">
+                <p className="text-xs text-[#1A1410]/70 font-['DM_Sans']">
                   Scroll left (Previous) &amp; right (Current) to inspect daily marketing %
                 </p>
               </div>
@@ -704,7 +704,7 @@ export default function AdminDashboardTab({
                   type="button"
                   aria-label="Scroll marketing days left"
                   onClick={() => mktScrollRef.current?.scrollBy({ left: -180, behavior: 'smooth' })}
-                  className="w-7 h-7 rounded-full bg-[#fff8f5] hover:bg-[#feae32] border border-[#211a16] flex items-center justify-center text-[#211a16] cursor-pointer"
+                  className="w-7 h-7 rounded-full bg-[#F6F2E9] hover:bg-[#F4A62A] border border-[#1A1410] flex items-center justify-center text-[#1A1410] cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -712,11 +712,11 @@ export default function AdminDashboardTab({
                   type="button"
                   aria-label="Scroll marketing days right"
                   onClick={() => mktScrollRef.current?.scrollBy({ left: 180, behavior: 'smooth' })}
-                  className="w-7 h-7 rounded-full bg-[#fff8f5] hover:bg-[#feae32] border border-[#211a16] flex items-center justify-center text-[#211a16] cursor-pointer"
+                  className="w-7 h-7 rounded-full bg-[#F6F2E9] hover:bg-[#F4A62A] border border-[#1A1410] flex items-center justify-center text-[#1A1410] cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
-                <span className="px-3 py-1 rounded-full bg-[#ffdad6] text-[#ba1a1a] text-xs font-bold">
+                <span className="px-3 py-1 rounded-full bg-[#ffdad6] text-[#B03A1E] text-xs font-bold">
                   ⚠️ Drop Day: Nov 23 (8.2%)
                 </span>
               </div>
@@ -753,19 +753,19 @@ export default function AdminDashboardTab({
                     key={idx}
                     className={`snap-start shrink-0 w-24 sm:w-28 p-3 rounded-2xl border text-center flex flex-col justify-between transition-all ${
                       isDrop
-                        ? 'bg-[#ffdad6]/50 border-[#ba1a1a]'
+                        ? 'bg-[#ffdad6]/50 border-[#B03A1E]'
                         : day.label === 'Today'
                         ? 'bg-[#b1f1c4]/40 border-[#1f5c3a]'
-                        : 'bg-[#fff8f5] border-[#ede0d9]'
+                        : 'bg-[#F6F2E9] border-[#ede0d9]'
                     }`}
                   >
-                    <span className="text-[10px] font-bold text-[#707971] block">
+                    <span className="text-[10px] font-bold text-[#1A1410]/70 block">
                       {day.label}
                     </span>
                     <div className="my-2">
                       <span
                         className={`text-sm sm:text-base font-['Bricolage_Grotesque'] font-extrabold block ${
-                          isDrop ? 'text-[#ba1a1a]' : 'text-[#211a16]'
+                          isDrop ? 'text-[#B03A1E]' : 'text-[#1A1410]'
                         }`}
                       >
                         {day.marketingPct}%
@@ -774,8 +774,8 @@ export default function AdminDashboardTab({
                     <span
                       className={`text-[9px] font-bold px-1 py-0.5 rounded ${
                         Number(delta) < 0
-                          ? 'text-[#ba1a1a] bg-white'
-                          : 'text-emerald-700 bg-white'
+                          ? 'text-[#B03A1E] bg-[#F6F2E9]'
+                          : 'text-emerald-700 bg-[#F6F2E9]'
                       }`}
                     >
                       {Number(delta) > 0 ? `+${delta}%` : `${delta}%`}
@@ -785,11 +785,11 @@ export default function AdminDashboardTab({
               })}
             </div>
 
-            <div className="mt-4 p-3.5 rounded-2xl bg-[#fff8f5] border border-[#ede0d9] flex items-start gap-3">
+            <div className="mt-4 p-3.5 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] flex items-start gap-3">
               <Flame className="w-5 h-5 text-[#835400] shrink-0 mt-0.5" />
               <div className="text-xs text-[#404942] leading-relaxed">
-                <strong className="text-[#211a16]">Marketing Insight:</strong> On{' '}
-                <strong className="text-[#ba1a1a]">Nov 23</strong>, marketing share dropped{' '}
+                <strong className="text-[#1A1410]">Marketing Insight:</strong> On{' '}
+                <strong className="text-[#B03A1E]">Nov 23</strong>, marketing share dropped{' '}
                 <strong>-3.8%</strong> (down to 8.2%) due to Meta ad fatigue &amp; weekend CPC rise. Today recovered to <strong>11.4%</strong> (+1.6%) after launching Vishu Reels creatives.
               </div>
             </div>
@@ -798,16 +798,16 @@ export default function AdminDashboardTab({
       </div>
 
       {/* 6. Customer Wallet Accounts */}
-      <div className="p-6 rounded-3xl bg-white border border-[#ede0d9] shadow-xs">
+      <div className="p-6 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
           <div>
             <div className="flex items-center gap-2">
               <PiggyBank className="w-5 h-5 text-[#1f5c3a]" />
-              <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#211a16]">
+              <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#1A1410]">
                 Customer Wallet Accounts
               </h3>
             </div>
-            <p className="text-xs text-[#707971] font-['DM_Sans']">
+            <p className="text-xs text-[#1A1410]/70 font-['DM_Sans']">
               Live wallet balances across registered customer accounts
             </p>
           </div>
@@ -827,13 +827,13 @@ export default function AdminDashboardTab({
           ].map((acct, i) => (
             <div
               key={i}
-              className="p-4 rounded-2xl bg-[#fff8f5] border border-[#ede0d9] flex items-center justify-between gap-3"
+              className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] flex items-center justify-between gap-3"
             >
               <div className="min-w-0">
-                <h4 className="font-['DM_Sans'] font-bold text-sm text-[#211a16] truncate">
+                <h4 className="font-['DM_Sans'] font-bold text-sm text-[#1A1410] truncate">
                   {acct.name}
                 </h4>
-                <p className="text-[11px] text-[#707971] truncate">{acct.contact}</p>
+                <p className="text-[11px] text-[#1A1410]/70 truncate">{acct.contact}</p>
               </div>
               <div className="text-right shrink-0">
                 <span className="text-base font-['Bricolage_Grotesque'] font-extrabold text-[#1f5c3a] block">
@@ -851,11 +851,11 @@ export default function AdminDashboardTab({
       {/* Festive Operational Banner */}
       <div className="p-5 rounded-3xl bg-[#f3e6de] border border-[#ede0d9] flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-full bg-[#feae32] text-[#211a16] flex items-center justify-center shadow-[2px_2px_0px_#211a16] -rotate-6 shrink-0">
+          <div className="w-12 h-12 rounded-full bg-[#F4A62A] text-[#1A1410] flex items-center justify-center shadow-[2px_2px_0px_#1A1410] -rotate-6 shrink-0">
             <PiggyBank className="w-6 h-6" />
           </div>
           <div>
-            <h4 className="font-['Bricolage_Grotesque'] text-base font-bold text-[#211a16]">
+            <h4 className="font-['Bricolage_Grotesque'] text-base font-bold text-[#1A1410]">
               Vishu Kaineettam Bulk Discount Campaign Active
             </h4>
             <p className="font-['DM_Sans'] text-xs text-[#404942]">
@@ -867,13 +867,13 @@ export default function AdminDashboardTab({
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             onClick={() => onSelectTab('festival')}
-            className="px-4 py-2 rounded-full bg-white text-[#211a16] text-xs font-['DM_Sans'] font-bold hover:bg-[#f9ebe4] transition-colors shadow-xs cursor-pointer"
+            className="px-4 py-2 rounded-full bg-[#F6F2E9] text-[#1A1410] text-xs font-['DM_Sans'] font-bold hover:bg-[#F6F2E9] transition-colors shadow-xs cursor-pointer"
           >
             Campaign Rules
           </button>
           <button
             onClick={() => onSelectTab('festival')}
-            className="px-4 py-2 rounded-full bg-[#1f5c3a] text-white text-xs font-['DM_Sans'] font-bold hover:bg-[#14462b] transition-transform hover:scale-[1.02] shadow-[2px_2px_0px_#211a16] cursor-pointer"
+            className="px-4 py-2 rounded-full bg-[#1f5c3a] text-[#F6F2E9] text-xs font-['DM_Sans'] font-bold hover:bg-[#14462b] transition-transform hover:scale-[1.02] shadow-[2px_2px_0px_#1A1410] cursor-pointer"
           >
             Boost Volume (+25%)
           </button>

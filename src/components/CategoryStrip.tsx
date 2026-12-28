@@ -113,7 +113,7 @@ export default function CategoryStrip({
   ];
 
   return (
-    <div className="sticky top-[104px] md:top-[62px] z-30 w-full bg-[#FFFFFF]/95 backdrop-blur-sm border-b-2 border-[#111827] shadow-[0_2px_0_rgba(17,24,39,0.08)] select-none">
+    <div className="sticky top-[104px] md:top-[62px] z-30 w-full bg-[#F6F2E9]/95 backdrop-blur-sm border-b-2 border-[#1A1410] shadow-[0_2px_0_rgba(17,24,39,0.08)] select-none">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center gap-2 sm:gap-3 overflow-x-auto scrollbar-none font-hatke-body">
         {items.map((item) => {
           const IconComp = item.icon;
@@ -123,19 +123,19 @@ export default function CategoryStrip({
               key={item.id}
               type="button"
               onClick={item.action}
-              className={`group relative shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-[#111827] transition-all cursor-pointer ${
+              className={`group relative shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-[#1A1410] transition-all cursor-pointer ${
                 item.isActive
-                  ? 'bg-[#1F5C3A] text-[#FFFFFF] shadow-[2px_2px_0px_#111827]'
-                  : 'bg-[#F6F2E9] text-[#1A1410] hover:bg-[#FCE3B0] shadow-[1.5px_1.5px_0px_#111827]'
+                  ? 'bg-[#1F5C3A] text-[#F6F2E9] shadow-[2px_2px_0px_#1A1410]'
+                  : 'bg-[#F6F2E9] text-[#1A1410] hover:bg-[#FCE3B0] shadow-[1.5px_1.5px_0px_#1A1410]'
               }`}
             >
               <span
-                className="w-6 h-6 rounded-full border border-[#111827] flex items-center justify-center shrink-0"
+                className="w-6 h-6 rounded-full border border-[#1A1410] flex items-center justify-center shrink-0"
                 style={{ backgroundColor: item.isActive ? '#F4A62A' : item.tint }}
               >
                 <IconComp
                   className={`w-3.5 h-3.5 stroke-[2.2] ${
-                    item.isActive ? 'text-[#1A1410]' : isDarkIcon ? 'text-[#FFFFFF]' : 'text-[#1A1410]'
+                    item.isActive ? 'text-[#1A1410]' : isDarkIcon ? 'text-[#F6F2E9]' : 'text-[#1A1410]'
                   }`}
                 />
               </span>
@@ -143,7 +143,7 @@ export default function CategoryStrip({
                 {item.label}
               </span>
               {item.badge && (
-                <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded-full bg-[#F4A62A] text-[#1A1410] border border-[#111827]">
+                <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded-full bg-[#F4A62A] text-[#1A1410] border border-[#1A1410]">
                   {item.badge}
                 </span>
               )}

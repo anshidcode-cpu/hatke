@@ -29,7 +29,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-[#FAF9F6] text-[#111827] font-hatke-body antialiased selection:bg-[#FACC15] selection:text-[#111827]">
+      <body className="min-h-screen bg-[#F6F2E9] text-[#1A1410] font-hatke-body antialiased selection:bg-[#F4A62A] selection:text-[#1A1410]">
         {children}
       </body>
     </html>

@@ -20,32 +20,32 @@ export default function CategorySticker({ slug, className = 'w-full h-full' }: C
           <circle cx="50" cy="50" r="31" fill="#F6EFE2" stroke="#ECE2D0" strokeWidth="1.5" />
 
           {/* Center Turmeric Bowl */}
-          <circle cx="50" cy="50" r="9" fill="#EAB308" stroke="#FFFFFF" strokeWidth="2" />
+          <circle cx="50" cy="50" r="9" fill="#F4A62A" stroke="#F6F2E9" strokeWidth="2" />
           <circle cx="48" cy="48" r="2" fill="#FDE047" opacity="0.6" />
 
           {/* Outer Ring of 7 Spice Bowls */}
           {/* 1. Cinnamon / Garam Masala (Top) */}
-          <circle cx="50" cy="27" r="7" fill="#881337" stroke="#FFFFFF" strokeWidth="2" />
+          <circle cx="50" cy="27" r="7" fill="#881337" stroke="#F6F2E9" strokeWidth="2" />
           <circle cx="48.5" cy="25.5" r="1.5" fill="#FDA4AF" opacity="0.6" />
 
           {/* 2. Mustard Yellow (Top Right) */}
-          <circle cx="69" cy="37" r="7" fill="#CA8A04" stroke="#FFFFFF" strokeWidth="2" />
+          <circle cx="69" cy="37" r="7" fill="#CA8A04" stroke="#F6F2E9" strokeWidth="2" />
           <circle cx="67.5" cy="35.5" r="1.5" fill="#FEF08A" opacity="0.6" />
 
           {/* 3. Coriander Green (Bottom Right) */}
-          <circle cx="69" cy="63" r="7" fill="#15803D" stroke="#FFFFFF" strokeWidth="2" />
+          <circle cx="69" cy="63" r="7" fill="#15803D" stroke="#F6F2E9" strokeWidth="2" />
           <circle cx="67.5" cy="61.5" r="1.5" fill="#86EFAC" opacity="0.6" />
 
           {/* 4. Kashmiri Red Chili / Rani Pink (Bottom) */}
-          <circle cx="50" cy="73" r="7" fill="#E11D48" stroke="#FFFFFF" strokeWidth="2" />
+          <circle cx="50" cy="73" r="7" fill="#E11D48" stroke="#F6F2E9" strokeWidth="2" />
           <circle cx="48.5" cy="71.5" r="1.5" fill="#F472B6" opacity="0.6" />
 
           {/* 5. Mustard Seed Ink Black (Bottom Left) */}
-          <circle cx="31" cy="63" r="7" fill="#111827" stroke="#FFFFFF" strokeWidth="2" />
+          <circle cx="31" cy="63" r="7" fill="#1A1410" stroke="#F6F2E9" strokeWidth="2" />
           <circle cx="29.5" cy="61.5" r="1.5" fill="#9CA3AF" opacity="0.6" />
 
           {/* 6. Turmeric / Saffron Orange (Top Left) */}
-          <circle cx="31" cy="37" r="7" fill="#D97706" stroke="#FFFFFF" strokeWidth="2" />
+          <circle cx="31" cy="37" r="7" fill="#D97706" stroke="#F6F2E9" strokeWidth="2" />
           <circle cx="29.5" cy="35.5" r="1.5" fill="#FCD34D" opacity="0.6" />
         </svg>
       );
@@ -57,11 +57,11 @@ export default function CategorySticker({ slug, className = 'w-full h-full' }: C
       return (
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
           {/* Two Metal Prongs at Top */}
-          <rect x="41.5" y="11" width="5" height="13" rx="2.5" fill="#111827" />
-          <rect x="53.5" y="11" width="5" height="13" rx="2.5" fill="#111827" />
+          <rect x="41.5" y="11" width="5" height="13" rx="2.5" fill="#1A1410" />
+          <rect x="53.5" y="11" width="5" height="13" rx="2.5" fill="#1A1410" />
 
           {/* Plug Main Capsule Body */}
-          <rect x="35" y="21" width="30" height="34" rx="15" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="2" />
+          <rect x="35" y="21" width="30" height="34" rx="15" fill="#F6F2E9" stroke="#E2E8F0" strokeWidth="2" />
           
           {/* Subtle Side Grips */}
           <rect x="32.5" y="32" width="3" height="12" rx="1.5" fill="#CBD5E1" />
@@ -95,29 +95,29 @@ export default function CategorySticker({ slug, className = 'w-full h-full' }: C
       return (
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
           {/* Roof Canopy (Black Rounded) */}
-          <rect x="25" y="17" width="50" height="17" rx="8" fill="#111827" />
+          <rect x="25" y="17" width="50" height="17" rx="8" fill="#1A1410" />
 
           {/* Windshield Frame & Blue Glass */}
-          <rect x="26" y="31" width="48" height="19" rx="5" fill="#FACC15" />
+          <rect x="26" y="31" width="48" height="19" rx="5" fill="#F4A62A" />
           <rect x="30" y="34" width="40" height="14" rx="3.5" fill="#BAE6FD" />
           {/* Windshield Glare Reflection */}
-          <path d="M33 44 L38 36 L43 36 L38 44 Z" fill="#FFFFFF" opacity="0.6" />
+          <path d="M33 44 L38 36 L43 36 L38 44 Z" fill="#F6F2E9" opacity="0.6" />
 
           {/* Main Cabin Lower Body (Yellow) */}
-          <rect x="25" y="48" width="50" height="23" rx="7" fill="#FACC15" />
+          <rect x="25" y="48" width="50" height="23" rx="7" fill="#F4A62A" />
 
           {/* Center Pink Headlight / Nose Badge */}
           <circle cx="50" cy="59" r="6" fill="#F472B6" />
           <circle cx="48" cy="57" r="2" fill="#FDF2F8" />
 
           {/* Two Black Headlight / Indicator Slots */}
-          <rect x="31" y="57" width="8" height="5" rx="2" fill="#111827" />
-          <rect x="61" y="57" width="8" height="5" rx="2" fill="#111827" />
+          <rect x="31" y="57" width="8" height="5" rx="2" fill="#1A1410" />
+          <rect x="61" y="57" width="8" height="5" rx="2" fill="#1A1410" />
 
           {/* Front Bumper & Wheels */}
-          <rect x="44" y="69" width="12" height="12" rx="3" fill="#111827" />
-          <rect x="27" y="69" width="8" height="10" rx="3" fill="#111827" />
-          <rect x="65" y="69" width="8" height="10" rx="3" fill="#111827" />
+          <rect x="44" y="69" width="12" height="12" rx="3" fill="#1A1410" />
+          <rect x="27" y="69" width="8" height="10" rx="3" fill="#1A1410" />
+          <rect x="65" y="69" width="8" height="10" rx="3" fill="#1A1410" />
         </svg>
       );
 
@@ -129,25 +129,25 @@ export default function CategorySticker({ slug, className = 'w-full h-full' }: C
       return (
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
           {/* Steam Whistle Puffs Floating at Top */}
-          <circle cx="50" cy="14" r="3.5" fill="#111827" />
-          <circle cx="43" cy="8" r="2" fill="#111827" />
-          <circle cx="57" cy="7" r="2.5" fill="#111827" />
+          <circle cx="50" cy="14" r="3.5" fill="#1A1410" />
+          <circle cx="43" cy="8" r="2" fill="#1A1410" />
+          <circle cx="57" cy="7" r="2.5" fill="#1A1410" />
 
           {/* Center Vent Whistle Nozzle */}
-          <rect x="47.5" y="22" width="5" height="15" rx="1.5" fill="#FFFFFF" stroke="#111827" strokeWidth="1" />
-          <rect x="44" y="20" width="12" height="5" rx="2" fill="#111827" />
+          <rect x="47.5" y="22" width="5" height="15" rx="1.5" fill="#F6F2E9" stroke="#1A1410" strokeWidth="1" />
+          <rect x="44" y="20" width="12" height="5" rx="2" fill="#1A1410" />
 
           {/* Pressure Cooker White Lid */}
-          <rect x="20" y="37" width="60" height="9" rx="4.5" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1.5" />
+          <rect x="20" y="37" width="60" height="9" rx="4.5" fill="#F6F2E9" stroke="#E2E8F0" strokeWidth="1.5" />
 
           {/* Black Side Handle on Right */}
-          <rect x="76" y="39" width="16" height="6.5" rx="3" fill="#111827" />
+          <rect x="76" y="39" width="16" height="6.5" rx="3" fill="#1A1410" />
 
           {/* Royal Blue Cooker Pot Body */}
           <rect x="24" y="44" width="52" height="34" rx="12" fill="#2563EB" />
 
           {/* Clean White Speed Line Stripe */}
-          <rect x="30" y="58" width="40" height="3.5" rx="1.75" fill="#FFFFFF" opacity="0.95" />
+          <rect x="30" y="58" width="40" height="3.5" rx="1.75" fill="#F6F2E9" opacity="0.95" />
         </svg>
       );
 
@@ -158,7 +158,7 @@ export default function CategorySticker({ slug, className = 'w-full h-full' }: C
           {/* Open Diary / Craft Notebook */}
           <path
             d="M24 32 C35 29, 48 33, 50 36 C52 33, 65 29, 76 32 L74 72 C63 69, 52 73, 50 71 C48 73, 37 69, 26 72 Z"
-            fill="#FFFFFF"
+            fill="#F6F2E9"
             stroke="#CBD5E1"
             strokeWidth="2"
           />
@@ -172,15 +172,15 @@ export default function CategorySticker({ slug, className = 'w-full h-full' }: C
 
           {/* Postal Wax Seal Stamp (Red) */}
           <circle cx="68" cy="64" r="7" fill="#E11D48" />
-          <circle cx="68" cy="64" r="5" stroke="#FFFFFF" strokeWidth="1" fill="none" />
+          <circle cx="68" cy="64" r="5" stroke="#F6F2E9" strokeWidth="1" fill="none" />
 
           {/* Diagonal Leaf Green & Gold Fountain Pen */}
           <g transform="rotate(-38 52 50)">
             <rect x="49" y="16" width="6" height="52" rx="3" fill="#1F5C3A" />
-            <rect x="49" y="30" width="6" height="3" fill="#FACC15" />
+            <rect x="49" y="30" width="6" height="3" fill="#F4A62A" />
             {/* Golden Nib */}
-            <path d="M49 68 L52 79 L55 68 Z" fill="#FACC15" />
-            <line x1="52" y1="70" x2="52" y2="76" stroke="#111827" strokeWidth="0.8" />
+            <path d="M49 68 L52 79 L55 68 Z" fill="#F4A62A" />
+            <line x1="52" y1="70" x2="52" y2="76" stroke="#1A1410" strokeWidth="0.8" />
           </g>
         </svg>
       );
@@ -196,23 +196,23 @@ export default function CategorySticker({ slug, className = 'w-full h-full' }: C
           />
 
           {/* Golden Center Placket */}
-          <rect x="47.5" y="22" width="5" height="24" rx="1" fill="#FACC15" />
-          <circle cx="50" cy="28" r="1.2" fill="#111827" />
-          <circle cx="50" cy="34" r="1.2" fill="#111827" />
-          <circle cx="50" cy="40" r="1.2" fill="#111827" />
+          <rect x="47.5" y="22" width="5" height="24" rx="1" fill="#F4A62A" />
+          <circle cx="50" cy="28" r="1.2" fill="#1A1410" />
+          <circle cx="50" cy="34" r="1.2" fill="#1A1410" />
+          <circle cx="50" cy="40" r="1.2" fill="#1A1410" />
 
           {/* Golden Kasavu Border at Sleeves */}
-          <rect x="23" y="32" width="7" height="3" fill="#FACC15" transform="rotate(45 23 32)" />
-          <rect x="70" y="37" width="7" height="3" fill="#FACC15" transform="rotate(-45 70 37)" />
+          <rect x="23" y="32" width="7" height="3" fill="#F4A62A" transform="rotate(45 23 32)" />
+          <rect x="70" y="37" width="7" height="3" fill="#F4A62A" transform="rotate(-45 70 37)" />
 
           {/* Golden Hem Border at Bottom */}
-          <rect x="35" y="71" width="30" height="6" rx="1" fill="#FACC15" />
+          <rect x="35" y="71" width="30" height="6" rx="1" fill="#F4A62A" />
           <line x1="37" y1="74" x2="63" y2="74" stroke="#1F5C3A" strokeWidth="1" strokeDasharray="2 2" />
 
           {/* Traditional Motif Dot */}
-          <circle cx="50" cy="56" r="3" fill="#FACC15" />
-          <circle cx="44" cy="62" r="2" fill="#FACC15" opacity="0.8" />
-          <circle cx="56" cy="62" r="2" fill="#FACC15" opacity="0.8" />
+          <circle cx="50" cy="56" r="3" fill="#F4A62A" />
+          <circle cx="44" cy="62" r="2" fill="#F4A62A" opacity="0.8" />
+          <circle cx="56" cy="62" r="2" fill="#F4A62A" opacity="0.8" />
         </svg>
       );
 
@@ -252,7 +252,7 @@ export default function CategorySticker({ slug, className = 'w-full h-full' }: C
 
           {/* Festive Red Pom-Pom Tassel in Center */}
           <circle cx="45" cy="44" r="5" fill="#E11D48" />
-          <circle cx="45" cy="44" r="2.5" fill="#FACC15" />
+          <circle cx="45" cy="44" r="2.5" fill="#F4A62A" />
 
           {/* Heel Pad */}
           <circle cx="44" cy="69" r="4" fill="#B45309" opacity="0.5" />
@@ -264,18 +264,18 @@ export default function CategorySticker({ slug, className = 'w-full h-full' }: C
       return (
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
           {/* Top Circular Earring Stud (Haldi Gold) */}
-          <circle cx="50" cy="22" r="8" fill="#FACC15" />
+          <circle cx="50" cy="22" r="8" fill="#F4A62A" />
           {/* Emerald Center Gem */}
           <circle cx="50" cy="22" r="4" fill="#1F5C3A" />
           <circle cx="48.5" cy="20.5" r="1.2" fill="#86EFAC" />
 
           {/* Connecting Link Ring */}
-          <circle cx="50" cy="33" r="3" stroke="#FACC15" strokeWidth="2" fill="none" />
+          <circle cx="50" cy="33" r="3" stroke="#F4A62A" strokeWidth="2" fill="none" />
 
           {/* Symmetrical Hanging Jhumka Bell Dome */}
           <path
             d="M28 53 C28 36, 72 36, 72 53 Z"
-            fill="#FACC15"
+            fill="#F4A62A"
           />
 
           {/* Filigree Arch Decoration Lines */}
@@ -290,29 +290,29 @@ export default function CategorySticker({ slug, className = 'w-full h-full' }: C
           <rect x="27" y="53" width="46" height="4.5" rx="2" fill="#1F5C3A" />
 
           {/* 5 Hanging Dangling Pearls */}
-          <circle cx="32" cy="65" r="3.5" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1" />
-          <line x1="32" y1="57.5" x2="32" y2="61.5" stroke="#FACC15" strokeWidth="1.5" />
+          <circle cx="32" cy="65" r="3.5" fill="#F6F2E9" stroke="#E2E8F0" strokeWidth="1" />
+          <line x1="32" y1="57.5" x2="32" y2="61.5" stroke="#F4A62A" strokeWidth="1.5" />
 
-          <circle cx="41" cy="68" r="3.5" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1" />
-          <line x1="41" y1="57.5" x2="41" y2="64.5" stroke="#FACC15" strokeWidth="1.5" />
+          <circle cx="41" cy="68" r="3.5" fill="#F6F2E9" stroke="#E2E8F0" strokeWidth="1" />
+          <line x1="41" y1="57.5" x2="41" y2="64.5" stroke="#F4A62A" strokeWidth="1.5" />
 
           {/* Center Golden Bell Drop */}
-          <circle cx="50" cy="70" r="4.5" fill="#FACC15" />
-          <line x1="50" y1="57.5" x2="50" y2="65.5" stroke="#FACC15" strokeWidth="2" />
+          <circle cx="50" cy="70" r="4.5" fill="#F4A62A" />
+          <line x1="50" y1="57.5" x2="50" y2="65.5" stroke="#F4A62A" strokeWidth="2" />
           <circle cx="50" cy="70" r="1.5" fill="#B45309" />
 
-          <circle cx="59" cy="68" r="3.5" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1" />
-          <line x1="59" y1="57.5" x2="59" y2="64.5" stroke="#FACC15" strokeWidth="1.5" />
+          <circle cx="59" cy="68" r="3.5" fill="#F6F2E9" stroke="#E2E8F0" strokeWidth="1" />
+          <line x1="59" y1="57.5" x2="59" y2="64.5" stroke="#F4A62A" strokeWidth="1.5" />
 
-          <circle cx="68" cy="65" r="3.5" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="1" />
-          <line x1="68" y1="57.5" x2="68" y2="61.5" stroke="#FACC15" strokeWidth="1.5" />
+          <circle cx="68" cy="65" r="3.5" fill="#F6F2E9" stroke="#E2E8F0" strokeWidth="1" />
+          <line x1="68" y1="57.5" x2="68" y2="61.5" stroke="#F4A62A" strokeWidth="1.5" />
         </svg>
       );
 
     default:
       return (
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-          <circle cx="50" cy="50" r="36" fill="#FACC15" />
+          <circle cx="50" cy="50" r="36" fill="#F4A62A" />
           <circle cx="50" cy="50" r="18" fill="#1F5C3A" />
         </svg>
       );

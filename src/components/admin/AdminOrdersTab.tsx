@@ -40,30 +40,30 @@ export default function AdminOrdersTab({
     <div className="space-y-6">
       {/* 4 Orders KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] shadow-xs">
-          <div className="flex items-center justify-between text-[#707971] text-xs font-semibold mb-1">
+        <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs">
+          <div className="flex items-center justify-between text-[#1A1410]/70 text-xs font-semibold mb-1">
             <span>Pending Rush</span>
             <span className="material-symbols-outlined text-[16px] text-[#a2004e]">hourglass_top</span>
           </div>
           <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#a2004e]">
             {pendingCount} Orders
           </div>
-          <span className="text-[11px] text-[#707971]">Needs urgent packing</span>
+          <span className="text-[11px] text-[#1A1410]/70">Needs urgent packing</span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] shadow-xs">
-          <div className="flex items-center justify-between text-[#707971] text-xs font-semibold mb-1">
+        <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs">
+          <div className="flex items-center justify-between text-[#1A1410]/70 text-xs font-semibold mb-1">
             <span>Processing / Packing</span>
-            <span className="material-symbols-outlined text-[16px] text-[#feae32]">inventory</span>
+            <span className="material-symbols-outlined text-[16px] text-[#F4A62A]">inventory</span>
           </div>
           <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#835400]">
             {processingCount} Orders
           </div>
-          <span className="text-[11px] text-[#707971]">Ready for Bluedart dispatch</span>
+          <span className="text-[11px] text-[#1A1410]/70">Ready for Bluedart dispatch</span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] shadow-xs">
-          <div className="flex items-center justify-between text-[#707971] text-xs font-semibold mb-1">
+        <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs">
+          <div className="flex items-center justify-between text-[#1A1410]/70 text-xs font-semibold mb-1">
             <span>Out for Delivery</span>
             <span className="material-symbols-outlined text-[16px] text-[#1f5c3a]">local_shipping</span>
           </div>
@@ -73,12 +73,12 @@ export default function AdminOrdersTab({
           <span className="text-[11px] text-emerald-700 font-bold">Kerala Express</span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] shadow-xs">
-          <div className="flex items-center justify-between text-[#707971] text-xs font-semibold mb-1">
+        <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs">
+          <div className="flex items-center justify-between text-[#1A1410]/70 text-xs font-semibold mb-1">
             <span>Delivered</span>
             <span className="material-symbols-outlined text-[16px] text-emerald-600">done_all</span>
           </div>
-          <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#211a16]">
+          <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#1A1410]">
             {deliveredCount} Orders
           </div>
           <span className="text-[11px] text-emerald-700 font-bold">98.2% Satisfaction</span>
@@ -86,7 +86,7 @@ export default function AdminOrdersTab({
       </div>
 
       {/* Orders Filter & Controls */}
-      <div className="p-5 rounded-3xl bg-white border border-[#ede0d9] shadow-xs space-y-4">
+      <div className="p-5 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs space-y-4">
         <div className="flex items-center justify-between gap-3 overflow-x-auto pb-1 scrollbar-none">
           <div className="flex items-center gap-1.5">
             {[
@@ -101,8 +101,8 @@ export default function AdminOrdersTab({
                 onClick={() => setStatusFilter(tab.id as any)}
                 className={`px-3 py-1.5 rounded-full text-xs font-['DM_Sans'] font-semibold whitespace-nowrap transition-all ${
                   statusFilter === tab.id
-                    ? 'bg-[#1f5c3a] text-white shadow-[1px_1px_0px_#211a16]'
-                    : 'bg-[#fff8f5] text-[#404942] hover:bg-[#ede0d9]'
+                    ? 'bg-[#1f5c3a] text-[#F6F2E9] shadow-[1px_1px_0px_#1A1410]'
+                    : 'bg-[#F6F2E9] text-[#404942] hover:bg-[#ede0d9]'
                 }`}
               >
                 {tab.label}
@@ -110,7 +110,7 @@ export default function AdminOrdersTab({
             ))}
           </div>
 
-          <span className="text-xs text-[#707971] font-['DM_Sans'] shrink-0">
+          <span className="text-xs text-[#1A1410]/70 font-['DM_Sans'] shrink-0">
             Showing {filteredOrders.length} orders
           </span>
         </div>
@@ -118,7 +118,7 @@ export default function AdminOrdersTab({
         {/* Orders Table */}
         <div className="overflow-x-auto rounded-2xl border border-[#ede0d9]">
           <table className="w-full text-left text-xs font-['DM_Sans']">
-            <thead className="bg-[#fff8f5] text-[#707971] uppercase tracking-wider font-bold text-[10px] border-b border-[#ede0d9]">
+            <thead className="bg-[#F6F2E9] text-[#1A1410]/70 uppercase tracking-wider font-bold text-[10px] border-b border-[#ede0d9]">
               <tr>
                 <th className="py-3 px-4">Order ID & Date</th>
                 <th className="py-3 px-4">Customer Details</th>
@@ -128,15 +128,15 @@ export default function AdminOrdersTab({
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#ede0d9] bg-white">
+            <tbody className="divide-y divide-[#ede0d9] bg-[#F6F2E9]">
               {filteredOrders.map((o) => (
-                <tr key={o.id} className="hover:bg-[#fff8f5] transition-colors">
+                <tr key={o.id} className="hover:bg-[#F6F2E9] transition-colors">
                   {/* Order ID & Date */}
                   <td className="py-3.5 px-4">
-                    <span className="font-['Bricolage_Grotesque'] font-bold text-sm text-[#211a16] block">
+                    <span className="font-['Bricolage_Grotesque'] font-bold text-sm text-[#1A1410] block">
                       #{o.orderNumber || o.id}
                     </span>
-                    <span className="text-[11px] text-[#707971]">
+                    <span className="text-[11px] text-[#1A1410]/70">
                       {new Date(o.createdAt || Date.now()).toLocaleDateString('en-IN', {
                         month: 'short',
                         day: 'numeric',
@@ -148,10 +148,10 @@ export default function AdminOrdersTab({
 
                   {/* Customer */}
                   <td className="py-3.5 px-4">
-                    <div className="font-bold text-[#211a16]">
+                    <div className="font-bold text-[#1A1410]">
                       {o.customerName || 'Kerala Customer'}
                     </div>
-                    <div className="text-[11px] text-[#707971] flex items-center gap-1">
+                    <div className="text-[11px] text-[#1A1410]/70 flex items-center gap-1">
                       <span>{o.customerPhone}</span>
                       <span>•</span>
                       <span className="font-semibold text-[#1f5c3a]">
@@ -162,10 +162,10 @@ export default function AdminOrdersTab({
 
                   {/* Items */}
                   <td className="py-3.5 px-4">
-                    <div className="text-xs text-[#211a16] font-medium max-w-[200px] truncate">
+                    <div className="text-xs text-[#1A1410] font-medium max-w-[200px] truncate">
                       {o.items?.map((it) => `${it.productName || 'Item'} (x${it.quantity})`).join(', ')}
                     </div>
-                    <span className="text-[10px] text-[#707971]">
+                    <span className="text-[10px] text-[#1A1410]/70">
                       {o.items?.reduce((sum, i) => sum + i.quantity, 0)} items total
                     </span>
                   </td>
@@ -175,7 +175,7 @@ export default function AdminOrdersTab({
                     <div className="font-['Bricolage_Grotesque'] font-bold text-sm text-[#1f5c3a]">
                       ₹{o.total}
                     </div>
-                    <span className="text-[10px] bg-[#fff8f5] border border-[#ede0d9] px-1.5 py-0.5 rounded text-[#707971]">
+                    <span className="text-[10px] bg-[#F6F2E9] border border-[#ede0d9] px-1.5 py-0.5 rounded text-[#1A1410]/70">
                       {o.paymentMethod || 'UPI'}
                     </span>
                   </td>
@@ -189,10 +189,10 @@ export default function AdminOrdersTab({
                           : o.status === 'Shipped'
                           ? 'bg-[#ffddb5] text-[#835400]'
                           : o.status === 'Processing'
-                          ? 'bg-[#ede0d9] text-[#211a16]'
+                          ? 'bg-[#ede0d9] text-[#1A1410]'
                           : o.status === 'Pending'
                           ? 'bg-[#ffd9e1] text-[#a2004e]'
-                          : 'bg-[#ffdad6] text-[#ba1a1a]'
+                          : 'bg-[#ffdad6] text-[#B03A1E]'
                       }`}
                     >
                       {o.status}
@@ -205,7 +205,7 @@ export default function AdminOrdersTab({
                       {o.status === 'Pending' && (
                         <button
                           onClick={() => onUpdateStatus(o.id, 'Processing')}
-                          className="px-2.5 py-1 text-xs font-bold rounded-lg bg-[#1f5c3a] text-white hover:bg-[#14462b]"
+                          className="px-2.5 py-1 text-xs font-bold rounded-lg bg-[#1f5c3a] text-[#F6F2E9] hover:bg-[#14462b]"
                           title="Confirm & Pack"
                         >
                           Pack
@@ -214,7 +214,7 @@ export default function AdminOrdersTab({
                       {o.status === 'Processing' && (
                         <button
                           onClick={() => onUpdateStatus(o.id, 'Shipped')}
-                          className="px-2.5 py-1 text-xs font-bold rounded-lg bg-[#feae32] text-[#211a16] hover:bg-[#e59d28]"
+                          className="px-2.5 py-1 text-xs font-bold rounded-lg bg-[#F4A62A] text-[#1A1410] hover:bg-[#e59d28]"
                           title="Dispatch Rider"
                         >
                           Ship
@@ -223,7 +223,7 @@ export default function AdminOrdersTab({
                       {o.status === 'Shipped' && (
                         <button
                           onClick={() => onUpdateStatus(o.id, 'Delivered')}
-                          className="px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700"
+                          className="px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-600 text-[#F6F2E9] hover:bg-emerald-700"
                           title="Mark Delivered"
                         >
                           Deliver

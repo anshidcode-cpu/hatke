@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { CartItem, Order } from '@/lib/types';
-import { X, CheckCircle2, ShieldCheck, ArrowRight, CreditCard, Smartphone, Banknote, Truck } from 'lucide-react';
+import { X, ShieldCheck, ArrowRight, CreditCard, Smartphone, Banknote, Truck } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 interface CheckoutModalProps {
@@ -88,7 +88,7 @@ export default function CheckoutModal({
             particleCount: 140,
             spread: 80,
             origin: { y: 0.6 },
-            colors: ['#1F5C3A', '#FACC15', '#FFFFFF', '#111827', '#EAB308'],
+            colors: ['#1F5C3A', '#F4A62A', '#F6F2E9', '#1A1410', '#F4A62A'],
           });
         } catch (err) {
           // confetti fallback
@@ -102,17 +102,17 @@ export default function CheckoutModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 select-none animate-fadeIn font-hatke-body">
-      <div className="relative w-full max-w-xl bg-[#FFFFFF] rounded-3xl border-3 border-[#111827] shadow-[8px_8px_0px_#111827] overflow-hidden my-8 text-[#111827]">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#1A1410]/60 backdrop-blur-xs flex items-center justify-center p-4 select-none animate-fadeIn font-hatke-body">
+      <div className="relative w-full max-w-xl bg-[#F6F2E9] rounded-3xl border-3 border-[#1A1410] shadow-[8px_8px_0px_#1A1410] overflow-hidden my-8 text-[#1A1410]">
         {/* Header */}
-        <div className="p-6 border-b-2 border-[#111827] bg-[#1F5C3A] text-white flex items-center justify-between">
+        <div className="p-6 border-b-2 border-[#1A1410] bg-[#1F5C3A] text-[#F6F2E9] flex items-center justify-between">
           <div>
             <h3 className="text-lg font-black font-hatke-title">
               {completedOrder
                 ? (lang === 'ml' ? 'ഓർഡർ സ്ഥിരീകരിച്ചു! 🎉' : 'Order Confirmed! 🎉')
                 : (lang === 'ml' ? 'സുരക്ഷിത പേയ്‌മെന്റ്' : 'Secure Desi Checkout')}
             </h3>
-            <p className="text-xs text-[#FACC15] font-bold">
+            <p className="text-xs text-[#F4A62A] font-bold">
               {completedOrder
                 ? (lang === 'ml' ? 'പാഴ്സൽ ഉടൻ യാത്ര തിരിക്കും' : 'Your parcel is being packed')
                 : (lang === 'ml' ? 'തപാൽ വഴി സുരക്ഷിത ഡെലിവറി' : 'Fast Postal Delivery across Kerala')}
@@ -121,7 +121,7 @@ export default function CheckoutModal({
 
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-[#FFFFFF] hover:bg-[#FACC15] text-[#111827] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] flex items-center justify-center transition-all cursor-pointer"
+            className="w-9 h-9 rounded-full bg-[#F6F2E9] hover:bg-[#F4A62A] text-[#1A1410] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] flex items-center justify-center transition-all cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -129,16 +129,19 @@ export default function CheckoutModal({
 
         {/* Success View */}
         {completedOrder ? (
-          <div className="p-8 text-center space-y-4 bg-[#FAF9F6]">
-            <div className="w-16 h-16 rounded-full bg-[#FACC15] border-3 border-[#111827] shadow-[3px_3px_0px_#111827] flex items-center justify-center mx-auto text-[#1F5C3A]">
-              <CheckCircle2 className="w-9 h-9 stroke-[2.5]" />
-            </div>
+          <div className="p-8 text-center space-y-4 bg-[#F6F2E9]">
+            <img
+              src="/brand/sticker-ho-gaya.webp"
+              alt=""
+              aria-hidden="true"
+              className="w-24 h-24 mx-auto object-contain"
+            />
 
-            <h4 className="text-2xl font-black font-hatke-title text-[#111827]">
+            <h4 className="text-2xl font-black font-hatke-title text-[#1A1410]">
               {lang === 'ml' ? 'നന്ദി! ഓർഡർ വിജയകരം' : 'Nanni for choosing different!'}
             </h4>
 
-            <p className="text-xs text-[#111827]/80 max-w-sm mx-auto leading-relaxed font-medium">
+            <p className="text-xs text-[#1A1410]/80 max-w-sm mx-auto leading-relaxed font-medium">
               Order ID: <span className="font-mono font-bold text-[#1F5C3A]">{completedOrder.id}</span>
               <br />
               {lang === 'ml'
@@ -146,16 +149,16 @@ export default function CheckoutModal({
                 : 'Confirmation has been sent to your email with honest live tracking updates.'}
             </p>
 
-            <div className="p-4 rounded-2xl bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] max-w-sm mx-auto text-left text-xs space-y-1.5 font-bold">
+            <div className="p-4 rounded-2xl bg-[#F6F2E9] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] max-w-sm mx-auto text-left text-xs space-y-1.5 font-bold">
               <div className="flex justify-between">
-                <span className="text-[#111827]/60">Recipient:</span>
+                <span className="text-[#1A1410]/60">Recipient:</span>
                 <span>{completedOrder.customerName}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#111827]/60">Destination:</span>
+                <span className="text-[#1A1410]/60">Destination:</span>
                 <span>{completedOrder.shippingAddress.city}, {completedOrder.shippingAddress.state}</span>
               </div>
-              <div className="flex justify-between text-base font-black text-[#1F5C3A] pt-2 border-t border-[#111827]/20">
+              <div className="flex justify-between text-base font-black text-[#1F5C3A] pt-2 border-t border-[#1A1410]/20">
                 <span>Amount:</span>
                 <span>₹{completedOrder.total.toLocaleString('en-IN')}</span>
               </div>
@@ -170,11 +173,11 @@ export default function CheckoutModal({
           </div>
         ) : (
           /* Form View */
-          <div className="p-6 sm:p-8 bg-[#FAF9F6]">
+          <div className="p-6 sm:p-8 bg-[#F6F2E9]">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[11px] font-black uppercase text-[#111827] block mb-1">
+                  <label className="text-[11px] font-black uppercase text-[#1A1410] block mb-1">
                     Your Name *
                   </label>
                   <input
@@ -183,12 +186,12 @@ export default function CheckoutModal({
                     placeholder="Full Name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full bg-white border-2 border-[#111827] rounded-xl px-3.5 py-2 text-xs font-bold text-[#111827] focus:outline-none"
+                    className="w-full bg-[#F6F2E9] border-2 border-[#1A1410] rounded-xl px-3.5 py-2 text-xs font-bold text-[#1A1410] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-black uppercase text-[#111827] block mb-1">
+                  <label className="text-[11px] font-black uppercase text-[#1A1410] block mb-1">
                     Mobile Phone *
                   </label>
                   <input
@@ -197,13 +200,13 @@ export default function CheckoutModal({
                     placeholder="10-digit number"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full bg-white border-2 border-[#111827] rounded-xl px-3.5 py-2 text-xs font-bold text-[#111827] focus:outline-none"
+                    className="w-full bg-[#F6F2E9] border-2 border-[#1A1410] rounded-xl px-3.5 py-2 text-xs font-bold text-[#1A1410] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-[11px] font-black uppercase text-[#111827] block mb-1">
+                <label className="text-[11px] font-black uppercase text-[#1A1410] block mb-1">
                   Email Address *
                 </label>
                 <input
@@ -212,12 +215,12 @@ export default function CheckoutModal({
                   placeholder="yourname@gmail.com"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full bg-white border-2 border-[#111827] rounded-xl px-3.5 py-2 text-xs font-bold text-[#111827] focus:outline-none"
+                  className="w-full bg-[#F6F2E9] border-2 border-[#1A1410] rounded-xl px-3.5 py-2 text-xs font-bold text-[#1A1410] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-black uppercase text-[#111827] block mb-1">
+                <label className="text-[11px] font-black uppercase text-[#1A1410] block mb-1">
                   Delivery Address *
                 </label>
                 <input
@@ -226,7 +229,7 @@ export default function CheckoutModal({
                   placeholder="House, Building, Street / Locality"
                   value={formData.street}
                   onChange={(e) => setFormData({ ...formData, street: e.target.value })}
-                  className="w-full bg-white border-2 border-[#111827] rounded-xl px-3.5 py-2 text-xs font-bold text-[#111827] focus:outline-none mb-2"
+                  className="w-full bg-[#F6F2E9] border-2 border-[#1A1410] rounded-xl px-3.5 py-2 text-xs font-bold text-[#1A1410] focus:outline-none mb-2"
                 />
 
                 <div className="grid grid-cols-3 gap-2">
@@ -236,7 +239,7 @@ export default function CheckoutModal({
                     placeholder="City / Town"
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="bg-white border-2 border-[#111827] rounded-xl px-3 py-2 text-xs font-bold text-[#111827] focus:outline-none"
+                    className="bg-[#F6F2E9] border-2 border-[#1A1410] rounded-xl px-3 py-2 text-xs font-bold text-[#1A1410] focus:outline-none"
                   />
                   <input
                     type="text"
@@ -244,7 +247,7 @@ export default function CheckoutModal({
                     placeholder="State"
                     value={formData.state}
                     onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                    className="bg-white border-2 border-[#111827] rounded-xl px-3 py-2 text-xs font-bold text-[#111827] focus:outline-none"
+                    className="bg-[#F6F2E9] border-2 border-[#1A1410] rounded-xl px-3 py-2 text-xs font-bold text-[#1A1410] focus:outline-none"
                   />
                   <input
                     type="text"
@@ -252,24 +255,24 @@ export default function CheckoutModal({
                     placeholder="PIN Code"
                     value={formData.pincode}
                     onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
-                    className="bg-white border-2 border-[#111827] rounded-xl px-3 py-2 text-xs font-bold text-[#111827] focus:outline-none"
+                    className="bg-[#F6F2E9] border-2 border-[#1A1410] rounded-xl px-3 py-2 text-xs font-bold text-[#1A1410] focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Payment Methods (Yellow Active State) */}
               <div>
-                <label className="text-[11px] font-black uppercase text-[#111827] block mb-1.5">
+                <label className="text-[11px] font-black uppercase text-[#1A1410] block mb-1.5">
                   Payment Mode
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <button
                     type="button"
                     onClick={() => setFormData({ ...formData, paymentMethod: 'UPI' })}
-                    className={`p-3 rounded-2xl border-2 border-[#111827] flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
+                    className={`p-3 rounded-2xl border-2 border-[#1A1410] flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                       formData.paymentMethod === 'UPI'
-                        ? 'bg-[#FACC15] text-[#111827] shadow-[2.5px_2.5px_0px_#111827]'
-                        : 'bg-[#FFFFFF] text-[#111827] hover:bg-[#FAF9F6]'
+                        ? 'bg-[#F4A62A] text-[#1A1410] shadow-[2.5px_2.5px_0px_#1A1410]'
+                        : 'bg-[#F6F2E9] text-[#1A1410] hover:bg-[#F6F2E9]'
                     }`}
                   >
                     <Smartphone className="w-4 h-4 text-[#1F5C3A]" />
@@ -279,10 +282,10 @@ export default function CheckoutModal({
                   <button
                     type="button"
                     onClick={() => setFormData({ ...formData, paymentMethod: 'Card' })}
-                    className={`p-3 rounded-2xl border-2 border-[#111827] flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
+                    className={`p-3 rounded-2xl border-2 border-[#1A1410] flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                       formData.paymentMethod === 'Card'
-                        ? 'bg-[#FACC15] text-[#111827] shadow-[2.5px_2.5px_0px_#111827]'
-                        : 'bg-[#FFFFFF] text-[#111827] hover:bg-[#FAF9F6]'
+                        ? 'bg-[#F4A62A] text-[#1A1410] shadow-[2.5px_2.5px_0px_#1A1410]'
+                        : 'bg-[#F6F2E9] text-[#1A1410] hover:bg-[#F6F2E9]'
                     }`}
                   >
                     <CreditCard className="w-4 h-4 text-[#1F5C3A]" />
@@ -292,10 +295,10 @@ export default function CheckoutModal({
                   <button
                     type="button"
                     onClick={() => setFormData({ ...formData, paymentMethod: 'NetBanking' })}
-                    className={`p-3 rounded-2xl border-2 border-[#111827] flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
+                    className={`p-3 rounded-2xl border-2 border-[#1A1410] flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                       formData.paymentMethod === 'NetBanking'
-                        ? 'bg-[#FACC15] text-[#111827] shadow-[2.5px_2.5px_0px_#111827]'
-                        : 'bg-[#FFFFFF] text-[#111827] hover:bg-[#FAF9F6]'
+                        ? 'bg-[#F4A62A] text-[#1A1410] shadow-[2.5px_2.5px_0px_#1A1410]'
+                        : 'bg-[#F6F2E9] text-[#1A1410] hover:bg-[#F6F2E9]'
                     }`}
                   >
                     <Banknote className="w-4 h-4 text-[#1F5C3A]" />
@@ -305,10 +308,10 @@ export default function CheckoutModal({
                   <button
                     type="button"
                     onClick={() => setFormData({ ...formData, paymentMethod: 'COD' })}
-                    className={`p-3 rounded-2xl border-2 border-[#111827] flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
+                    className={`p-3 rounded-2xl border-2 border-[#1A1410] flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                       formData.paymentMethod === 'COD'
-                        ? 'bg-[#FACC15] text-[#111827] shadow-[2.5px_2.5px_0px_#111827]'
-                        : 'bg-[#FFFFFF] text-[#111827] hover:bg-[#FAF9F6]'
+                        ? 'bg-[#F4A62A] text-[#1A1410] shadow-[2.5px_2.5px_0px_#1A1410]'
+                        : 'bg-[#F6F2E9] text-[#1A1410] hover:bg-[#F6F2E9]'
                     }`}
                   >
                     <Truck className="w-4 h-4 text-[#1F5C3A]" />
@@ -318,9 +321,9 @@ export default function CheckoutModal({
               </div>
 
               {/* Order Final Summary */}
-              <div className="pt-3 border-t-2 border-[#111827] flex items-center justify-between">
+              <div className="pt-3 border-t-2 border-[#1A1410] flex items-center justify-between">
                 <div>
-                  <span className="text-xs text-[#111827]/70 block font-bold">Total Payable:</span>
+                  <span className="text-xs text-[#1A1410]/70 block font-bold">Total Payable:</span>
                   <span className="text-xl font-black text-[#1F5C3A] font-hatke-title">
                     ₹{finalTotal.toLocaleString('en-IN')}
                   </span>
@@ -331,7 +334,7 @@ export default function CheckoutModal({
                   disabled={loading}
                   className="desi-btn hatke-btn-yellow px-8 py-3.5 text-xs uppercase tracking-wider"
                 >
-                  <ShieldCheck className="w-4 h-4 text-[#111827]" />
+                  <ShieldCheck className="w-4 h-4 text-[#1A1410]" />
                   <span>
                     {loading
                       ? (lang === 'ml' ? 'പ്രോസസ്സ് ചെയ്യുന്നു...' : 'Authorizing...')

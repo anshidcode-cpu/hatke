@@ -24,13 +24,13 @@ const THEME_PROFILES: Record<FestivalKey, ThemeProfile> = {
     titleMl: 'വിഷുക്കൈനീട്ടം മഹോത്സവം',
     desc: 'Golden mango & vazhayila green palette with brass bell motifs.',
     ribbonText: '🌼 വിഷുക്കൈനീട്ടം SALE: Flat ₹150 OFF on orders above ₹999 with code VISHU',
-    ribbonBg: 'bg-[#feae32]',
-    ribbonTextCol: 'text-[#211a16]',
+    ribbonBg: 'bg-[#F4A62A]',
+    ribbonTextCol: 'text-[#1A1410]',
     tag: 'Vishu Kaineettam',
     heroTag: 'KERALA NEW YEAR EXCLUSIVE',
     heroHeading: 'Vishu Kaineettam Handcrafted Daily Bazaar',
     badgeRotate: 'rotate-[9deg]',
-    primaryColor: '#feae32',
+    primaryColor: '#F4A62A',
   },
   onam: {
     title: 'Onam Ponn Onam',
@@ -38,7 +38,7 @@ const THEME_PROFILES: Record<FestivalKey, ThemeProfile> = {
     desc: 'Athapookkalam floral palette with marigold orange accents.',
     ribbonText: '🌼 ഓണം പൊന്നോണം SALE: Flat 40% OFF with code ONAM उत्सव',
     ribbonBg: 'bg-[#e65100]',
-    ribbonTextCol: 'text-white',
+    ribbonTextCol: 'text-[#F6F2E9]',
     tag: 'Onam Utsavam',
     heroTag: 'ATHAPOOKKALAM EXCLUSIVE',
     heroHeading: 'Grand Onam Sadya & Attire Festival',
@@ -51,7 +51,7 @@ const THEME_PROFILES: Record<FestivalKey, ThemeProfile> = {
     desc: 'Rani pink and brass gold lantern theme with festive sparkles.',
     ribbonText: '🪔 DIWALI BAZAAR DHAMAKA: Extra 20% Cashback on Gold Coins',
     ribbonBg: 'bg-[#a2004e]',
-    ribbonTextCol: 'text-white',
+    ribbonTextCol: 'text-[#F6F2E9]',
     tag: 'Deepavali Dhamaka',
     heroTag: 'ROYAL BRASS & LIGHTS',
     heroHeading: 'Diwali Lanterns & Festive Gift Boxes',
@@ -64,7 +64,7 @@ const THEME_PROFILES: Record<FestivalKey, ThemeProfile> = {
     desc: 'Teal & emerald rain theme with warm masala chai herbal specials.',
     ribbonText: '🌧️ EDAVAPPATHI MONSOON CHILL: Free Tea Strainer with Spices',
     ribbonBg: 'bg-[#1f5c3a]',
-    ribbonTextCol: 'text-white',
+    ribbonTextCol: 'text-[#F6F2E9]',
     tag: 'Monsoon Special',
     heroTag: 'HOT BREW & HERBALS',
     heroHeading: 'Monsoon Immunity & Rain Gear Bazaar',
@@ -76,8 +76,8 @@ const THEME_PROFILES: Record<FestivalKey, ThemeProfile> = {
     titleMl: 'ഹാത്കെ ഡെയ്‌ലി ബസാർ',
     desc: 'Signature Vazhayila green and mango gold minimal bazaar aesthetic.',
     ribbonText: '🛍️ DAILY BAZAAR: Free express shipping above ₹499 across Kerala',
-    ribbonBg: 'bg-[#211a16]',
-    ribbonTextCol: 'text-white',
+    ribbonBg: 'bg-[#1A1410]',
+    ribbonTextCol: 'text-[#F6F2E9]',
     tag: 'Hatke Standard',
     heroTag: 'DAILY ESSENTIALS',
     heroHeading: 'Authentic Kerala Groceries & Everyday Finds',
@@ -106,8 +106,8 @@ export default function AdminFestivalTab() {
     <div className="space-y-6">
       {/* Toast Notification */}
       {showToast && (
-        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 p-4 bg-[#1f5c3a] text-white rounded-2xl shadow-2xl border-2 border-[#feae32] animate-in fade-in slide-in-from-top-4 duration-300">
-          <span className="material-symbols-outlined text-[24px] text-[#feae32]">
+        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 p-4 bg-[#1f5c3a] text-[#F6F2E9] rounded-2xl shadow-2xl border-2 border-[#F4A62A] animate-in fade-in slide-in-from-top-4 duration-300">
+          <span className="material-symbols-outlined text-[24px] text-[#F4A62A]">
             check_circle
           </span>
           <div>
@@ -122,25 +122,25 @@ export default function AdminFestivalTab() {
       )}
 
       {/* Top Header & Overview */}
-      <div className="p-6 rounded-3xl bg-white border border-[#ede0d9] shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="p-6 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#feae32] animate-ping" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#F4A62A] animate-ping" />
             <span className="text-xs font-['Bricolage_Grotesque'] font-bold text-[#835400] uppercase tracking-wider">
               STOREFRONT FESTIVAL THEME ENGINE
             </span>
           </div>
-          <h2 className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#211a16]">
+          <h2 className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#1A1410]">
             Festive Themes & Live Storefront Simulator
           </h2>
-          <p className="text-xs sm:text-sm text-[#707971] font-['DM_Sans']">
+          <p className="text-xs sm:text-sm text-[#1A1410]/70 font-['DM_Sans']">
             Select seasonal campaigns, adjust reactive confetti & stamps, and preview live before broadcasting.
           </p>
         </div>
 
         <button
           onClick={handlePublishLive}
-          className="px-6 py-3 rounded-full bg-[#1f5c3a] hover:bg-[#14462b] text-white font-['Bricolage_Grotesque'] font-bold text-sm shadow-[3px_3px_0px_#211a16] hover:translate-y-[-1px] active:translate-y-[1px] transition-all flex items-center justify-center gap-2 shrink-0"
+          className="px-6 py-3 rounded-full bg-[#1f5c3a] hover:bg-[#14462b] text-[#F6F2E9] font-['Bricolage_Grotesque'] font-bold text-sm shadow-[3px_3px_0px_#1A1410] hover:translate-y-[-1px] active:translate-y-[1px] transition-all flex items-center justify-center gap-2 shrink-0"
         >
           <span className="material-symbols-outlined text-[18px]">publish</span>
           <span>Publish Live to Storefront</span>
@@ -151,7 +151,7 @@ export default function AdminFestivalTab() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Themes List */}
         <div className="lg:col-span-5 space-y-3">
-          <h3 className="font-['Bricolage_Grotesque'] text-base font-bold text-[#211a16] px-1">
+          <h3 className="font-['Bricolage_Grotesque'] text-base font-bold text-[#1A1410] px-1">
             Available Regional Themes
           </h3>
 
@@ -165,8 +165,8 @@ export default function AdminFestivalTab() {
                 onClick={() => setSelectedTheme(key)}
                 className={`p-4 rounded-2xl cursor-pointer border-2 transition-all ${
                   isSelected
-                    ? 'bg-[#fff8f5] border-[#1f5c3a] shadow-[3px_3px_0px_#1f5c3a]'
-                    : 'bg-white border-[#ede0d9] hover:border-[#c0c9bf]'
+                    ? 'bg-[#F6F2E9] border-[#1f5c3a] shadow-[3px_3px_0px_#1f5c3a]'
+                    : 'bg-[#F6F2E9] border-[#ede0d9] hover:border-[#c0c9bf]'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
@@ -175,12 +175,12 @@ export default function AdminFestivalTab() {
                       className="w-3.5 h-3.5 rounded-full"
                       style={{ backgroundColor: theme.primaryColor }}
                     />
-                    <h4 className="font-['DM_Sans'] font-bold text-sm text-[#211a16]">
+                    <h4 className="font-['DM_Sans'] font-bold text-sm text-[#1A1410]">
                       {theme.title}
                     </h4>
                   </div>
                   {isSelected && (
-                    <span className="text-[10px] font-['Bricolage_Grotesque'] font-bold bg-[#1f5c3a] text-white px-2 py-0.5 rounded-full uppercase">
+                    <span className="text-[10px] font-['Bricolage_Grotesque'] font-bold bg-[#1f5c3a] text-[#F6F2E9] px-2 py-0.5 rounded-full uppercase">
                       Active
                     </span>
                   )}
@@ -189,7 +189,7 @@ export default function AdminFestivalTab() {
                 <p className="font-['Baloo_Chettan_2'] text-xs text-[#835400] font-medium">
                   {theme.titleMl}
                 </p>
-                <p className="text-xs text-[#707971] font-['DM_Sans'] mt-1 line-clamp-1">
+                <p className="text-xs text-[#1A1410]/70 font-['DM_Sans'] mt-1 line-clamp-1">
                   {theme.desc}
                 </p>
               </div>
@@ -197,14 +197,14 @@ export default function AdminFestivalTab() {
           })}
 
           {/* Interactive Controls (Confetti & Badge) */}
-          <div className="p-4 rounded-2xl bg-white border border-[#ede0d9] space-y-3 mt-4">
-            <span className="text-xs font-['Bricolage_Grotesque'] font-bold text-[#211a16] uppercase tracking-wider block">
+          <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] space-y-3 mt-4">
+            <span className="text-xs font-['Bricolage_Grotesque'] font-bold text-[#1A1410] uppercase tracking-wider block">
               Reactive Storefront Controls
             </span>
 
             <label className="flex items-center justify-between cursor-pointer">
-              <span className="text-xs font-['DM_Sans'] font-semibold text-[#211a16] flex items-center gap-2">
-                <span className="material-symbols-outlined text-[16px] text-[#feae32]">
+              <span className="text-xs font-['DM_Sans'] font-semibold text-[#1A1410] flex items-center gap-2">
+                <span className="material-symbols-outlined text-[16px] text-[#F4A62A]">
                   auto_awesome
                 </span>
                 Festive Confetti Particles
@@ -218,7 +218,7 @@ export default function AdminFestivalTab() {
             </label>
 
             <label className="flex items-center justify-between cursor-pointer pt-2 border-t border-[#ede0d9]">
-              <span className="text-xs font-['DM_Sans'] font-semibold text-[#211a16] flex items-center gap-2">
+              <span className="text-xs font-['DM_Sans'] font-semibold text-[#1A1410] flex items-center gap-2">
                 <span className="material-symbols-outlined text-[16px] text-[#a2004e]">
                   loyalty
                 </span>
@@ -237,21 +237,21 @@ export default function AdminFestivalTab() {
         {/* Right: Live Storefront Simulator */}
         <div className="lg:col-span-7 flex flex-col">
           {/* Simulator Header & Device Switcher */}
-          <div className="p-4 bg-white rounded-t-3xl border border-[#ede0d9] border-b-0 flex items-center justify-between">
+          <div className="p-4 bg-[#F6F2E9] rounded-t-3xl border border-[#ede0d9] border-b-0 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-              <span className="font-['Bricolage_Grotesque'] text-xs font-bold text-[#211a16] uppercase tracking-wider">
+              <span className="font-['Bricolage_Grotesque'] text-xs font-bold text-[#1A1410] uppercase tracking-wider">
                 Live Store Simulator
               </span>
             </div>
 
-            <div className="flex items-center gap-1 bg-[#fff8f5] p-1 rounded-full border border-[#ede0d9]">
+            <div className="flex items-center gap-1 bg-[#F6F2E9] p-1 rounded-full border border-[#ede0d9]">
               <button
                 onClick={() => setDeviceView('desktop')}
                 className={`px-3 py-1 rounded-full text-xs font-bold font-['DM_Sans'] flex items-center gap-1 transition-all ${
                   deviceView === 'desktop'
-                    ? 'bg-[#1f5c3a] text-white shadow-xs'
-                    : 'text-[#707971] hover:text-[#211a16]'
+                    ? 'bg-[#1f5c3a] text-[#F6F2E9] shadow-xs'
+                    : 'text-[#1A1410]/70 hover:text-[#1A1410]'
                 }`}
               >
                 <span className="material-symbols-outlined text-[14px]">desktop_windows</span>
@@ -261,8 +261,8 @@ export default function AdminFestivalTab() {
                 onClick={() => setDeviceView('mobile')}
                 className={`px-3 py-1 rounded-full text-xs font-bold font-['DM_Sans'] flex items-center gap-1 transition-all ${
                   deviceView === 'mobile'
-                    ? 'bg-[#1f5c3a] text-white shadow-xs'
-                    : 'text-[#707971] hover:text-[#211a16]'
+                    ? 'bg-[#1f5c3a] text-[#F6F2E9] shadow-xs'
+                    : 'text-[#1A1410]/70 hover:text-[#1A1410]'
                 }`}
               >
                 <span className="material-symbols-outlined text-[14px]">smartphone</span>
@@ -272,12 +272,12 @@ export default function AdminFestivalTab() {
           </div>
 
           {/* Simulator Screen Surface */}
-          <div className="bg-[#FAF9F6] border border-[#ede0d9] rounded-b-3xl p-4 sm:p-6 flex-1 min-h-[460px] flex items-center justify-center overflow-hidden relative">
+          <div className="bg-[#F6F2E9] border border-[#ede0d9] rounded-b-3xl p-4 sm:p-6 flex-1 min-h-[460px] flex items-center justify-center overflow-hidden relative">
             <div
               className={`w-full transition-all duration-300 ${
                 deviceView === 'mobile'
-                  ? 'max-w-[340px] bg-white rounded-[32px] border-8 border-[#211a16] shadow-2xl overflow-hidden'
-                  : 'bg-white rounded-2xl border border-[#ede0d9] shadow-lg overflow-hidden'
+                  ? 'max-w-[340px] bg-[#F6F2E9] rounded-[32px] border-8 border-[#1A1410] shadow-2xl overflow-hidden'
+                  : 'bg-[#F6F2E9] rounded-2xl border border-[#ede0d9] shadow-lg overflow-hidden'
               }`}
             >
               {/* Confetti Animation Layer if Active */}
@@ -293,7 +293,7 @@ export default function AdminFestivalTab() {
               {/* Floating Badge if Active */}
               {floatingBadgeActive && (
                 <div
-                  className={`absolute bottom-6 right-6 z-30 px-3 py-1.5 rounded-full bg-[#feae32] text-[#211a16] font-['Bricolage_Grotesque'] font-black text-xs shadow-[3px_3px_0px_#211a16] transform ${activeProfile.badgeRotate} transition-transform`}
+                  className={`absolute bottom-6 right-6 z-30 px-3 py-1.5 rounded-full bg-[#F4A62A] text-[#1A1410] font-['Bricolage_Grotesque'] font-black text-xs shadow-[3px_3px_0px_#1A1410] transform ${activeProfile.badgeRotate} transition-transform`}
                 >
                   {activeProfile.tag}
                 </div>
@@ -307,57 +307,57 @@ export default function AdminFestivalTab() {
               </div>
 
               {/* Mini Mock Navbar */}
-              <div className="px-4 py-2.5 border-b border-[#ede0d9] flex items-center justify-between bg-white">
+              <div className="px-4 py-2.5 border-b border-[#ede0d9] flex items-center justify-between bg-[#F6F2E9]">
                 <div className="flex items-center gap-1.5">
                   <img src="/brand/k-symbol-mango.png" alt="Hatke" className="w-5 h-5 object-contain" />
                   <img src="/brand/wordmark-leaf.png" alt="Hatke" className="h-4 w-auto object-contain" />
                 </div>
                 <div className="flex items-center gap-2 text-xs">
                   <span className="font-['Baloo_Chettan_2'] text-[#1f5c3a] font-bold">മലയാളം</span>
-                  <span className="bg-[#feae32] px-2 py-0.5 rounded-full font-bold text-[10px]">
+                  <span className="bg-[#F4A62A] px-2 py-0.5 rounded-full font-bold text-[10px]">
                     Potli (0)
                   </span>
                 </div>
               </div>
 
               {/* Mini Mock Hero Section */}
-              <div className="p-5 text-center bg-[#fff8f5] border-b border-[#ede0d9]">
-                <span className="text-[10px] font-['Bricolage_Grotesque'] font-extrabold px-2 py-0.5 rounded-full bg-[#1f5c3a] text-white uppercase tracking-wider inline-block mb-2">
+              <div className="p-5 text-center bg-[#F6F2E9] border-b border-[#ede0d9]">
+                <span className="text-[10px] font-['Bricolage_Grotesque'] font-extrabold px-2 py-0.5 rounded-full bg-[#1f5c3a] text-[#F6F2E9] uppercase tracking-wider inline-block mb-2">
                   {activeProfile.heroTag}
                 </span>
-                <h4 className="font-['Bricolage_Grotesque'] text-lg font-extrabold text-[#211a16] leading-tight">
+                <h4 className="font-['Bricolage_Grotesque'] text-lg font-extrabold text-[#1A1410] leading-tight">
                   {activeProfile.heroHeading}
                 </h4>
-                <p className="text-[11px] text-[#707971] mt-1 font-['DM_Sans']">
+                <p className="text-[11px] text-[#1A1410]/70 mt-1 font-['DM_Sans']">
                   Thoda sale, poora hatke! Kerala's favourite everyday bazaar.
                 </p>
                 <div className="mt-3 flex items-center justify-center gap-2">
-                  <button className="px-3.5 py-1.5 rounded-full bg-[#1f5c3a] text-white text-[11px] font-bold shadow-[2px_2px_0px_#211a16]">
+                  <button className="px-3.5 py-1.5 rounded-full bg-[#1f5c3a] text-[#F6F2E9] text-[11px] font-bold shadow-[2px_2px_0px_#1A1410]">
                     Shop Vishu Deals
                   </button>
-                  <button className="px-3 py-1.5 rounded-full bg-white border border-[#211a16] text-[#211a16] text-[11px] font-bold">
+                  <button className="px-3 py-1.5 rounded-full bg-[#F6F2E9] border border-[#1A1410] text-[#1A1410] text-[11px] font-bold">
                     9 Craft Stamps
                   </button>
                 </div>
               </div>
 
               {/* Sample Product Cards Row */}
-              <div className="p-4 grid grid-cols-2 gap-2.5 bg-white">
-                <div className="p-2.5 rounded-xl border border-[#ede0d9] bg-[#fff8f5]">
-                  <div className="w-full h-16 bg-[#ede0d9] rounded-lg mb-2 flex items-center justify-center text-[#707971] text-xs">
+              <div className="p-4 grid grid-cols-2 gap-2.5 bg-[#F6F2E9]">
+                <div className="p-2.5 rounded-xl border border-[#ede0d9] bg-[#F6F2E9]">
+                  <div className="w-full h-16 bg-[#ede0d9] rounded-lg mb-2 flex items-center justify-center text-[#1A1410]/70 text-xs">
                     🍳 Cookware
                   </div>
-                  <span className="text-xs font-bold text-[#211a16] block line-clamp-1">
+                  <span className="text-xs font-bold text-[#1A1410] block line-clamp-1">
                     Brass Puttu Maker
                   </span>
                   <span className="text-xs font-extrabold text-[#1f5c3a]">₹999</span>
                 </div>
 
-                <div className="p-2.5 rounded-xl border border-[#ede0d9] bg-[#fff8f5]">
-                  <div className="w-full h-16 bg-[#ede0d9] rounded-lg mb-2 flex items-center justify-center text-[#707971] text-xs">
+                <div className="p-2.5 rounded-xl border border-[#ede0d9] bg-[#F6F2E9]">
+                  <div className="w-full h-16 bg-[#ede0d9] rounded-lg mb-2 flex items-center justify-center text-[#1A1410]/70 text-xs">
                     ⚡ Tech Gizmo
                   </div>
-                  <span className="text-xs font-bold text-[#211a16] block line-clamp-1">
+                  <span className="text-xs font-bold text-[#1A1410] block line-clamp-1">
                     Retro Mos-Racket
                   </span>
                   <span className="text-xs font-extrabold text-[#1f5c3a]">₹499</span>

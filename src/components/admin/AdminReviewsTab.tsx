@@ -56,7 +56,7 @@ export default function AdminReviewsTab() {
   return (
     <div className="space-y-6">
       {/* Top Sentiment & Overall Rating Summary */}
-      <div className="p-6 rounded-3xl bg-white border border-[#ede0d9] shadow-xs">
+      <div className="p-6 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           {/* Rating big score (4 cols) */}
           <div className="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-left border-b lg:border-b-0 lg:border-r border-[#ede0d9] pb-4 lg:pb-0 lg:pr-6">
@@ -64,13 +64,13 @@ export default function AdminReviewsTab() {
               STOREWIDE REPUTATION SCORE
             </span>
             <div className="flex items-baseline gap-2">
-              <span className="text-5xl font-['Bricolage_Grotesque'] font-extrabold text-[#211a16]">
+              <span className="text-5xl font-['Bricolage_Grotesque'] font-extrabold text-[#1A1410]">
                 4.9
               </span>
-              <span className="text-lg text-[#707971] font-bold">/ 5.0</span>
+              <span className="text-lg text-[#1A1410]/70 font-bold">/ 5.0</span>
             </div>
 
-            <div className="flex items-center gap-1 my-2 text-[#feae32]">
+            <div className="flex items-center gap-1 my-2 text-[#F4A62A]">
               {[...Array(5)].map((_, i) => (
                 <span key={i} className="material-symbols-outlined text-[20px] fill-current">
                   star
@@ -78,8 +78,8 @@ export default function AdminReviewsTab() {
               ))}
             </div>
 
-            <p className="text-xs text-[#707971] font-['DM_Sans']">
-              Based on <strong className="text-[#211a16]">4,820</strong> verified Kerala buyer reviews
+            <p className="text-xs text-[#1A1410]/70 font-['DM_Sans']">
+              Based on <strong className="text-[#1A1410]">4,820</strong> verified Kerala buyer reviews
             </p>
           </div>
 
@@ -93,22 +93,22 @@ export default function AdminReviewsTab() {
               { star: '1★', pct: 0.5, count: '25' },
             ].map((row, idx) => (
               <div key={idx} className="flex items-center gap-2">
-                <span className="w-6 font-bold text-[#211a16] text-right">{row.star}</span>
-                <div className="flex-1 h-2 bg-[#f9ebe4] rounded-full overflow-hidden">
+                <span className="w-6 font-bold text-[#1A1410] text-right">{row.star}</span>
+                <div className="flex-1 h-2 bg-[#F6F2E9] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-[#feae32] rounded-full"
+                    className="h-full bg-[#F4A62A] rounded-full"
                     style={{ width: `${row.pct}%` }}
                   />
                 </div>
-                <span className="w-10 text-[10px] text-[#707971] text-right">{row.pct}%</span>
+                <span className="w-10 text-[10px] text-[#1A1410]/70 text-right">{row.pct}%</span>
               </div>
             ))}
           </div>
 
           {/* Sentiment Telemetry & AI Auto-Moderator (4 cols) */}
-          <div className="lg:col-span-4 p-4 rounded-2xl bg-[#fff8f5] border border-[#ede0d9] flex flex-col justify-between">
+          <div className="lg:col-span-4 p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] flex flex-col justify-between">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-['Bricolage_Grotesque'] font-bold text-[#211a16] uppercase tracking-wider flex items-center gap-1.5">
+              <span className="text-xs font-['Bricolage_Grotesque'] font-bold text-[#1A1410] uppercase tracking-wider flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 Live Sentiment
               </span>
@@ -117,7 +117,7 @@ export default function AdminReviewsTab() {
               </span>
             </div>
 
-            <p className="text-xs text-[#707971] font-['DM_Sans'] mb-3">
+            <p className="text-xs text-[#1A1410]/70 font-['DM_Sans'] mb-3">
               Response SLA: <strong className="text-[#1f5c3a]">98.4%</strong> • Malayalam sentiment model active
             </p>
 
@@ -125,8 +125,8 @@ export default function AdminReviewsTab() {
               onClick={() => setAutoModOn(!autoModOn)}
               className={`w-full py-2 rounded-xl text-xs font-['DM_Sans'] font-bold transition-all flex items-center justify-center gap-1.5 ${
                 autoModOn
-                  ? 'bg-[#1f5c3a] text-white shadow-xs'
-                  : 'bg-white border border-[#c0c9bf] text-[#211a16]'
+                  ? 'bg-[#1f5c3a] text-[#F6F2E9] shadow-xs'
+                  : 'bg-[#F6F2E9] border border-[#c0c9bf] text-[#1A1410]'
               }`}
             >
               <span className="material-symbols-outlined text-[16px]">psychology</span>
@@ -138,17 +138,17 @@ export default function AdminReviewsTab() {
 
       {/* Flagged Spam Review Warning Box */}
       {!spamDismissed && (
-        <div className="p-4 rounded-2xl bg-[#ffdad6] border border-[#ba1a1a]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-4 rounded-2xl bg-[#ffdad6] border border-[#B03A1E]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-[#ba1a1a] text-white flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-full bg-[#B03A1E] text-[#F6F2E9] flex items-center justify-center shrink-0">
               <span className="material-symbols-outlined text-[20px]">security</span>
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-['Bricolage_Grotesque'] font-bold text-[#ba1a1a] uppercase">
+                <span className="text-xs font-['Bricolage_Grotesque'] font-bold text-[#B03A1E] uppercase">
                   Flagged Suspicious Activity
                 </span>
-                <span className="text-[10px] bg-white text-[#ba1a1a] px-2 py-0.2 rounded font-bold">
+                <span className="text-[10px] bg-[#F6F2E9] text-[#B03A1E] px-2 py-0.2 rounded font-bold">
                   Security Score: 0.02
                 </span>
               </div>
@@ -161,7 +161,7 @@ export default function AdminReviewsTab() {
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setSpamDismissed(true)}
-              className="px-3 py-1.5 rounded-full bg-white text-xs font-bold text-[#404942] hover:bg-[#ede0d9]"
+              className="px-3 py-1.5 rounded-full bg-[#F6F2E9] text-xs font-bold text-[#404942] hover:bg-[#ede0d9]"
             >
               Ignore
             </button>
@@ -170,7 +170,7 @@ export default function AdminReviewsTab() {
                 alert('Spambot review removed and IP blocked on firewall.');
                 setSpamDismissed(true);
               }}
-              className="px-4 py-1.5 rounded-full bg-[#ba1a1a] text-white text-xs font-['Bricolage_Grotesque'] font-bold shadow-xs hover:bg-[#93000a] flex items-center gap-1"
+              className="px-4 py-1.5 rounded-full bg-[#B03A1E] text-[#F6F2E9] text-xs font-['Bricolage_Grotesque'] font-bold shadow-xs hover:bg-[#93000a] flex items-center gap-1"
             >
               <span className="material-symbols-outlined text-[14px]">delete_forever</span>
               <span>Confirm Delete & Block IP</span>
@@ -182,10 +182,10 @@ export default function AdminReviewsTab() {
       {/* Verified Kerala Customer Reviews Grid */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#211a16]">
+          <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#1A1410]">
             Recent Customer Feedback
           </h3>
-          <span className="text-xs text-[#707971] font-['DM_Sans']">
+          <span className="text-xs text-[#1A1410]/70 font-['DM_Sans']">
             Showing 4 of 4,820 Verified Reviews
           </span>
         </div>
@@ -194,21 +194,21 @@ export default function AdminReviewsTab() {
           {reviews.map((r) => (
             <div
               key={r.id}
-              className="p-5 rounded-3xl bg-white border border-[#ede0d9] shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
+              className="p-5 rounded-3xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
             >
               <div>
                 <div className="flex items-start justify-between mb-2">
                   <div>
-                    <h4 className="font-['DM_Sans'] font-bold text-sm text-[#211a16] flex items-center gap-1.5">
+                    <h4 className="font-['DM_Sans'] font-bold text-sm text-[#1A1410] flex items-center gap-1.5">
                       {r.author}
                       <span className="material-symbols-outlined text-[16px] text-[#1f5c3a]" title="Verified Buyer">
                         verified
                       </span>
                     </h4>
-                    <p className="text-xs text-[#707971]">{r.city} • {r.date}</p>
+                    <p className="text-xs text-[#1A1410]/70">{r.city} • {r.date}</p>
                   </div>
 
-                  <div className="flex items-center text-[#feae32]">
+                  <div className="flex items-center text-[#F4A62A]">
                     {[...Array(r.rating)].map((_, i) => (
                       <span key={i} className="material-symbols-outlined text-[16px] fill-current">
                         star
@@ -217,12 +217,12 @@ export default function AdminReviewsTab() {
                   </div>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-[#fff8f5] border border-[#ede0d9] text-xs text-[#1f5c3a] font-bold mb-3 flex items-center gap-1.5">
+                <div className="p-2.5 rounded-xl bg-[#F6F2E9] border border-[#ede0d9] text-xs text-[#1f5c3a] font-bold mb-3 flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-[16px]">shopping_bag</span>
                   <span>{r.product}</span>
                 </div>
 
-                <p className="font-['Baloo_Chettan_2'] text-sm text-[#211a16] leading-relaxed">
+                <p className="font-['Baloo_Chettan_2'] text-sm text-[#1A1410] leading-relaxed">
                   "{r.reviewMl}"
                 </p>
               </div>

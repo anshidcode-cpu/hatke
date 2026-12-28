@@ -125,14 +125,14 @@ export default function Interactive3DShowcase({
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1F5C3A] text-white text-xs font-black uppercase tracking-wider mb-3 border-2 border-[#111827] shadow-[2px_2px_0px_#111827]">
-            <Sparkles className="w-3.5 h-3.5 text-[#FACC15]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1F5C3A] text-[#F6F2E9] text-xs font-black uppercase tracking-wider mb-3 border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410]">
+            <Sparkles className="w-3.5 h-3.5 text-[#F4A62A]" />
             <span>{lang === 'ml' ? '3D കാർഖാന അനുഭവം' : '3D INTERACTIVE WORKSHOP'}</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-[#111827] font-hatke-title">
+          <h2 className="text-3xl sm:text-5xl font-black text-[#1A1410] font-hatke-title">
             {lang === 'ml' ? '360° തിരിച്ചു പരിശോധിക്കാം' : 'Rotate. Inspect. Experience.'}
           </h2>
-          <p className="text-sm text-[#111827]/80 mt-1 max-w-xl font-medium">
+          <p className="text-sm text-[#1A1410]/80 mt-1 max-w-xl font-medium">
             {lang === 'ml'
               ? 'ഉൽപ്പന്നങ്ങൾ 360 ഡിഗ്രിയിൽ കറക്കി ഗുണനിലവാരവും സവിശേഷതകളും പരിശോധിക്കുക.'
               : 'Interact with our clever finds before you buy. 360° spin with craft detail hotspots.'}
@@ -148,10 +148,10 @@ export default function Interactive3DShowcase({
                 setSelectedProduct(p);
                 setRotationAngle(45);
               }}
-              className={`px-3.5 py-2 rounded-full text-xs font-black whitespace-nowrap border-2 border-[#111827] transition-all cursor-pointer ${
+              className={`px-3.5 py-2 rounded-full text-xs font-black whitespace-nowrap border-2 border-[#1A1410] transition-all cursor-pointer ${
                 selectedProduct.id === p.id
-                  ? 'bg-[#FACC15] text-[#111827] shadow-[2.5px_2.5px_0px_#111827]'
-                  : 'bg-[#FFFFFF] text-[#111827] shadow-[1.5px_1.5px_0px_#111827] hover:bg-[#FAF9F6]'
+                  ? 'bg-[#F4A62A] text-[#1A1410] shadow-[2.5px_2.5px_0px_#1A1410]'
+                  : 'bg-[#F6F2E9] text-[#1A1410] shadow-[1.5px_1.5px_0px_#1A1410] hover:bg-[#F6F2E9]'
               }`}
             >
               {lang === 'ml' && p.nameMl ? p.nameMl : p.name}
@@ -170,10 +170,10 @@ export default function Interactive3DShowcase({
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
-            className="relative h-[380px] sm:h-[460px] rounded-3xl bg-[#FFFFFF] border-3 border-[#111827] shadow-[6px_6px_0px_#111827] p-8 flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing select-none"
+            className="relative h-[380px] sm:h-[460px] rounded-3xl bg-[#F6F2E9] border-3 border-[#1A1410] shadow-[6px_6px_0px_#1A1410] p-8 flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing select-none"
           >
             {/* Ambient Radial Glow */}
-            <div className="absolute inset-0 bg-[radial-gradient(#FACC15_1px,transparent_1px)] [background-size:16px_16px] opacity-15 pointer-events-none" />
+            <div className="absolute inset-0 bg-[radial-gradient(#F4A62A_1px,transparent_1px)] [background-size:16px_16px] opacity-15 pointer-events-none" />
 
             {/* Rotating Product Container */}
             <div
@@ -189,7 +189,7 @@ export default function Interactive3DShowcase({
                 className="max-w-full max-h-full object-contain filter drop-shadow-[0_15px_20px_rgba(17,24,39,0.18)] pointer-events-none"
               />
 
-              {/* Hotspots in Yellow #FACC15 with Black border */}
+              {/* Hotspots in Yellow #F4A62A with Black border */}
               {hotspots.map((hs) => (
                 <button
                   key={hs.id}
@@ -197,10 +197,10 @@ export default function Interactive3DShowcase({
                     e.stopPropagation();
                     setActiveHotspot(hs.id);
                   }}
-                  className={`absolute w-7 h-7 rounded-full border-2 border-[#111827] flex items-center justify-center text-xs font-black transition-all cursor-pointer ${
+                  className={`absolute w-7 h-7 rounded-full border-2 border-[#1A1410] flex items-center justify-center text-xs font-black transition-all cursor-pointer ${
                     activeHotspot === hs.id
-                      ? 'bg-[#1F5C3A] text-white scale-125 shadow-[2px_2px_0px_#111827]'
-                      : 'bg-[#FACC15] text-[#111827] hover:scale-110 shadow-xs'
+                      ? 'bg-[#1F5C3A] text-[#F6F2E9] scale-125 shadow-[2px_2px_0px_#1A1410]'
+                      : 'bg-[#F4A62A] text-[#1A1410] hover:scale-110 shadow-xs'
                   }`}
                   style={{ top: hs.y, left: hs.x }}
                   title={`Inspect Feature ${hs.id + 1}`}
@@ -211,7 +211,7 @@ export default function Interactive3DShowcase({
             </div>
 
             {/* Turntable Degree Counter */}
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-bold text-[#111827] px-3.5 py-1.5 rounded-full bg-[#FAF9F6] border-2 border-[#111827]">
+            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-bold text-[#1A1410] px-3.5 py-1.5 rounded-full bg-[#F6F2E9] border-2 border-[#1A1410]">
               <span className="flex items-center gap-1">
                 <RotateCw className="w-3.5 h-3.5 text-[#1F5C3A] animate-spin-slow" />
                 <span>{rotationAngle}°</span>
@@ -226,7 +226,7 @@ export default function Interactive3DShowcase({
           <div className="flex items-center justify-center gap-2 mt-4 flex-wrap">
             <button
               onClick={() => rotateBy(-45)}
-              className="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#FACC15] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-xs font-bold flex items-center gap-1 active:translate-y-[1px] cursor-pointer"
+              className="px-3.5 py-1.5 rounded-full bg-[#F6F2E9] hover:bg-[#F4A62A] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] text-xs font-bold flex items-center gap-1 active:translate-y-[1px] cursor-pointer"
               title="Rotate Left 45°"
             >
               <RotateCcw className="w-3.5 h-3.5 text-[#1F5C3A]" />
@@ -235,8 +235,8 @@ export default function Interactive3DShowcase({
 
             <button
               onClick={() => setIsAutoSpinning(!isAutoSpinning)}
-              className={`px-3.5 py-1.5 rounded-full border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-xs font-bold flex items-center gap-1 active:translate-y-[1px] cursor-pointer ${
-                isAutoSpinning ? 'bg-[#1F5C3A] text-white' : 'bg-[#FFFFFF] text-[#111827] hover:bg-[#FACC15]'
+              className={`px-3.5 py-1.5 rounded-full border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] text-xs font-bold flex items-center gap-1 active:translate-y-[1px] cursor-pointer ${
+                isAutoSpinning ? 'bg-[#1F5C3A] text-[#F6F2E9]' : 'bg-[#F6F2E9] text-[#1A1410] hover:bg-[#F4A62A]'
               }`}
               title="Auto-Rotate"
             >
@@ -246,7 +246,7 @@ export default function Interactive3DShowcase({
 
             <button
               onClick={() => rotateBy(45)}
-              className="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#FACC15] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-xs font-bold flex items-center gap-1 active:translate-y-[1px] cursor-pointer"
+              className="px-3.5 py-1.5 rounded-full bg-[#F6F2E9] hover:bg-[#F4A62A] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] text-xs font-bold flex items-center gap-1 active:translate-y-[1px] cursor-pointer"
               title="Rotate Right 45°"
             >
               <span>+45°</span>
@@ -258,7 +258,7 @@ export default function Interactive3DShowcase({
                 setIsAutoSpinning(false);
                 setRotationAngle(0);
               }}
-              className="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#FACC15] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-xs font-bold flex items-center gap-1 active:translate-y-[1px] cursor-pointer"
+              className="px-3.5 py-1.5 rounded-full bg-[#F6F2E9] hover:bg-[#F4A62A] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] text-xs font-bold flex items-center gap-1 active:translate-y-[1px] cursor-pointer"
               title="Reset Angle to Front"
             >
               <span>Reset (0°)</span>
@@ -268,19 +268,19 @@ export default function Interactive3DShowcase({
 
         {/* Right: Craftsmanship Hotspot Inspector Card */}
         <div className="lg:col-span-3">
-          <div className="p-6 rounded-3xl bg-[#FFFFFF] border-2 border-[#111827] shadow-[4px_4px_0px_#111827]">
+          <div className="p-6 rounded-3xl bg-[#F6F2E9] border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410]">
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-6 h-6 rounded-full bg-[#1F5C3A] text-white text-xs font-black flex items-center justify-center border border-[#111827]">
+              <span className="w-6 h-6 rounded-full bg-[#1F5C3A] text-[#F6F2E9] text-xs font-black flex items-center justify-center border border-[#1A1410]">
                 {(activeHotspot ?? 0) + 1}
               </span>
-              <h4 className="text-base font-black text-[#111827] font-hatke-title">
+              <h4 className="text-base font-black text-[#1A1410] font-hatke-title">
                 {lang === 'ml'
                   ? hotspots[activeHotspot ?? 0]?.titleMl
                   : hotspots[activeHotspot ?? 0]?.title}
               </h4>
             </div>
 
-            <p className="text-xs text-[#111827]/80 leading-relaxed font-medium mb-6">
+            <p className="text-xs text-[#1A1410]/80 leading-relaxed font-medium mb-6">
               {lang === 'ml'
                 ? hotspots[activeHotspot ?? 0]?.descMl
                 : hotspots[activeHotspot ?? 0]?.desc}
@@ -290,10 +290,10 @@ export default function Interactive3DShowcase({
               {/* Add to Potli Button in Haldi Yellow */}
               <button
                 onClick={handleAddToCart}
-                className={`w-full py-3 rounded-full font-black text-xs border-2 border-[#111827] transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                className={`w-full py-3 rounded-full font-black text-xs border-2 border-[#1A1410] transition-all flex items-center justify-center gap-2 cursor-pointer ${
                   isAdded
-                    ? 'bg-[#1F5C3A] text-white shadow-[1px_1px_0px_#111827]'
-                    : 'bg-[#FACC15] text-[#111827] shadow-[3px_3px_0px_#111827] hover:bg-[#EAB308] active:translate-y-[1px]'
+                    ? 'bg-[#1F5C3A] text-[#F6F2E9] shadow-[1px_1px_0px_#1A1410]'
+                    : 'bg-[#F4A62A] text-[#1A1410] shadow-[3px_3px_0px_#1A1410] hover:bg-[#F4A62A] active:translate-y-[1px]'
                 }`}
               >
                 {isAdded ? (
@@ -316,9 +316,9 @@ export default function Interactive3DShowcase({
               {onInstantBuy && (
                 <button
                   onClick={() => onInstantBuy(selectedProduct)}
-                  className="w-full py-2.5 rounded-full font-black text-xs border-2 border-[#111827] bg-[#1F5C3A] text-white shadow-[2px_2px_0px_#111827] hover:bg-[#14462B] active:translate-y-[1px] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2.5 rounded-full font-black text-xs border-2 border-[#1A1410] bg-[#1F5C3A] text-[#F6F2E9] shadow-[2px_2px_0px_#1A1410] hover:bg-[#14462B] active:translate-y-[1px] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <ArrowRight className="w-3.5 h-3.5 text-[#FACC15]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#F4A62A]" />
                   <span>{lang === 'ml' ? 'തൽക്ഷണം ഓർഡർ ചെയ്യുക' : 'Instant Checkout'}</span>
                 </button>
               )}
@@ -326,7 +326,7 @@ export default function Interactive3DShowcase({
               {onSelectProduct && (
                 <button
                   onClick={() => onSelectProduct(selectedProduct)}
-                  className="w-full py-2 rounded-full font-bold text-xs border border-[#111827] bg-[#FAF9F6] hover:bg-[#FACC15] text-[#111827] flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2 rounded-full font-bold text-xs border border-[#1A1410] bg-[#F6F2E9] hover:bg-[#F4A62A] text-[#1A1410] flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
                   <span>{lang === 'ml' ? 'പൂർണ്ണ വിവരങ്ങൾ കാണുക' : 'Full Specifications'}</span>

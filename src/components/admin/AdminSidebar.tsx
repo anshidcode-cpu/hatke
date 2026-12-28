@@ -57,14 +57,14 @@ export default function AdminSidebar({
       label: 'Add Products',
       Icon: Package,
       badge: lowStockCount > 0 ? `${lowStockCount} Alert` : undefined,
-      badgeColor: 'bg-[#feae32] text-[#211a16]',
+      badgeColor: 'bg-[#F4A62A] text-[#1A1410]',
     },
     {
       id: 'orders',
       label: 'Orders',
       Icon: Truck,
       badge: pendingOrdersCount > 0 ? `${pendingOrdersCount} Rush` : undefined,
-      badgeColor: 'bg-[#a2004e] text-white',
+      badgeColor: 'bg-[#a2004e] text-[#F6F2E9]',
     },
     {
       id: 'marketing',
@@ -83,7 +83,7 @@ export default function AdminSidebar({
       label: 'Customer Reviews',
       Icon: Star,
       badge: '4.9★',
-      badgeColor: 'bg-[#feae32] text-[#211a16]',
+      badgeColor: 'bg-[#F4A62A] text-[#1A1410]',
     },
     {
       id: 'finance',
@@ -97,14 +97,14 @@ export default function AdminSidebar({
       {/* Mobile Backdrop */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 lg:hidden transition-opacity"
+          className="fixed inset-0 bg-[#1A1410]/60 backdrop-blur-xs z-40 lg:hidden transition-opacity"
           onClick={onCloseMobile}
         />
       )}
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 w-72 bg-[#1f5c3a] text-[#fff8f5] z-50 flex flex-col justify-between p-5 border-r border-[#94d2a7]/20 shadow-2xl transition-transform duration-300 ease-in-out lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 w-72 bg-[#1f5c3a] text-[#F6F2E9] z-50 flex flex-col justify-between p-5 border-r border-[#94d2a7]/20 shadow-2xl transition-transform duration-300 ease-in-out lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -139,7 +139,7 @@ export default function AdminSidebar({
             {/* Mobile close button */}
             <button
               onClick={onCloseMobile}
-              className="lg:hidden p-1.5 rounded-xl hover:bg-[#94d2a7]/20 text-[#fff8f5]"
+              className="lg:hidden p-1.5 rounded-xl hover:bg-[#94d2a7]/20 text-[#F6F2E9]"
               aria-label="Close Navigation"
             >
               <X className="w-5 h-5" />
@@ -160,14 +160,14 @@ export default function AdminSidebar({
                   }}
                   className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-left transition-all group cursor-pointer ${
                     isActive
-                      ? 'bg-[#004425] text-[#feae32] font-bold shadow-[2px_2px_0px_#111827] translate-x-1'
-                      : 'text-[#fff8f5]/85 hover:bg-[#94d2a7]/15 hover:text-[#fff8f5]'
+                      ? 'bg-[#004425] text-[#F4A62A] font-bold shadow-[2px_2px_0px_#1A1410] translate-x-1'
+                      : 'text-[#F6F2E9]/85 hover:bg-[#94d2a7]/15 hover:text-[#F6F2E9]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <IconComp
                       className={`w-5 h-5 transition-transform group-hover:scale-110 shrink-0 ${
-                        isActive ? 'text-[#feae32]' : 'text-[#94d2a7]'
+                        isActive ? 'text-[#F4A62A]' : 'text-[#94d2a7]'
                       }`}
                     />
                     <div>
@@ -180,7 +180,7 @@ export default function AdminSidebar({
                   {item.badge && (
                     <span
                       className={`text-[10px] font-['Bricolage_Grotesque'] font-bold px-2 py-0.5 rounded-full shadow-xs shrink-0 ${
-                        item.badgeColor || 'bg-[#feae32] text-[#211a16]'
+                        item.badgeColor || 'bg-[#F4A62A] text-[#1A1410]'
                       }`}
                     >
                       {item.badge}
@@ -196,26 +196,26 @@ export default function AdminSidebar({
         <div className="flex flex-col gap-3 pt-4 border-t border-[#94d2a7]/20">
           <div className="bg-[#004425] p-3.5 rounded-2xl border border-[#94d2a7]/20 relative overflow-hidden">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[11px] font-['Bricolage_Grotesque'] font-bold text-[#feae32] uppercase tracking-wider flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#feae32] animate-pulse" />
+              <span className="text-[11px] font-['Bricolage_Grotesque'] font-bold text-[#F4A62A] uppercase tracking-wider flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#F4A62A] animate-pulse" />
                 Vishu Kaineettam Sale
               </span>
               <span className="text-[10px] font-bold bg-[#94d2a7]/20 text-[#94d2a7] px-1.5 py-0.5 rounded">
                 87% Target
               </span>
             </div>
-            <p className="text-[11px] text-[#fff8f5]/80 font-['DM_Sans'] mb-2.5">
+            <p className="text-[11px] text-[#F6F2E9]/80 font-['DM_Sans'] mb-2.5">
               Live Kerala campaign active. WhatsApp order pings at 94.6% deliverability.
             </p>
             <div className="w-full h-1.5 bg-[#1f5c3a] rounded-full overflow-hidden mb-2.5">
-              <div className="h-full bg-[#feae32] rounded-full" style={{ width: '87%' }} />
+              <div className="h-full bg-[#F4A62A] rounded-full" style={{ width: '87%' }} />
             </div>
             <button
               onClick={() => {
                 onSelectTab('festival');
                 onCloseMobile();
               }}
-              className="w-full py-1.5 text-xs font-['DM_Sans'] font-bold bg-[#feae32] text-[#211a16] rounded-xl hover:bg-[#e59d28] transition-colors flex items-center justify-center gap-1.5 shadow-[1px_1px_0px_#211a16] cursor-pointer"
+              className="w-full py-1.5 text-xs font-['DM_Sans'] font-bold bg-[#F4A62A] text-[#1A1410] rounded-xl hover:bg-[#e59d28] transition-colors flex items-center justify-center gap-1.5 shadow-[1px_1px_0px_#1A1410] cursor-pointer"
             >
               <PartyPopper className="w-3.5 h-3.5" />
               <span>Manage Campaign</span>
@@ -230,7 +230,7 @@ export default function AdminSidebar({
             <Link
               href="/"
               target="_blank"
-              className="hover:text-[#feae32] flex items-center gap-1 underline text-[11px]"
+              className="hover:text-[#F4A62A] flex items-center gap-1 underline text-[11px]"
             >
               <span>Live Site</span>
               <ExternalLink className="w-3 h-3" />

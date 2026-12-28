@@ -156,7 +156,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
     <header
       ref={headerRef}
       id="main-top-navbar"
-      className="fixed top-0 left-0 right-0 z-50 w-full bg-[#FFFFFF] border-b-2 border-[#111827]/15 shadow-xs select-none transition-[opacity,transform] duration-200 pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-50 w-full bg-[#F6F2E9] border-b-2 border-[#1A1410]/15 shadow-xs select-none transition-[opacity,transform] duration-200 pointer-events-none"
       style={{
         opacity: initialVisible ? 1 : 0,
         pointerEvents: initialVisible ? 'auto' : 'none',
@@ -198,20 +198,20 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
         >
           <form
             onSubmit={handleSearchSubmit}
-            className="relative flex items-center bg-[#FFFFFF] border-2 border-[#111827] rounded-full shadow-[2.5px_2.5px_0px_#111827] px-3.5 py-1.5 focus-within:shadow-[3.5px_3.5px_0px_#111827] transition-all"
+            className="relative flex items-center bg-[#F6F2E9] border-2 border-[#1A1410] rounded-full shadow-[2.5px_2.5px_0px_#1A1410] px-3.5 py-1.5 focus-within:shadow-[3.5px_3.5px_0px_#1A1410] transition-all"
           >
             <Search className="w-4 h-4 text-[#1F5C3A] mr-2 shrink-0" />
             <input
               type="text"
               placeholder={
                 lang === 'ml'
-                  ? 'ഉൽപ്പന്നങ്ങൾ, സുഗന്ധവ്യഞ്ജനങ്ങൾ, കരകൗശലം തിരയുക...'
-                  : 'Search spices, craft stamps, terracotta, brass...'
+                  ? 'മസാല ഡബ്ബ, ചായ ഫ്ലാസ്ക്, ഓട്ടു വിളക്ക് തിരയുക...'
+                  : 'Search masala dabba, chai flask, brass diya...'
               }
               value={searchValue}
               onChange={handleSearchChange}
               onFocus={() => setIsSearchFocused(true)}
-              className="bg-transparent border-none text-xs sm:text-sm text-[#111827] font-bold focus:outline-none w-full placeholder:text-[#111827]/45 placeholder:font-medium"
+              className="bg-transparent border-none text-xs sm:text-sm text-[#1A1410] font-bold focus:outline-none w-full placeholder:text-[#1A1410]/45 placeholder:font-medium"
             />
             {searchValue && (
               <button
@@ -220,7 +220,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
                   setSearchValue('');
                   onSearch('');
                 }}
-                className="text-[#111827]/50 hover:text-[#111827] p-1 cursor-pointer mr-1"
+                className="text-[#1A1410]/50 hover:text-[#1A1410] p-1 cursor-pointer mr-1"
                 title="Clear search"
               >
                 <X className="w-3.5 h-3.5" />
@@ -228,7 +228,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
             )}
             <button
               type="submit"
-              className="px-3 py-1 rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#111827] text-xs font-black shadow-[1px_1px_0px_#111827] shrink-0 active:translate-x-[0.5px] active:translate-y-[0.5px] cursor-pointer"
+              className="px-3 py-1 rounded-full bg-[#F4A62A] hover:bg-[#F4A62A] text-[#1A1410] border border-[#1A1410] text-xs font-black shadow-[1px_1px_0px_#1A1410] shrink-0 active:translate-x-[0.5px] active:translate-y-[0.5px] cursor-pointer"
             >
               {lang === 'ml' ? 'തിരയുക' : 'Search'}
             </button>
@@ -236,8 +236,8 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
 
           {/* Real-time Search Results Dropdown */}
           {isSearchFocused && searchValue.trim().length > 0 && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-[#FFFFFF] border-2 border-[#111827] rounded-2xl shadow-[6px_6px_0px_#111827] p-3 z-50 max-h-96 overflow-y-auto animate-fadeIn font-hatke-body">
-              <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#111827]/15 text-[11px] font-black text-[#111827]/60 font-mono">
+            <div className="absolute top-full left-0 right-0 mt-2 bg-[#F6F2E9] border-2 border-[#1A1410] rounded-2xl shadow-[6px_6px_0px_#1A1410] p-3 z-50 max-h-96 overflow-y-auto animate-fadeIn font-hatke-body">
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#1A1410]/15 text-[11px] font-black text-[#1A1410]/60 font-mono">
                 <span>
                   {lang === 'ml' ? 'തിരഞ്ഞ ഫലങ്ങൾ' : 'SEARCH RESULTS'} (
                   {matchedProducts.length})
@@ -248,13 +248,13 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
               </div>
 
               {matchedProducts.length === 0 ? (
-                <div className="py-6 text-center text-[#111827]/70">
+                <div className="py-6 text-center text-[#1A1410]/70">
                   <p className="text-xs font-bold">
                     {lang === 'ml'
                       ? 'ക്ഷമിക്കണം, ഉൽപ്പന്നങ്ങൾ കണ്ടെത്താനായില്ല'
                       : 'No handcrafted treasures found for this search.'}
                   </p>
-                  <p className="text-[10px] text-[#111827]/50 mt-1">
+                  <p className="text-[10px] text-[#1A1410]/50 mt-1">
                     {lang === 'ml'
                       ? 'മറ്റ് വാക്കുകൾ ഉപയോഗിച്ച് ശ്രമിക്കുക (ഉദാ: Spices, Cookware, Brass)'
                       : 'Try keywords like Spices, Terracotta, Brass, or Channapatna'}
@@ -266,9 +266,9 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
                     <div
                       key={prod.id}
                       onClick={() => handleSelectSearchedProduct(prod)}
-                      className="p-2 rounded-xl hover:bg-[#FACC15]/20 border border-transparent hover:border-[#111827] flex items-center gap-3 cursor-pointer transition-colors"
+                      className="p-2 rounded-xl hover:bg-[#F4A62A]/20 border border-transparent hover:border-[#1A1410] flex items-center gap-3 cursor-pointer transition-colors"
                     >
-                      <div className="w-11 h-11 rounded-lg bg-[#FAF9F6] border border-[#111827] overflow-hidden p-1 shrink-0">
+                      <div className="w-11 h-11 rounded-lg bg-[#F6F2E9] border border-[#1A1410] overflow-hidden p-1 shrink-0">
                         <img
                           src={prod.image}
                           alt={prod.name}
@@ -276,23 +276,23 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
                         />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs font-black text-[#111827] truncate">
+                        <p className="text-xs font-black text-[#1A1410] truncate">
                           {lang === 'ml' && prod.nameMl
                             ? prod.nameMl
                             : prod.name}
                         </p>
-                        <div className="flex items-center gap-2 text-[10px] text-[#111827]/60 font-medium">
+                        <div className="flex items-center gap-2 text-[10px] text-[#1A1410]/60 font-medium">
                           <span className="uppercase font-mono font-bold text-[#1F5C3A]">
                             {prod.category}
                           </span>
                           <span>•</span>
-                          <span className="flex items-center gap-0.5 text-[#EAB308] font-bold">
-                            <Star className="w-2.5 h-2.5 fill-[#EAB308]" />
+                          <span className="flex items-center gap-0.5 text-[#F4A62A] font-bold">
+                            <Star className="w-2.5 h-2.5 fill-[#F4A62A]" />
                             {prod.rating}
                           </span>
                         </div>
                       </div>
-                      <span className="text-xs font-black text-[#111827] font-mono shrink-0">
+                      <span className="text-xs font-black text-[#1A1410] font-mono shrink-0">
                         ₹{prod.price}
                       </span>
                     </div>
@@ -300,7 +300,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
 
                   <button
                     onClick={handleSearchSubmit}
-                    className="w-full mt-2 py-2 rounded-xl bg-[#FAF9F6] hover:bg-[#FACC15]/30 border-2 border-[#111827] text-center text-xs font-black text-[#111827] flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full mt-2 py-2 rounded-xl bg-[#F6F2E9] hover:bg-[#F4A62A]/30 border-2 border-[#1A1410] text-center text-xs font-black text-[#1A1410] flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span>
                       {lang === 'ml'
@@ -320,17 +320,17 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           {/* Account Button (Desktop/Tablet) */}
           <Link
             href="/login"
-            className="hidden md:flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#FACC15]/20 border border-transparent hover:border-[#111827] transition-all cursor-pointer group"
+            className="hidden md:flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#F4A62A]/20 border border-transparent hover:border-[#1A1410] transition-all cursor-pointer group"
             title={lang === 'ml' ? 'അക്കൗണ്ട് / ലോഗിൻ' : 'Account / Sign In'}
           >
-            <div className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-[#111827] shrink-0">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-[#1A1410] shrink-0">
               <User className="w-5 h-5 sm:w-6 sm:h-6 stroke-[1.8]" />
             </div>
             <div className="hidden sm:flex flex-col text-left leading-tight">
-              <span className="text-[10px] text-[#111827]/70 font-semibold font-mono">
+              <span className="text-[10px] text-[#1A1410]/70 font-semibold font-mono">
                 {lang === 'ml' ? 'ഹലോ, സൈൻ ഇൻ' : 'Hello, Sign in'}
               </span>
-              <span className="text-xs font-black text-[#111827] tracking-tight">
+              <span className="text-xs font-black text-[#1A1410] tracking-tight">
                 {lang === 'ml' ? 'അക്കൗണ്ട്' : 'Account'}
               </span>
             </div>
@@ -339,26 +339,26 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           {/* Wishlist Button */}
           <button
             onClick={onOpenWishlist}
-            className="flex items-center gap-1.5 sm:gap-2 px-1.5 sm:px-2.5 py-1.5 rounded-xl hover:bg-[#FACC15]/20 border border-transparent hover:border-[#111827] transition-all cursor-pointer group relative"
+            className="flex items-center gap-1.5 sm:gap-2 px-1.5 sm:px-2.5 py-1.5 rounded-xl hover:bg-[#F4A62A]/20 border border-transparent hover:border-[#1A1410] transition-all cursor-pointer group relative"
             title={lang === 'ml' ? 'സേവ് ചെയ്ത വിഷ് ലിസ്റ്റ്' : 'Saved Wishlist'}
           >
-            <div className="relative w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-[#111827] shrink-0">
+            <div className="relative w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-[#1A1410] shrink-0">
               <Heart
                 className={`w-5 h-5 sm:w-6 sm:h-6 stroke-[1.8] ${
                   wishlist.length > 0 ? 'text-[#1F5C3A] fill-[#1F5C3A]' : ''
                 }`}
               />
               {wishlist.length > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#1F5C3A] text-white text-[9px] font-black flex items-center justify-center border border-[#111827]">
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#1F5C3A] text-[#F6F2E9] text-[9px] font-black flex items-center justify-center border border-[#1A1410]">
                   {wishlist.length}
                 </span>
               )}
             </div>
             <div className="hidden sm:flex flex-col text-left leading-tight">
-              <span className="text-[10px] text-[#111827]/70 font-semibold font-mono">
+              <span className="text-[10px] text-[#1A1410]/70 font-semibold font-mono">
                 {lang === 'ml' ? 'സേവ് ചെയ്തത്' : 'Saved'}
               </span>
-              <span className="text-xs font-black text-[#111827] tracking-tight">
+              <span className="text-xs font-black text-[#1A1410] tracking-tight">
                 {lang === 'ml' ? 'വിഷ് ലിസ്റ്റ്' : 'Wishlist'}
               </span>
             </div>
@@ -367,21 +367,21 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           {/* Cart Button (Desktop/Tablet) */}
           <button
             onClick={onOpenCart}
-            className="hidden md:flex items-center justify-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] transition-all cursor-pointer relative group active:translate-x-[1px] active:translate-y-[1px] shrink-0"
+            className="hidden md:flex items-center justify-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#F4A62A] hover:bg-[#F4A62A] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] transition-all cursor-pointer relative group active:translate-x-[1px] active:translate-y-[1px] shrink-0"
             title={lang === 'ml' ? 'ഷോപ്പിംഗ് കാർട്ട്' : 'Shopping Cart'}
           >
-            <div className="relative w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-[#111827] shrink-0">
+            <div className="relative w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-[#1A1410] shrink-0">
               <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2]" />
-              <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-[#1F5C3A] text-white text-[9px] font-black flex items-center justify-center border border-[#111827] shadow-xs">
+              <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-[#1F5C3A] text-[#F6F2E9] text-[9px] font-black flex items-center justify-center border border-[#1A1410] shadow-xs">
                 {totalCartCount}
               </span>
             </div>
 
             <div className="hidden sm:flex flex-col text-left leading-tight">
-              <span className="text-[10px] text-[#111827]/80 font-bold font-mono">
+              <span className="text-[10px] text-[#1A1410]/80 font-bold font-mono">
                 ₹{cartSubtotal.toFixed(2)}
               </span>
-              <span className="text-xs font-black text-[#111827] tracking-tight">
+              <span className="text-xs font-black text-[#1A1410] tracking-tight">
                 {lang === 'ml' ? 'സഞ്ചി' : 'Cart'}
               </span>
             </div>
@@ -391,7 +391,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Menu"
-            className="md:hidden w-9 h-9 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] flex items-center justify-center text-[#111827] cursor-pointer shrink-0 active:translate-x-[1px] active:translate-y-[1px] transition-all"
+            className="md:hidden w-9 h-9 rounded-xl bg-[#F4A62A] hover:bg-[#F4A62A] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] flex items-center justify-center text-[#1A1410] cursor-pointer shrink-0 active:translate-x-[1px] active:translate-y-[1px] transition-all"
           >
             {mobileMenuOpen ? <X className="w-5 h-5 stroke-[2.5]" /> : <Menu className="w-5 h-5 stroke-[2.5]" />}
           </button>
@@ -402,7 +402,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
       <div className="md:hidden px-3 pb-2 bg-transparent pointer-events-auto flex items-center gap-2">
         <form
           onSubmit={handleSearchSubmit}
-          className="relative flex-1 flex items-center bg-[#FFFFFF] border-2 border-[#111827] rounded-full shadow-[2px_2px_0px_#111827] px-3.5 py-1.5 min-w-0"
+          className="relative flex-1 flex items-center bg-[#F6F2E9] border-2 border-[#1A1410] rounded-full shadow-[2px_2px_0px_#1A1410] px-3.5 py-1.5 min-w-0"
         >
           <Search className="w-4 h-4 text-[#1F5C3A] mr-2 shrink-0" />
           <input
@@ -410,11 +410,11 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
             placeholder={
               lang === 'ml'
                 ? 'തിരയുക...'
-                : 'Search spices, craft stamps...'
+                : 'Search masala dabba, chai flask...'
             }
             value={searchValue}
             onChange={handleSearchChange}
-            className="bg-transparent border-none text-xs text-[#111827] font-bold focus:outline-none w-full"
+            className="bg-transparent border-none text-xs text-[#1A1410] font-bold focus:outline-none w-full"
           />
           {searchValue && (
             <button
@@ -423,7 +423,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
                 setSearchValue('');
                 onSearch('');
               }}
-              className="text-[#111827]/50 p-1"
+              className="text-[#1A1410]/50 p-1"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -433,7 +433,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
         <Link
           href="/login"
           aria-label="Wallet"
-          className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-[#111827] text-xs font-black active:translate-x-[1px] active:translate-y-[1px] transition-all"
+          className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4A62A] hover:bg-[#F4A62A] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] text-[#1A1410] text-xs font-black active:translate-x-[1px] active:translate-y-[1px] transition-all"
         >
           <Wallet className="w-4 h-4 stroke-[2.2] text-[#1F5C3A]" />
           <span>₹0</span>
@@ -442,11 +442,11 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
 
       {/* Mobile Drawer Menu (Floating card when opened) */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#FFFFFF] border-2 border-[#111827] rounded-2xl mx-3 mt-1 p-4 space-y-3 font-hatke-body shadow-[4px_4px_0px_#111827] animate-fadeIn pointer-events-auto">
+        <div className="md:hidden bg-[#F6F2E9] border-2 border-[#1A1410] rounded-2xl mx-3 mt-1 p-4 space-y-3 font-hatke-body shadow-[4px_4px_0px_#1A1410] animate-fadeIn pointer-events-auto">
           <a
             href="#categories"
             onClick={(e) => scrollToSection(e, 'categories')}
-            className="flex items-center gap-2 p-2.5 rounded-xl border-2 border-[#111827] bg-[#FAF9F6] font-bold text-xs hover:bg-[#FACC15]"
+            className="flex items-center gap-2 p-2.5 rounded-xl border-2 border-[#1A1410] bg-[#F6F2E9] font-bold text-xs hover:bg-[#F4A62A]"
           >
             <Stamp className="w-4 h-4 text-[#1F5C3A]" />
             <span>{lang === 'ml' ? '9 കാറ്റഗറി സ്റ്റാമ്പുകൾ' : '9 Craft Stamps'}</span>
@@ -454,7 +454,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           <a
             href="#showcase"
             onClick={(e) => scrollToSection(e, 'showcase')}
-            className="flex items-center gap-2 p-2.5 rounded-xl border-2 border-[#111827] bg-[#FAF9F6] font-bold text-xs hover:bg-[#FACC15]"
+            className="flex items-center gap-2 p-2.5 rounded-xl border-2 border-[#1A1410] bg-[#F6F2E9] font-bold text-xs hover:bg-[#F4A62A]"
           >
             <Sparkles className="w-4 h-4 text-[#1F5C3A]" />
             <span>{lang === 'ml' ? '3D കാർഖാന' : '3D Karkhana'}</span>
@@ -462,17 +462,17 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           <a
             href="#products"
             onClick={(e) => scrollToSection(e, 'products')}
-            className="flex items-center gap-2 p-2.5 rounded-xl border-2 border-[#111827] bg-[#FAF9F6] font-bold text-xs hover:bg-[#FACC15]"
+            className="flex items-center gap-2 p-2.5 rounded-xl border-2 border-[#1A1410] bg-[#F6F2E9] font-bold text-xs hover:bg-[#F4A62A]"
           >
-            <Layers className="w-4 h-4 text-[#111827]" />
+            <Layers className="w-4 h-4 text-[#1A1410]" />
             <span>{lang === 'ml' ? 'എല്ലാ ഉൽപ്പന്നങ്ങളും' : 'Curated Bazaar'}</span>
           </a>
           <a
             href="#story"
             onClick={(e) => scrollToSection(e, 'story')}
-            className="flex items-center gap-2 p-2.5 rounded-xl border-2 border-[#111827] bg-[#FAF9F6] font-bold text-xs hover:bg-[#FACC15]"
+            className="flex items-center gap-2 p-2.5 rounded-xl border-2 border-[#1A1410] bg-[#F6F2E9] font-bold text-xs hover:bg-[#F4A62A]"
           >
-            <ArrowRight className="w-4 h-4 text-[#FACC15]" />
+            <ArrowRight className="w-4 h-4 text-[#F4A62A]" />
             <span>{lang === 'ml' ? 'പാരമ്പര്യം' : 'Our Story'}</span>
           </a>
         </div>
@@ -483,14 +483,14 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
     <nav
       ref={bottomNavRef}
       aria-label="Mobile Navigation"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#FAF8F0] border-t border-[#111827]/15 shadow-[0_-2px_10px_rgba(0,0,0,0.06)] select-none transition-[opacity,transform] duration-200"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#FAF8F0] border-t border-[#1A1410]/15 shadow-[0_-2px_10px_rgba(0,0,0,0.06)] select-none transition-[opacity,transform] duration-200"
       style={{
         opacity: initialVisible ? 1 : 0,
         pointerEvents: initialVisible ? 'auto' : 'none',
         transform: initialVisible ? 'translateY(0px)' : 'translateY(100%)',
       }}
     >
-      <div className="grid grid-cols-5 divide-x divide-[#111827]/15 py-2">
+      <div className="grid grid-cols-5 divide-x divide-[#1A1410]/15 py-2">
         {/* 1. Home */}
         <a
           href="#top"
@@ -520,7 +520,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           <div className="relative pt-0.5">
             <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.9]" />
             {totalCartCount > 0 && (
-              <span className="absolute -top-1 -right-2 min-w-4 h-4 px-1 rounded-full bg-[#F4A62A] text-[#1A1410] text-[9px] font-black flex items-center justify-center border border-[#111827]">
+              <span className="absolute -top-1 -right-2 min-w-4 h-4 px-1 rounded-full bg-[#F4A62A] text-[#1A1410] text-[9px] font-black flex items-center justify-center border border-[#1A1410]">
                 {totalCartCount}
               </span>
             )}
@@ -537,7 +537,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           <div className="relative pt-0.5">
             <Heart className={`w-4 h-4 sm:w-5 sm:h-5 stroke-[1.9] ${wishlist.length > 0 ? 'fill-[#1F5C3A] text-[#1F5C3A]' : ''}`} />
             {wishlist.length > 0 && (
-              <span className="absolute -top-1 -right-2 min-w-4 h-4 px-1 rounded-full bg-[#1F5C3A] text-white text-[9px] font-black flex items-center justify-center border border-[#111827]">
+              <span className="absolute -top-1 -right-2 min-w-4 h-4 px-1 rounded-full bg-[#1F5C3A] text-[#F6F2E9] text-[9px] font-black flex items-center justify-center border border-[#1A1410]">
                 {wishlist.length}
               </span>
             )}
