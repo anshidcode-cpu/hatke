@@ -44,6 +44,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
 
   // Discrete UI state (never updated frame-by-frame during scroll)
   const [isSceneReady, setIsSceneReady] = useState(false);
+  const [loaderGone, setLoaderGone] = useState(false);
   const [mood, setMood] = useState<MoodKey>('golden');
   const [isMobileMode, setIsMobileMode] = useState(false);
 
@@ -140,6 +141,13 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
       }
     };
   }, []);
+
+  // 1b. Keep the loader until the first real frame has faded in, so there is no dark gap between them.
+  useEffect(() => {
+    if (!isSceneReady) return;
+    const t = window.setTimeout(() => setLoaderGone(true), 450);
+    return () => window.clearTimeout(t);
+  }, [isSceneReady]);
 
   // 2. Listen for WebGL first-frame readiness from embedded Three.js Bazaar scene
   useEffect(() => {
@@ -362,25 +370,12 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
           ref={sceneLayerRef}
           className="absolute inset-0 bg-[#111827] will-change-[opacity]"
         >
-          {/* Loading Skeleton */}
-          {!isSceneReady && (
-            <div className="absolute inset-0 z-0 flex flex-col items-center justify-center bg-[#FAF9F6]">
-              <div className="relative w-16 h-16 sm:w-20 sm:h-20">
-                <div className="absolute inset-0 rounded-full border-4 border-[#1F5C3A]/30 animate-ping"></div>
-                <div className="w-full h-full rounded-full border-4 border-[#1F5C3A] border-t-transparent animate-spin"></div>
-              </div>
-              <p className="mt-4 text-xs tracking-wider uppercase font-hatke-body font-bold text-[#111827]">
-                {lang === 'ml' ? 'ഹട്കെ അങ്ങാടി ഒരുങ്ങുന്നു...' : 'Opening Hatke Bazaar...'}
-              </p>
-            </div>
-          )}
-
           {/* Live Scroll-Driven Three.js 3D Bazaar Scene */}
           <iframe
             ref={iframeRef}
             src="/bazaar-3d.html?embed=1"
             title="Hatke Bazaar Interactive 3D Walkthrough"
-            className={`relative z-0 w-full h-full border-0 pointer-events-none transition-opacity duration-500 ${
+            className={`relative z-0 w-full h-full border-0 pointer-events-none transition-opacity duration-300 ${
               isSceneReady ? 'opacity-100' : 'opacity-0'
             }`}
             onLoad={() => {
@@ -507,6 +502,20 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
             style={{ transform: 'scaleX(0)' }}
           />
         </div>
+
+        {/* Loading state: above the intro card (z-10) and HUD (z-20), so a slow first build is never a blank panel.
+            Stays until the scene's first real frame has faded in, then unmounts. */}
+        {!loaderGone && (
+          <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-[#FAF9F6] pointer-events-none">
+            <div className="relative w-16 h-16 sm:w-20 sm:h-20">
+              <div className="absolute inset-0 rounded-full border-4 border-[#1F5C3A]/30 animate-ping"></div>
+              <div className="w-full h-full rounded-full border-4 border-[#1F5C3A] border-t-transparent animate-spin"></div>
+            </div>
+            <p className="mt-4 text-xs tracking-wider uppercase font-hatke-body font-bold text-[#111827]">
+              {lang === 'ml' ? 'ഹട്കെ അങ്ങാടി ഒരുങ്ങുന്നു...' : 'Opening Hatke Bazaar...'}
+            </p>
+          </div>
+        )}
 
         {/* End-of-Scroll Hatke Coconut (#F6F2E9) Canvas + Official Brand Quote */}
         <div
