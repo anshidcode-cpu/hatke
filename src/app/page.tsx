@@ -218,7 +218,7 @@ export default function HomePage() {
         <HeroSection lang={lang} onProgressUpdate={handleHeroProgressUpdate} />
 
         {/* 2. Store Content in Clean Theme */}
-        <div id="store-content" className="relative z-30 bg-[#F6F2E9] -mt-[var(--hero-exit-gap,0px)] md:mt-0">
+        <div id="store-content" className="relative z-10 bg-[#F6F2E9]">
           {/* Flipkart-style Sticky Category Icon Strip */}
           <CategoryStrip
             activeSlug={selectedFilterCategory}
