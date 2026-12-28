@@ -426,15 +426,6 @@ export default function HomePage() {
             )}
           </section>
 
-          {/* The Hatke Bazaar tile grid, cropped from Ed03 p31 (the pattern sheet itself).
-              Tiles at the book's 58 px so the motifs stay legible; used as a section divider,
-              which the pattern rules list as a permitted surface ("site borders"). No logo on the tiles. */}
-          <div
-            aria-hidden="true"
-            className="w-full h-[58px] border-y-2 border-[#1A1410] bg-[#F6F2E9] bg-repeat-x bg-left-top"
-            style={{ backgroundImage: 'url(/brand/pattern-bazaar-grid.png)', backgroundSize: '348px auto' }}
-          />
-
           {/* 5. Brand Vision Section */}
           <section id="story" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t-2 border-[#1A1410] scroll-mt-24">
             <div className="relative rounded-3xl p-8 sm:p-14 bg-[#F6F2E9] border-3 border-[#1A1410] shadow-[6px_6px_0px_#1A1410] overflow-hidden">

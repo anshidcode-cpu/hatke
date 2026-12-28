@@ -26,12 +26,14 @@ export default function Footer({ lang, onSelectCategory }: FooterProps) {
 
   return (
     <footer className="w-full bg-[#1F5C3A] text-[#F6F2E9] border-t-4 border-[#1A1410] select-none overflow-hidden pb-16 md:pb-0">
-      {/* Edition 03 pattern border strip above the footer. Source: Pattern v2 p3 "3 Border strip - tape,
-          website footer, receipt edge, like a kasavu border". Cropped from the supplied PDF. */}
+      {/* The Hatke Bazaar tile pattern. Cropped at 300 dpi from the Ed03 p31 pattern sheet itself:
+          four whole columns by all six rows, taken from inside the sheet so no motif is clipped and
+          the sheet's rounded outer corners are not included. One cell is 58 px on screen, the book's
+          tile size, so the motifs stay legible instead of reading as texture. */}
       <div
         aria-hidden="true"
-        className="w-full h-8 sm:h-10 border-y-2 border-[#1A1410] bg-[#F6F2E9] bg-repeat-x bg-left"
-        style={{ backgroundImage: 'url(/brand/pattern-tape.png)', backgroundSize: 'auto 100%' }}
+        className="w-full h-[348px] border-y-2 border-[#1A1410] bg-[#F6F2E9] bg-repeat-x bg-left-top"
+        style={{ backgroundImage: 'url(/brand/pattern-tiles.png)', backgroundSize: '232px auto' }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 font-hatke-body">
