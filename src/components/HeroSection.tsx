@@ -544,7 +544,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
         {/* End-of-Scroll Hatke Coconut (#F6F2E9) Canvas + Official Brand Quote */}
         <div
           ref={exitOverlayRef}
-          className="absolute inset-0 z-30 flex flex-col items-center justify-end px-6 pt-16 pb-10 bg-[#FAF9F6] will-change-[opacity]"
+          className="absolute inset-0 z-30 flex flex-col items-center justify-end px-6 pt-16 pb-[calc(env(safe-area-inset-bottom,0px)+80px)] sm:pb-10 bg-[#FAF9F6] will-change-[opacity]"
           style={{ opacity: 0, visibility: 'hidden', pointerEvents: 'none' }}
         >
           <div
