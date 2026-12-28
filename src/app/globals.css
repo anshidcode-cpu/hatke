@@ -50,6 +50,24 @@
   --turmeric: #F4A62A;
   --athangudi-teal: #1F5C3A;
   --terracotta: #C4532D;
+
+  /* ---- Hatke elevation: one hard-edged ink shadow, three steps ---- */
+  --hatke-ink-shadow: #1A1410;              /* brand book Ink, exact hex */
+  --hatke-elev-1: 2px 2px 0 0 var(--hatke-ink-shadow);   /* chips, small buttons */
+  --hatke-elev-2: 3px 3px 0 0 var(--hatke-ink-shadow);   /* buttons, inputs */
+  --hatke-elev-3: 5px 5px 0 0 var(--hatke-ink-shadow);   /* cards, panels */
+}
+
+@layer utilities {
+  .hatke-elev-1 { box-shadow: var(--hatke-elev-1); }
+  .hatke-elev-2 { box-shadow: var(--hatke-elev-2); }
+  .hatke-elev-3 { box-shadow: var(--hatke-elev-3); }
+  .hatke-elev-1:hover { box-shadow: var(--hatke-elev-2); }
+  .hatke-elev-2:hover { box-shadow: var(--hatke-elev-3); }
+  /* Pressed: the element moves into where its own shadow was, so nothing jumps. */
+  .hatke-elev-1:active { transform: translate(2px, 2px); box-shadow: none; }
+  .hatke-elev-2:active { transform: translate(3px, 3px); box-shadow: none; }
+  .hatke-elev-3:active { transform: translate(5px, 5px); box-shadow: none; }
 }
 
 @theme inline {
@@ -171,7 +189,7 @@ body {
   font-weight: 700;
   border: 2px solid #111827;
   border-radius: 9999px;
-  box-shadow: 2.5px 2.5px 0px #111827;
+  box-shadow: var(--hatke-elev-2);
   transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   user-select: none;
@@ -180,13 +198,13 @@ body {
 .desi-btn:hover,
 .hatke-btn:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px #111827;
+  box-shadow: var(--hatke-elev-3);
 }
 
 .desi-btn:active,
 .hatke-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0.5px 0.5px 0px #111827;
+  transform: translate(3px, 3px);
+  box-shadow: none;
 }
 
 /* Button Variants: Yellow, Green, White & Selective Black */
