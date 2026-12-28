@@ -446,9 +446,19 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
             title="Click to enter Hatke Bazaar"
           >
             <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#1A1410] px-4 py-1.5 rounded-full bg-[#F4A62A] border-2 border-[#111827] shadow-[2.5px_2.5px_0px_#111827] group-hover:bg-[#E09214] transition-colors font-hatke-body">
-              {lang === 'ml' ? 'അങ്ങാടി കാണാൻ ക്ലിക്ക് ചെയ്യുക / താഴേക്ക് സ്ക്രോൾ ചെയ്യുക' : 'Click to enter bazaar / Scroll down'}
+              <span className="sm:hidden">
+                {lang === 'ml' ? 'അങ്ങാടി കാണാൻ തൊടുക / മുകളിലേക്ക് സ്വൈപ്പ് ചെയ്യുക' : 'Tap to enter bazaar / Swipe up'}
+              </span>
+              <span className="hidden sm:inline">
+                {lang === 'ml' ? 'അങ്ങാടി കാണാൻ ക്ലിക്ക് ചെയ്യുക / താഴേക്ക് സ്ക്രോൾ ചെയ്യുക' : 'Click to enter bazaar / Scroll down'}
+              </span>
             </span>
-            <div className="w-6 h-10 rounded-full border-2 border-[#111827] flex items-start justify-center p-1 bg-[#FFFFFF] shadow-[2px_2px_0px_#111827]">
+            {/* Touch hint on phones, mouse hint from sm up */}
+            <div className="sm:hidden flex flex-col items-center gap-1 text-[#1F5C3A]">
+              <ArrowDown className="w-5 h-5 stroke-[2.5] rotate-180 animate-bounce" />
+              <span className="w-1 h-3 rounded-full bg-[#1F5C3A]/60" />
+            </div>
+            <div className="hidden sm:flex w-6 h-10 rounded-full border-2 border-[#111827] items-start justify-center p-1 bg-[#FFFFFF] shadow-[2px_2px_0px_#111827]">
               <div className="w-1.5 h-2.5 rounded-full bg-[#1F5C3A] animate-bounce" />
             </div>
           </button>
