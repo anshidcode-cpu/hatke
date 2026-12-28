@@ -1583,18 +1583,24 @@ if (IS_EMBED_MODE) {
   document.documentElement.classList.add('embed-mode');
   document.body.classList.add('embed-mode');
 }
+// Idle path state: any real input (scroll push, wheel, touch, resize) refreshes this.
+var _lastInputAt = performance.now();
+function markInput() { _lastInputAt = performance.now(); }
+
 const getEffectiveDpr = (w, h) => {
   const raw = window.devicePixelRatio || 1;
   const isNarrow = Math.min(w, h) < 768;
+  // Cap is a cost/looks trade, not a bug fix: at 1.15 a DPR-3 phone upscaled the canvas ~2.6x,
+  // which is what read as soft. 1.3 on the phone-sized hero is +28% fill, no more.
   return IS_EMBED_MODE
-    ? Math.min(raw, isNarrow ? 1.15 : 1.35)
-    : Math.min(raw, isNarrow ? 1.35 : 1.65);
+    ? Math.min(raw, isNarrow ? 1.3 : 1.5)
+    : Math.min(raw, isNarrow ? 1.5 : 1.75);
 };
 const vp0 = getVPSize();
 const effectiveDpr0 = getEffectiveDpr(vp0.w, vp0.h);
 const camera = new THREE.PerspectiveCamera(52, vp0.w / vp0.h, 0.22, 390);
 
-const renderer = new THREE.WebGLRenderer({ antialias: !IS_EMBED_MODE, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 if (!renderer || !renderer.getContext()) throw new Error('WebGL context could not be initialized.');
 renderer.setPixelRatio(effectiveDpr0);
 renderer.setSize(vp0.w, vp0.h);
@@ -12336,9 +12342,11 @@ const SunRaysShader = {
 };
 
 const vpInit = getVPSize();
-const composerSamples = IS_EMBED_MODE
-  ? (Math.min(vpInit.w, vpInit.h) < 768 ? 0 : Math.min(2, renderer.capabilities.maxSamples || 0))
-  : Math.min(4, renderer.capabilities.maxSamples || 0);
+// The composer buffers are what get displayed, so canvas antialias never reached the image.
+// 2x MSAA on the hero buffers is the anti-crawl fix for thin geometry; 4x is not worth the fill
+// on a phone, so the hero caps at 2 whatever the device offers.
+const _maxSamples = renderer.capabilities.maxSamples || 0;
+const composerSamples = IS_EMBED_MODE ? Math.min(2, _maxSamples) : Math.min(4, _maxSamples);
 const composerRT = new THREE.WebGLRenderTarget(vpInit.w, vpInit.h, {
   type: THREE.HalfFloatType,
   samples: composerSamples
@@ -13278,6 +13286,7 @@ function maybeQueueDoorShadow(doorVal) {
 }
 
 function setEmbedScrollImmediate(t) {
+  markInput();
   const clamped = Math.max(0, Math.min(1, Number(t) || 0));
   scrollMode = true;
   tourOn = false;
@@ -13362,9 +13371,20 @@ if (IS_EMBED_MODE && window.parent && window.parent !== window) {
 // 15. RENDER LOOP
 // =========================================================================
 let lastT = performance.now();
+// Idle path: the hero used to render at full rate forever, including while it is only being read.
+// After 1.2 s without input the ambient motion (birds, leaves, motes, clouds) drops to 30 fps,
+// which halves sustained GPU load and the heat behind the jank. Any input restores full rate.
+const IDLE_AFTER_MS = 1200;
+const IDLE_FRAME_MS = 1000 / 30;
+let _lastDrawAt = 0;
+['wheel', 'touchstart', 'touchmove', 'pointerdown', 'pointermove', 'keydown', 'resize'].forEach((ev) =>
+  window.addEventListener(ev, markInput, { passive: true })
+);
 function animate(now) {
   requestAnimationFrame(animate);
   if (qaPaused || document.hidden) return;
+  if (now - _lastInputAt > IDLE_AFTER_MS && now - _lastDrawAt < IDLE_FRAME_MS) return;
+  _lastDrawAt = now;
   const dt = Math.min((now - lastT) / 1000, 0.05);
   lastT = now;
 
