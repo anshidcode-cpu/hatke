@@ -227,7 +227,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
             )}
             <button
               type="submit"
-              className="px-3 py-1 rounded-full bg-[#F4A62A] hover:bg-[#F4A62A] text-[#1A1410] border border-[#1A1410] text-xs font-black shadow-[1px_1px_0px_#1A1410] shrink-0 active:translate-x-[0.5px] active:translate-y-[0.5px] cursor-pointer"
+              className="px-3 py-1 rounded-full bg-[#F6F2E9] hover:bg-[#F6F2E9] text-[#1A1410] border border-[#1A1410] text-xs font-black shadow-[1px_1px_0px_#1A1410] shrink-0 active:translate-x-[0.5px] active:translate-y-[0.5px] cursor-pointer"
             >
               {lang === 'ml' ? 'തിരയുക' : 'Search'}
             </button>
@@ -361,7 +361,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           {/* Cart Button (Desktop/Tablet) */}
           <button
             onClick={onOpenCart}
-            className="hidden md:flex items-center justify-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#F4A62A] hover:bg-[#F4A62A] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] transition-all cursor-pointer relative group active:translate-x-[1px] active:translate-y-[1px] shrink-0"
+            className="hidden md:flex items-center justify-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#F6F2E9] hover:bg-[#F6F2E9] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] transition-all cursor-pointer relative group active:translate-x-[1px] active:translate-y-[1px] shrink-0"
             title={lang === 'ml' ? 'ഷോപ്പിംഗ് കാർട്ട്' : 'Shopping Cart'}
           >
             <div className="relative w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-[#1A1410] shrink-0">
@@ -385,7 +385,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Menu"
-            className="md:hidden w-9 h-9 rounded-xl bg-[#F4A62A] hover:bg-[#F4A62A] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] flex items-center justify-center text-[#1A1410] cursor-pointer shrink-0 active:translate-x-[1px] active:translate-y-[1px] transition-all"
+            className="md:hidden w-9 h-9 rounded-xl bg-[#F6F2E9] hover:bg-[#F6F2E9] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] flex items-center justify-center text-[#1A1410] cursor-pointer shrink-0 active:translate-x-[1px] active:translate-y-[1px] transition-all"
           >
             {mobileMenuOpen ? <X className="w-5 h-5 stroke-[2.5]" /> : <Menu className="w-5 h-5 stroke-[2.5]" />}
           </button>
@@ -427,7 +427,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
         <Link
           href="/login"
           aria-label="Wallet"
-          className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4A62A] hover:bg-[#F4A62A] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] text-[#1A1410] text-xs font-black active:translate-x-[1px] active:translate-y-[1px] transition-all"
+          className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F6F2E9] hover:bg-[#F6F2E9] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] text-[#1A1410] text-xs font-black active:translate-x-[1px] active:translate-y-[1px] transition-all"
         >
           <Wallet className="w-4 h-4 stroke-[2.2] text-[#1F5C3A]" />
           <span>₹0</span>
@@ -514,7 +514,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           <div className="relative pt-0.5">
             <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.9]" />
             {totalCartCount > 0 && (
-              <span className="absolute -top-1 -right-2 min-w-4 h-4 px-1 rounded-full bg-[#F4A62A] text-[#1A1410] text-[9px] font-black flex items-center justify-center border border-[#1A1410]">
+              <span className="absolute -top-1 -right-2 min-w-4 h-4 px-1 rounded-full bg-[#1F5C3A] text-[#F6F2E9] text-[9px] font-black flex items-center justify-center border border-[#1A1410]">
                 {totalCartCount}
               </span>
             )}

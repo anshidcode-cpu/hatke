@@ -426,11 +426,20 @@ export default function HomePage() {
             )}
           </section>
 
+          {/* The Hatke Bazaar tile grid, cropped from Ed03 p31 (the pattern sheet itself).
+              Tiles at the book's 58 px so the motifs stay legible; used as a section divider,
+              which the pattern rules list as a permitted surface ("site borders"). No logo on the tiles. */}
+          <div
+            aria-hidden="true"
+            className="w-full h-[58px] border-y-2 border-[#1A1410] bg-[#F6F2E9] bg-repeat-x bg-left-top"
+            style={{ backgroundImage: 'url(/brand/pattern-bazaar-grid.png)', backgroundSize: '348px auto' }}
+          />
+
           {/* 5. Brand Vision Section */}
           <section id="story" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t-2 border-[#1A1410] scroll-mt-24">
             <div className="relative rounded-3xl p-8 sm:p-14 bg-[#F6F2E9] border-3 border-[#1A1410] shadow-[6px_6px_0px_#1A1410] overflow-hidden">
               <div className="max-w-2xl relative z-10">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4A62A] border-2 border-[#1A1410] text-[#1A1410] text-xs font-black mb-4 shadow-[2px_2px_0px_#1A1410]">
+                <div style={{ transform: 'rotate(-9deg)' }} className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F6F2E9] border-2 border-[#1A1410] text-[#1A1410] text-xs font-black mb-4 shadow-[2px_2px_0px_#1A1410]">
                   <Sparkles className="w-3.5 h-3.5 text-[#1F5C3A]" />
                   <span>{lang === 'ml' ? 'ബ്രാൻഡ് ദർശനം' : 'DESI AT HEART • EDITION 02 • 2026'}</span>
                 </div>
@@ -499,7 +508,7 @@ export default function HomePage() {
       {showScrollTop && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40 p-3 rounded-full bg-[#F4A62A] text-[#1A1410] border-2 border-[#1A1410] shadow-[3px_3px_0px_#1A1410] hover:bg-[#F4A62A] active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-black animate-fadeIn"
+          className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40 p-3 rounded-full bg-[#1F5C3A] text-[#F6F2E9] border-2 border-[#1A1410] shadow-[3px_3px_0px_#1A1410] hover:bg-[#F4A62A] active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-black animate-fadeIn"
           title="Back to Top"
         >
           <ArrowUp className="w-4 h-4 stroke-[3]" />

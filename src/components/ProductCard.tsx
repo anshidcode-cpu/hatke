@@ -53,7 +53,7 @@ export default function ProductCard({ product, onSelect, onAddToCart, lang }: Pr
 
         {/* Traditional / Desi Find Tag (Yellow #F4A62A with Black text) */}
         {product.traditionalArtTag && (
-          <div className="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-[#F4A62A] text-[#1A1410] border-2 border-[#1A1410] text-[10px] font-black shadow-[1.5px_1.5px_0px_#1A1410] flex items-center gap-1 font-hatke-body">
+          <div className="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-[#F6F2E9] text-[#1A1410] border-2 border-[#1A1410] text-[10px] font-black shadow-[1.5px_1.5px_0px_#1A1410] flex items-center gap-1 font-hatke-body">
             <Sparkles className="w-2.5 h-2.5 text-[#1F5C3A]" />
             <span>{product.traditionalArtTag}</span>
           </div>

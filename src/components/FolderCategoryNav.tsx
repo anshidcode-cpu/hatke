@@ -17,7 +17,7 @@ const cardImageTints = ['#D3E8C8', '#FAF8F0', '#FCE39D'];
 
 const badgeCycle = [
   { label: 'Popular', bg: '#1F5C3A', text: '#F6F2E9' },
-  { label: 'Hot', bg: '#F5B731', text: '#1A1410' },
+  { label: 'Hot', bg: '#F6F2E9', text: '#1A1410' },
   { label: 'New', bg: '#1F5C3A', text: '#F6F2E9' },
 ];
 
@@ -41,7 +41,7 @@ const posterSlides = [
     title: 'Brass & Teak Classics',
     subtitle: 'Hand-cast Brass Diyas, Wall Hooks & Solid Teak Desk Caddies.',
     cta: 'Explore Craft',
-    bg: 'linear-gradient(135deg, #F4A62A 0%, #F59E0B 100%)',
+    bg: 'linear-gradient(135deg, #F6F2E9 0%, #FCE3B0 100%)',
     accent: '#1F5C3A',
     textColor: '#1A1410',
     image: '/products/brass-diya.jpg',
@@ -54,7 +54,7 @@ const posterSlides = [
     title: 'Smart Home Organizers',
     subtitle: 'Folding Steel Racks, Airtight Spice Jars & Woven Jute Baskets.',
     cta: 'View All Finds',
-    bg: 'linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%)',
+    bg: 'linear-gradient(135deg, #F6F2E9 0%, #D5E6B5 100%)',
     accent: '#1F5C3A',
     textColor: '#1A1410',
     image: '/products/kitchen-rack.jpg',
@@ -127,13 +127,18 @@ export default function FolderCategoryNav({
       id="categories"
       className="relative py-10 sm:py-16 bg-[#FAF8F0] text-[#1A1410] border-b-2 border-[#1A1410] scroll-mt-24 select-none"
     >
-      {/* Edition 03 pattern border strip. Source: Pattern v2 p3 "3 Border strip - tape, website footer,
-          receipt edge, like a kasavu border". Asset cropped from the supplied PDF, not redrawn. */}
-      <div
-        aria-hidden="true"
-        className="w-full h-8 sm:h-10 border-y-2 border-[#1A1410] bg-[#F6F2E9] bg-repeat-x bg-left"
-        style={{ backgroundImage: 'url(/brand/pattern-tape.png)', backgroundSize: 'auto 100%' }}
-      />
+      {/* Kada awning, built to the Ed03 p32 construction spec: U = 48 px, stripes always 1U wide,
+          hem a half circle of 1/2U, stripes vertical. Kada = Leaf + Coconut, everyday default.
+          Ink rail on top as the book's samples show. */}
+      <div aria-hidden="true" className="w-full h-12 flex overflow-hidden bg-[#F6F2E9] border-y-2 border-[#1A1410]">
+        {Array.from({ length: 24 }).map((_, i) => (
+          <div
+            key={i}
+            className="shrink-0 w-12 h-12 rounded-b-full"
+            style={{ backgroundColor: i % 2 === 0 ? '#1F5C3A' : '#F6F2E9' }}
+          />
+        ))}
+      </div>
 
       <div className="max-w-4xl mx-auto px-3 sm:px-6 pt-5 font-hatke-body">
         {/* Amazon/Flipkart-style Curved Auto-Sliding Poster Carousel */}
