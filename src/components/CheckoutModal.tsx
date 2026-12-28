@@ -103,7 +103,7 @@ export default function CheckoutModal({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 select-none animate-fadeIn font-hatke-body">
-      <div className="relative w-full max-w-xl bg-[#FFFFFF] rounded-3xl border-3 border-[#111827] shadow-[8px_8px_0px_#111827] overflow-hidden my-8 text-[#111827]">
+      <div className="relative w-full max-w-xl bg-[#FFFFFF] rounded-3xl border-3 border-[#111827] hatke-elev-3 overflow-hidden my-8 text-[#111827]">
         {/* Header */}
         <div className="p-6 border-b-2 border-[#111827] bg-[#1F5C3A] text-white flex items-center justify-between">
           <div>
@@ -121,7 +121,7 @@ export default function CheckoutModal({
 
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-[#FFFFFF] hover:bg-[#FACC15] text-[#111827] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] flex items-center justify-center transition-all cursor-pointer"
+            className="w-9 h-9 rounded-full bg-[#FFFFFF] hover:bg-[#FACC15] text-[#111827] border-2 border-[#111827] hatke-elev-1 flex items-center justify-center transition-all cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -130,7 +130,7 @@ export default function CheckoutModal({
         {/* Success View */}
         {completedOrder ? (
           <div className="p-8 text-center space-y-4 bg-[#FAF9F6]">
-            <div className="w-16 h-16 rounded-full bg-[#FACC15] border-3 border-[#111827] shadow-[3px_3px_0px_#111827] flex items-center justify-center mx-auto text-[#1F5C3A]">
+            <div className="w-16 h-16 rounded-full bg-[#FACC15] border-3 border-[#111827] hatke-elev-2 flex items-center justify-center mx-auto text-[#1F5C3A]">
               <CheckCircle2 className="w-9 h-9 stroke-[2.5]" />
             </div>
 
@@ -146,7 +146,7 @@ export default function CheckoutModal({
                 : 'Confirmation has been sent to your email with honest live tracking updates.'}
             </p>
 
-            <div className="p-4 rounded-2xl bg-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] max-w-sm mx-auto text-left text-xs space-y-1.5 font-bold">
+            <div className="p-4 rounded-2xl bg-white border-2 border-[#111827] hatke-elev-1 max-w-sm mx-auto text-left text-xs space-y-1.5 font-bold">
               <div className="flex justify-between">
                 <span className="text-[#111827]/60">Recipient:</span>
                 <span>{completedOrder.customerName}</span>
@@ -268,7 +268,7 @@ export default function CheckoutModal({
                     onClick={() => setFormData({ ...formData, paymentMethod: 'UPI' })}
                     className={`p-3 rounded-2xl border-2 border-[#111827] flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                       formData.paymentMethod === 'UPI'
-                        ? 'bg-[#FACC15] text-[#111827] shadow-[2.5px_2.5px_0px_#111827]'
+                        ? 'bg-[#FACC15] text-[#111827] hatke-elev-1'
                         : 'bg-[#FFFFFF] text-[#111827] hover:bg-[#FAF9F6]'
                     }`}
                   >
@@ -281,7 +281,7 @@ export default function CheckoutModal({
                     onClick={() => setFormData({ ...formData, paymentMethod: 'Card' })}
                     className={`p-3 rounded-2xl border-2 border-[#111827] flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                       formData.paymentMethod === 'Card'
-                        ? 'bg-[#FACC15] text-[#111827] shadow-[2.5px_2.5px_0px_#111827]'
+                        ? 'bg-[#FACC15] text-[#111827] hatke-elev-1'
                         : 'bg-[#FFFFFF] text-[#111827] hover:bg-[#FAF9F6]'
                     }`}
                   >
@@ -294,7 +294,7 @@ export default function CheckoutModal({
                     onClick={() => setFormData({ ...formData, paymentMethod: 'NetBanking' })}
                     className={`p-3 rounded-2xl border-2 border-[#111827] flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                       formData.paymentMethod === 'NetBanking'
-                        ? 'bg-[#FACC15] text-[#111827] shadow-[2.5px_2.5px_0px_#111827]'
+                        ? 'bg-[#FACC15] text-[#111827] hatke-elev-1'
                         : 'bg-[#FFFFFF] text-[#111827] hover:bg-[#FAF9F6]'
                     }`}
                   >
@@ -307,7 +307,7 @@ export default function CheckoutModal({
                     onClick={() => setFormData({ ...formData, paymentMethod: 'COD' })}
                     className={`p-3 rounded-2xl border-2 border-[#111827] flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                       formData.paymentMethod === 'COD'
-                        ? 'bg-[#FACC15] text-[#111827] shadow-[2.5px_2.5px_0px_#111827]'
+                        ? 'bg-[#FACC15] text-[#111827] hatke-elev-1'
                         : 'bg-[#FFFFFF] text-[#111827] hover:bg-[#FAF9F6]'
                     }`}
                   >

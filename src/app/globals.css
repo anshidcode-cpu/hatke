@@ -68,6 +68,10 @@
   .hatke-elev-1:active { transform: translate(2px, 2px); box-shadow: none; }
   .hatke-elev-2:active { transform: translate(3px, 3px); box-shadow: none; }
   .hatke-elev-3:active { transform: translate(5px, 5px); box-shadow: none; }
+  /* Panel edge: a full-height panel pinned to a viewport edge. A down-right shadow would
+     fall off-screen there, so the edge shadow points inward at the same ink and step. */
+  .hatke-edge-left  { box-shadow: -5px 0 0 0 var(--hatke-ink-shadow); }
+  .hatke-edge-right { box-shadow:  5px 0 0 0 var(--hatke-ink-shadow); }
 }
 
 @theme inline {

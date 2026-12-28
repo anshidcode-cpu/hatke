@@ -58,11 +58,11 @@ export default function CartDrawer({
       />
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-[#FFFFFF] border-l-3 border-[#111827] shadow-[8px_0px_0px_#111827] flex flex-col">
+        <div className="w-screen max-w-md bg-[#FFFFFF] border-l-3 border-[#111827] hatke-edge-left flex flex-col">
           {/* Header in Vazhayila Green */}
           <div className="p-5 border-b-2 border-[#111827] bg-[#1F5C3A] text-white flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-[#FACC15] border-2 border-[#111827] flex items-center justify-center text-[#111827] shadow-[2px_2px_0px_#111827]">
+              <div className="w-9 h-9 rounded-xl bg-[#FACC15] border-2 border-[#111827] flex items-center justify-center text-[#111827] hatke-elev-1">
                 <ShoppingBag className="w-4 h-4 stroke-[2.5]" />
               </div>
               <div>
@@ -77,7 +77,7 @@ export default function CartDrawer({
 
             <button
               onClick={onClose}
-              className="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-[#FACC15] text-[#111827] border-2 border-[#111827] shadow-[1.5px_1.5px_0px_#111827] flex items-center justify-center transition-all cursor-pointer"
+              className="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-[#FACC15] text-[#111827] border-2 border-[#111827] hatke-elev-1 flex items-center justify-center transition-all cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -99,7 +99,7 @@ export default function CartDrawer({
           <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#FAF9F6]">
             {cart.length === 0 ? (
               <div className="text-center py-24 space-y-3">
-                <div className="w-16 h-16 rounded-3xl bg-[#FFFFFF] border-2 border-[#111827] flex items-center justify-center mx-auto shadow-[3px_3px_0px_#111827]">
+                <div className="w-16 h-16 rounded-3xl bg-[#FFFFFF] border-2 border-[#111827] flex items-center justify-center mx-auto hatke-elev-2">
                   <ShoppingBag className="w-8 h-8 text-[#1F5C3A]" />
                 </div>
                 <h4 className="text-base font-black text-[#111827] font-hatke-title">
@@ -121,7 +121,7 @@ export default function CartDrawer({
               cart.map((item) => (
                 <div
                   key={item.product.id}
-                  className="flex gap-3 p-3.5 rounded-2xl bg-white border-2 border-[#111827] shadow-[2.5px_2.5px_0px_#111827]"
+                  className="flex gap-3 p-3.5 rounded-2xl bg-white border-2 border-[#111827] hatke-elev-1"
                 >
                   <div className="w-16 h-16 rounded-xl bg-[#FAF9F6] border border-[#111827] p-1.5 flex items-center justify-center shrink-0">
                     <img
@@ -205,7 +205,7 @@ export default function CartDrawer({
                     onApplyPromo('HATKE15');
                     setPromoMessage({ text: '15% Thoda Sale discount applied!', success: true });
                   }}
-                  className="text-[11px] font-bold text-[#111827] bg-[#FEF08A] border-2 border-[#111827] rounded-xl px-3 py-1.5 text-left flex items-center justify-between w-full hover:bg-[#FACC15] cursor-pointer shadow-[1px_1px_0px_#111827]"
+                  className="text-[11px] font-bold text-[#111827] bg-[#FEF08A] border-2 border-[#111827] rounded-xl px-3 py-1.5 text-left flex items-center justify-between w-full hover:bg-[#FACC15] cursor-pointer hatke-elev-1"
                 >
                   <span>🎉 Tap to apply <strong>HATKE15</strong></span>
                   <span className="font-black underline">Save 15%</span>
@@ -249,7 +249,7 @@ export default function CartDrawer({
               {/* Checkout Button in Bright Yellow #FACC15 with Deep Black text */}
               <button
                 onClick={onProceedToCheckout}
-                className="w-full py-3.5 rounded-full font-black text-xs uppercase tracking-wider bg-[#FACC15] border-2 border-[#111827] text-[#111827] shadow-[3px_3px_0px_#111827] hover:bg-[#EAB308] active:translate-x-[1px] active:translate-y-[1px] transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
+                className="w-full py-3.5 rounded-full font-black text-xs uppercase tracking-wider bg-[#FACC15] border-2 border-[#111827] text-[#111827] hatke-elev-2 hover:bg-[#EAB308] active:translate-x-[1px] active:translate-y-[1px] transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
               >
                 <span>{lang === 'ml' ? 'ഓർഡർ പൂർത്തിയാക്കുക' : 'Proceed To Secure Checkout'}</span>
                 <ArrowRight className="w-4 h-4 text-[#111827]" />

@@ -38,11 +38,11 @@ export default function WishlistDrawer({
       />
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-[#FFFFFF] border-l-3 border-[#111827] shadow-[-8px_0px_0px_#111827] flex flex-col justify-between">
+        <div className="w-screen max-w-md bg-[#FFFFFF] border-l-3 border-[#111827] hatke-edge-right flex flex-col justify-between">
           {/* Header */}
           <div className="p-6 border-b-2 border-[#111827] bg-[#FAF9F6] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#FACC15] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] flex items-center justify-center text-[#111827]">
+              <div className="w-10 h-10 rounded-xl bg-[#FACC15] border-2 border-[#111827] hatke-elev-1 flex items-center justify-center text-[#111827]">
                 <Heart className="w-5 h-5 fill-[#111827]" />
               </div>
               <div>
@@ -60,7 +60,7 @@ export default function WishlistDrawer({
 
             <button
               onClick={onClose}
-              className="w-9 h-9 rounded-full bg-[#FFFFFF] hover:bg-[#F4F3EF] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] flex items-center justify-center text-[#111827] transition-all cursor-pointer"
+              className="w-9 h-9 rounded-full bg-[#FFFFFF] hover:bg-[#F4F3EF] border-2 border-[#111827] hatke-elev-1 flex items-center justify-center text-[#111827] transition-all cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -70,7 +70,7 @@ export default function WishlistDrawer({
           <div className="flex-1 overflow-y-auto p-6 space-y-4">
             {savedProducts.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center p-8 space-y-4">
-                <div className="w-20 h-20 rounded-2xl bg-[#FAF9F6] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] flex items-center justify-center text-[#1F5C3A]">
+                <div className="w-20 h-20 rounded-2xl bg-[#FAF9F6] border-2 border-[#111827] hatke-elev-2 flex items-center justify-center text-[#1F5C3A]">
                   <Heart className="w-10 h-10 stroke-1 fill-[#FAF9F6]" />
                 </div>
                 <div>
@@ -85,7 +85,7 @@ export default function WishlistDrawer({
                 </div>
                 <button
                   onClick={onClose}
-                  className="px-5 py-2.5 rounded-full bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[2.5px_2.5px_0px_#111827] text-[#111827] text-xs font-black active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
+                  className="px-5 py-2.5 rounded-full bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] hatke-elev-1 text-[#111827] text-xs font-black active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
                 >
                   {lang === 'ml' ? 'അങ്ങാടി കാണുക' : 'Explore Hatke Bazaar'}
                 </button>
@@ -94,7 +94,7 @@ export default function WishlistDrawer({
               savedProducts.map((prod) => (
                 <div
                   key={prod.id}
-                  className="p-3.5 rounded-2xl bg-[#FAF9F6] border-2 border-[#111827] shadow-[2.5px_2.5px_0px_#111827] flex items-center gap-3.5"
+                  className="p-3.5 rounded-2xl bg-[#FAF9F6] border-2 border-[#111827] hatke-elev-1 flex items-center gap-3.5"
                 >
                   <div
                     onClick={() => {
@@ -135,7 +135,7 @@ export default function WishlistDrawer({
                           onAddToCart(prod);
                           onRemoveWishlist(prod.id);
                         }}
-                        className="px-3 py-1 rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border-2 border-[#111827] shadow-[1.5px_1.5px_0px_#111827] text-[10px] font-black flex items-center gap-1 active:translate-x-[0.5px] active:translate-y-[0.5px] cursor-pointer"
+                        className="px-3 py-1 rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border-2 border-[#111827] hatke-elev-1 text-[10px] font-black flex items-center gap-1 active:translate-x-[0.5px] active:translate-y-[0.5px] cursor-pointer"
                       >
                         <ShoppingBag className="w-3 h-3 text-[#111827]" />
                         <span>{lang === 'ml' ? 'സഞ്ചിയിലേക്ക്' : 'Move to Cart'}</span>

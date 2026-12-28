@@ -92,7 +92,7 @@ export default function ProductDetailModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl bg-[#FFFFFF] rounded-t-3xl sm:rounded-3xl border-t-3 sm:border-3 border-[#111827] shadow-[8px_8px_0px_#111827] overflow-hidden sm:my-8 text-[#111827] cursor-default font-hatke-body max-h-[92dvh] flex flex-col"
+        className="relative w-full max-w-4xl bg-[#FFFFFF] rounded-t-3xl sm:rounded-3xl border-t-3 sm:border-3 border-[#111827] hatke-elev-3 overflow-hidden sm:my-8 text-[#111827] cursor-default font-hatke-body max-h-[92dvh] flex flex-col"
       >
         {/* Top Close & Wishlist Actions */}
         <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-2">
@@ -101,7 +101,7 @@ export default function ProductDetailModal({
               type="button"
               onClick={() => onToggleWishlist(product.id)}
               aria-label="Save to wishlist"
-              className="w-10 h-10 rounded-full bg-[#F6F2E9] hover:bg-[#F7C9D4] text-[#111827] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] flex items-center justify-center transition-all cursor-pointer"
+              className="w-10 h-10 rounded-full bg-[#F6F2E9] hover:bg-[#F7C9D4] text-[#111827] border-2 border-[#111827] hatke-elev-1 flex items-center justify-center transition-all cursor-pointer"
             >
               <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-[#E6337A] text-[#E6337A]' : 'text-[#1A1410]'}`} />
             </button>
@@ -109,7 +109,7 @@ export default function ProductDetailModal({
           <button
             onClick={onClose}
             aria-label="Close product details"
-            className="w-10 h-10 rounded-full bg-[#F6F2E9] hover:bg-[#F4A62A] text-[#111827] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] flex items-center justify-center transition-all cursor-pointer"
+            className="w-10 h-10 rounded-full bg-[#F6F2E9] hover:bg-[#F4A62A] text-[#111827] border-2 border-[#111827] hatke-elev-1 flex items-center justify-center transition-all cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -119,7 +119,7 @@ export default function ProductDetailModal({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {/* Left: Product Media Gallery */}
             <div className="flex flex-col gap-4">
-              <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-[#F6F2E9] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] p-4 flex items-center justify-center">
+              <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-[#F6F2E9] border-2 border-[#111827] hatke-elev-2 p-4 flex items-center justify-center">
                 <img
                   src={product.image}
                   alt={product.name}
@@ -127,14 +127,14 @@ export default function ProductDetailModal({
                 />
 
                 {product.is3dAvailable && (
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#1F5C3A] text-white border-2 border-[#111827] text-xs font-black tracking-wider flex items-center gap-1.5 shadow-[1.5px_1.5px_0px_#111827]">
+                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#1F5C3A] text-white border-2 border-[#111827] text-xs font-black tracking-wider flex items-center gap-1.5 hatke-elev-1">
                     <Eye className="w-3.5 h-3.5 text-[#F4A62A]" />
                     <span>360° WORKSHOP READY</span>
                   </div>
                 )}
 
                 {product.traditionalArtTag && (
-                  <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#F4A62A] text-[#1A1410] border-2 border-[#111827] text-xs font-black shadow-[1.5px_1.5px_0px_#111827] flex items-center gap-1.5">
+                  <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#F4A62A] text-[#1A1410] border-2 border-[#111827] text-xs font-black hatke-elev-1 flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-[#1F5C3A]" />
                     <span>{product.traditionalArtTag}</span>
                   </div>
@@ -143,15 +143,15 @@ export default function ProductDetailModal({
 
               {/* Trust Badges */}
               <div className="grid grid-cols-3 gap-2 text-center font-hatke-body">
-                <div className="p-2.5 rounded-xl bg-[#F6F2E9] border-2 border-[#111827] shadow-[2px_2px_0px_#111827]">
+                <div className="p-2.5 rounded-xl bg-[#F6F2E9] border-2 border-[#111827] hatke-elev-1">
                   <ShieldCheck className="w-4 h-4 text-[#1F5C3A] mx-auto mb-1" />
                   <span className="text-[10px] text-[#1A1410] block font-black">100% Honest</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-[#F6F2E9] border-2 border-[#111827] shadow-[2px_2px_0px_#111827]">
+                <div className="p-2.5 rounded-xl bg-[#F6F2E9] border-2 border-[#111827] hatke-elev-1">
                   <Truck className="w-4 h-4 text-[#1F5C3A] mx-auto mb-1" />
                   <span className="text-[10px] text-[#1A1410] block font-black">Kerala Dispatch</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-[#F6F2E9] border-2 border-[#111827] shadow-[2px_2px_0px_#111827]">
+                <div className="p-2.5 rounded-xl bg-[#F6F2E9] border-2 border-[#111827] hatke-elev-1">
                   <RotateCcw className="w-4 h-4 text-[#1F5C3A] mx-auto mb-1" />
                   <span className="text-[10px] text-[#1A1410] block font-black">7-Day Return</span>
                 </div>
@@ -182,7 +182,7 @@ export default function ProductDetailModal({
                 </p>
 
                 {/* Price Block (Mango Highlight Tag) */}
-                <div className="p-4 rounded-2xl bg-[#F6F2E9] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] mb-4">
+                <div className="p-4 rounded-2xl bg-[#F6F2E9] border-2 border-[#111827] hatke-elev-1 mb-4">
                   <div className="flex items-baseline gap-2.5 flex-wrap">
                     <span className="text-3xl font-black text-[#1A1410] font-hatke-title">
                       ₹{product.price.toLocaleString('en-IN')}
@@ -206,7 +206,7 @@ export default function ProductDetailModal({
                 {/* Flipkart/DeoDap-Style Pincode Delivery Date Checker (Edition 03: Delivery date before pay) */}
                 <form
                   onSubmit={handleCheckPin}
-                  className="p-3.5 rounded-2xl bg-[#FFFFFF] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] mb-4"
+                  className="p-3.5 rounded-2xl bg-[#FFFFFF] border-2 border-[#111827] hatke-elev-1 mb-4"
                 >
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <label className="text-[11px] font-black uppercase tracking-wider text-[#1A1410] flex items-center gap-1.5">
@@ -313,8 +313,8 @@ export default function ProductDetailModal({
                     onClick={handleAdd}
                     className={`py-3.5 px-4 rounded-full font-black text-xs uppercase tracking-wider border-2 border-[#111827] transition-all flex items-center justify-center gap-2 cursor-pointer ${
                       isAdded
-                        ? 'bg-[#1F5C3A] text-white shadow-[1px_1px_0px_#111827]'
-                        : 'bg-[#F4A62A] text-[#1A1410] shadow-[3px_3px_0px_#111827] hover:bg-[#E09214]'
+                        ? 'bg-[#1F5C3A] text-white hatke-elev-1'
+                        : 'bg-[#F4A62A] text-[#1A1410] hatke-elev-2 hover:bg-[#E09214]'
                     }`}
                   >
                     {isAdded ? (
@@ -333,7 +333,7 @@ export default function ProductDetailModal({
                   <button
                     type="button"
                     onClick={handleBuy}
-                    className="py-3.5 px-4 rounded-full font-black text-xs uppercase tracking-wider bg-[#1F5C3A] text-white border-2 border-[#111827] shadow-[3px_3px_0px_#111827] hover:bg-[#14462B] active:translate-x-[1px] active:translate-y-[1px] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="py-3.5 px-4 rounded-full font-black text-xs uppercase tracking-wider bg-[#1F5C3A] text-white border-2 border-[#111827] hatke-elev-2 hover:bg-[#14462B] active:translate-x-[1px] active:translate-y-[1px] transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>{lang === 'ml' ? 'ഇപ്പോൾ വാങ്ങുക' : 'Buy Now'}</span>
                   </button>
@@ -344,7 +344,7 @@ export default function ProductDetailModal({
         </div>
 
         {/* Sticky Flipkart-Style Mobile Action Footer */}
-        <div className="sm:hidden sticky bottom-0 left-0 right-0 bg-[#FFFFFF] border-t-2 border-[#111827] px-4 py-3 grid grid-cols-2 gap-2.5 z-30 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
+        <div className="sm:hidden sticky bottom-0 left-0 right-0 bg-[#FFFFFF] border-t-2 border-[#111827] px-4 py-3 grid grid-cols-2 gap-2.5 z-30">
           <button
             type="button"
             onClick={handleAdd}
