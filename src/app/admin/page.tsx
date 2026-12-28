@@ -16,9 +16,6 @@ import AdminReviewsTab from '@/components/admin/AdminReviewsTab';
 import AdminFinanceTab from '@/components/admin/AdminFinanceTab';
 
 export default function AdminPage() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [pin, setPin] = useState('');
-  const [authError, setAuthError] = useState('');
 
   // Active navigation tab
   const [activeTab, setActiveTab] = useState<AdminNavTab>('dashboard');
@@ -81,18 +78,6 @@ export default function AdminPage() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
-
-  // Authentication PIN handler
-  const handleLogin = (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    if (pin === '1234' || pin === 'admin' || pin === 'admin123' || pin === '') {
-      setIsAuthenticated(true);
-      setAuthError('');
-      showToast('Welcome! Hatke Admin Dashboard ready.');
-    } else {
-      setAuthError('Invalid PIN code. Enter "1234" or click Quick Enter.');
-    }
-  };
 
   // Quick stock adjustment (+/- delta)
   const handleStockDelta = async (id: string, delta: number) => {
@@ -213,87 +198,6 @@ export default function AdminPage() {
   const lowStockCount = products.filter((p) => (p.stock || 0) <= 20).length;
 
   // -------------------------------------------------------------
-  // PIN LOGIN GATE
-  // -------------------------------------------------------------
-  if (!isAuthenticated) {
-    return (
-      <main className="min-h-screen bg-[#fff8f5] flex items-center justify-center p-4 selection:bg-[#feae32]">
-        <div className="max-w-md w-full bg-white border-2 border-[#1f5c3a] rounded-[32px] p-6 sm:p-8 shadow-[6px_6px_0px_#1f5c3a] text-center animate-in fade-in zoom-in-95 duration-200">
-          {/* Logo */}
-          <div className="flex flex-col items-center mb-6">
-            <span className="font-['Bricolage_Grotesque'] text-4xl font-extrabold tracking-tight text-[#1f5c3a]">
-              Hat
-              <span className="inline-block transform rotate-[9deg] text-[#feae32]">
-                k
-              </span>
-              e
-            </span>
-            <span className="bg-[#feae32] text-[#211a16] text-[11px] font-['Bricolage_Grotesque'] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-[1px_1px_0px_#211a16] mt-1">
-              Admin Hub
-            </span>
-            <p className="font-['Baloo_Chettan_2'] text-xs text-[#835400] mt-1.5 font-semibold">
-              Super Admin Gateway
-            </p>
-          </div>
-
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <label className="block text-xs font-['DM_Sans'] font-bold text-[#211a16] mb-2">
-                Enter 4-Digit Security PIN
-              </label>
-              <input
-                type="password"
-                maxLength={8}
-                value={pin}
-                onChange={(e) => setPin(e.target.value)}
-                placeholder="PIN (Default: 1234)"
-                className="w-full text-center text-2xl tracking-[0.4em] font-mono py-2.5 px-4 bg-[#fff8f5] border-2 border-[#c0c9bf] rounded-2xl focus:border-[#1f5c3a] focus:outline-none focus:ring-2 focus:ring-[#1f5c3a]/20"
-                autoFocus
-              />
-            </div>
-
-            {authError && (
-              <p className="text-xs font-['DM_Sans'] text-[#ba1a1a] font-medium bg-[#ffdad6] p-2 rounded-xl">
-                {authError}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              className="w-full py-3 rounded-2xl bg-[#1f5c3a] hover:bg-[#14462b] text-white font-['Bricolage_Grotesque'] font-bold text-sm shadow-[3px_3px_0px_#211a16] transition-all flex items-center justify-center gap-2"
-            >
-              <span className="material-symbols-outlined text-[18px]">lock_open</span>
-              <span>Unlock Admin Console</span>
-            </button>
-          </form>
-
-          {/* Quick Bypass Button */}
-          <div className="mt-4 pt-4 border-t border-[#ede0d9]">
-            <button
-              onClick={() => {
-                setPin('1234');
-                setIsAuthenticated(true);
-                showToast('Super Admin authenticated.');
-              }}
-              className="w-full py-2 rounded-xl bg-[#fff8f5] hover:bg-[#ede0d9] text-xs font-['DM_Sans'] font-bold text-[#835400] transition-colors flex items-center justify-center gap-1.5"
-            >
-              <span className="material-symbols-outlined text-[16px]">verified_user</span>
-              <span>Quick Enter as Shafeeq K. (Super Admin)</span>
-            </button>
-
-            <Link
-              href="/"
-              className="inline-block mt-3 text-xs text-[#707971] hover:text-[#1f5c3a] underline font-['DM_Sans']"
-            >
-              ← Back to Customer Storefront
-            </Link>
-          </div>
-        </div>
-      </main>
-    );
-  }
-
-  // -------------------------------------------------------------
   // AUTHENTICATED ADMIN LAYOUT
   // -------------------------------------------------------------
   return (
@@ -330,8 +234,9 @@ export default function AdminPage() {
           onRefresh={refreshData}
           isLoading={isLoading}
           onLogout={() => {
-            setIsAuthenticated(false);
-            setPin('');
+            fetch('/api/admin/logout', { method: 'POST' }).finally(() => {
+              window.location.href = '/admin/login';
+            });
           }}
         />
 
