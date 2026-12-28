@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Icon from '@/components/brand/Icon';
 
 export default function AdminMarketingTab() {
   const [broadcastSent, setBroadcastSent] = useState(false);
@@ -159,7 +160,7 @@ export default function AdminMarketingTab() {
             disabled={broadcastSent}
             className="px-5 py-2.5 rounded-full bg-[#1f5c3a] hover:bg-[#14462b] text-[#F6F2E9] text-xs font-['Bricolage_Grotesque'] font-bold shadow-[2px_2px_0px_#1A1410] transition-all flex items-center gap-1.5 shrink-0"
           >
-            <span className="material-symbols-outlined text-[16px]">send</span>
+            <Icon name="send" size={16} />
             <span>
               {broadcastSent ? 'Broadcast Dispatched!' : 'Send WhatsApp Campaign Blast'}
             </span>

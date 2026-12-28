@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Icon from '@/components/brand/Icon';
 
 export default function AdminReviewsTab() {
   const [autoModOn, setAutoModOn] = useState(true);
@@ -72,9 +73,7 @@ export default function AdminReviewsTab() {
 
             <div className="flex items-center gap-1 my-2 text-[#F4A62A]">
               {[...Array(5)].map((_, i) => (
-                <span key={i} className="material-symbols-outlined text-[20px] fill-current">
-                  star
-                </span>
+                <Icon name="star" size={20} filled />
               ))}
             </div>
 
@@ -129,7 +128,7 @@ export default function AdminReviewsTab() {
                   : 'bg-[#F6F2E9] border border-[#c0c9bf] text-[#1A1410]'
               }`}
             >
-              <span className="material-symbols-outlined text-[16px]">psychology</span>
+              <Icon name="sparkle" size={16} />
               <span>{autoModOn ? 'AI Auto-Moderator: ON' : 'AI Auto-Moderator: OFF'}</span>
             </button>
           </div>
@@ -141,7 +140,7 @@ export default function AdminReviewsTab() {
         <div className="p-4 rounded-2xl bg-[#ffdad6] border border-[#B03A1E]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-full bg-[#B03A1E] text-[#F6F2E9] flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">security</span>
+              <Icon name="shield" size={20} />
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -172,7 +171,7 @@ export default function AdminReviewsTab() {
               }}
               className="px-4 py-1.5 rounded-full bg-[#B03A1E] text-[#F6F2E9] text-xs font-['Bricolage_Grotesque'] font-bold shadow-xs hover:bg-[#93000a] flex items-center gap-1"
             >
-              <span className="material-symbols-outlined text-[14px]">delete_forever</span>
+              <Icon name="trashX" size={14} />
               <span>Confirm Delete & Block IP</span>
             </button>
           </div>
@@ -201,24 +200,20 @@ export default function AdminReviewsTab() {
                   <div>
                     <h4 className="font-['DM_Sans'] font-bold text-sm text-[#1A1410] flex items-center gap-1.5">
                       {r.author}
-                      <span className="material-symbols-outlined text-[16px] text-[#1f5c3a]" title="Verified Buyer">
-                        verified
-                      </span>
+                      <Icon name="shield" size={16} className="text-[#1f5c3a]" title="Verified Buyer" />
                     </h4>
                     <p className="text-xs text-[#1A1410]/70">{r.city} • {r.date}</p>
                   </div>
 
                   <div className="flex items-center text-[#F4A62A]">
                     {[...Array(r.rating)].map((_, i) => (
-                      <span key={i} className="material-symbols-outlined text-[16px] fill-current">
-                        star
-                      </span>
+                      <Icon name="star" size={16} filled />
                     ))}
                   </div>
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-[#F6F2E9] border border-[#ede0d9] text-xs text-[#1f5c3a] font-bold mb-3 flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-[16px]">shopping_bag</span>
+                  <Icon name="bag" size={16} />
                   <span>{r.product}</span>
                 </div>
 
@@ -237,7 +232,7 @@ export default function AdminReviewsTab() {
                   className="text-xs font-bold text-[#1f5c3a] hover:underline flex items-center gap-0.5"
                 >
                   <span>Reply as Merchant</span>
-                  <span className="material-symbols-outlined text-[14px]">reply</span>
+                  <Icon name="reply" size={14} />
                 </button>
               </div>
             </div>

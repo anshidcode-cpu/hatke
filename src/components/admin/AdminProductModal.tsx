@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Product } from '@/lib/types';
+import Icon from '@/components/brand/Icon';
 
 interface AdminProductModalProps {
   isOpen: boolean;
@@ -126,7 +127,7 @@ export default function AdminProductModal({
             onClick={onClose}
             className="p-1.5 rounded-full hover:bg-[#ede0d9] text-[#1A1410]/70 transition-colors"
           >
-            <span className="material-symbols-outlined text-[20px]">close</span>
+            <Icon name="close" size={20} />
           </button>
         </div>
 
@@ -458,7 +459,7 @@ export default function AdminProductModal({
               onClick={() => handleSubmit('published')}
               className="px-5 py-2.5 rounded-full text-xs font-['Bricolage_Grotesque'] font-bold text-[#F6F2E9] bg-[#1f5c3a] hover:bg-[#14462b] shadow-[2px_2px_0px_#1A1410] transition-all flex items-center gap-1.5"
             >
-              <span className="material-symbols-outlined text-[16px]">cloud_done</span>
+              <Icon name="cloudDone" size={16} />
               <span>{isSubmitting ? 'Syncing...' : 'Publish to Live Bazaar'}</span>
             </button>
           </div>

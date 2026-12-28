@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { Order, OrderStatus } from '@/lib/types';
+import Icon from '@/components/brand/Icon';
 
 interface AdminOrdersTabProps {
   orders: Order[];
@@ -43,7 +44,7 @@ export default function AdminOrdersTab({
         <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs">
           <div className="flex items-center justify-between text-[#1A1410]/70 text-xs font-semibold mb-1">
             <span>Pending Rush</span>
-            <span className="material-symbols-outlined text-[16px] text-[#a2004e]">hourglass_top</span>
+            <Icon name="hourglass" size={16} className="text-[#a2004e]" />
           </div>
           <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#a2004e]">
             {pendingCount} Orders
@@ -54,7 +55,7 @@ export default function AdminOrdersTab({
         <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs">
           <div className="flex items-center justify-between text-[#1A1410]/70 text-xs font-semibold mb-1">
             <span>Processing / Packing</span>
-            <span className="material-symbols-outlined text-[16px] text-[#F4A62A]">inventory</span>
+            <Icon name="parcel" size={16} className="text-[#F4A62A]" />
           </div>
           <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#835400]">
             {processingCount} Orders
@@ -65,7 +66,7 @@ export default function AdminOrdersTab({
         <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs">
           <div className="flex items-center justify-between text-[#1A1410]/70 text-xs font-semibold mb-1">
             <span>Out for Delivery</span>
-            <span className="material-symbols-outlined text-[16px] text-[#1f5c3a]">local_shipping</span>
+            <Icon name="delivery" size={16} className="text-[#1f5c3a]" />
           </div>
           <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#1f5c3a]">
             {shippedCount} Orders
@@ -76,7 +77,7 @@ export default function AdminOrdersTab({
         <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs">
           <div className="flex items-center justify-between text-[#1A1410]/70 text-xs font-semibold mb-1">
             <span>Delivered</span>
-            <span className="material-symbols-outlined text-[16px] text-emerald-600">done_all</span>
+            <Icon name="doneAll" size={16} className="text-emerald-600" />
           </div>
           <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#1A1410]">
             {deliveredCount} Orders
@@ -239,7 +240,7 @@ export default function AdminOrdersTab({
                         className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors"
                         title="Ping on WhatsApp"
                       >
-                        <span className="material-symbols-outlined text-[16px]">chat</span>
+                        <Icon name="chat" size={16} />
                       </a>
                     </div>
                   </td>

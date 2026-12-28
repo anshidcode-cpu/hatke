@@ -14,6 +14,7 @@ import AdminMarketingTab from '@/components/admin/AdminMarketingTab';
 import AdminFestivalTab from '@/components/admin/AdminFestivalTab';
 import AdminReviewsTab from '@/components/admin/AdminReviewsTab';
 import AdminFinanceTab from '@/components/admin/AdminFinanceTab';
+import Icon from '@/components/brand/Icon';
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -262,7 +263,7 @@ export default function AdminPage() {
               type="submit"
               className="w-full py-3 rounded-2xl bg-[#1f5c3a] hover:bg-[#14462b] text-[#F6F2E9] font-['Bricolage_Grotesque'] font-bold text-sm shadow-[3px_3px_0px_#1A1410] transition-all flex items-center justify-center gap-2"
             >
-              <span className="material-symbols-outlined text-[18px]">lock_open</span>
+              <Icon name="lockOpen" size={18} />
               <span>Unlock Admin Console</span>
             </button>
           </form>
@@ -277,7 +278,7 @@ export default function AdminPage() {
               }}
               className="w-full py-2 rounded-xl bg-[#F6F2E9] hover:bg-[#ede0d9] text-xs font-['DM_Sans'] font-bold text-[#835400] transition-colors flex items-center justify-center gap-1.5"
             >
-              <span className="material-symbols-outlined text-[16px]">verified_user</span>
+              <Icon name="shield" size={16} />
               <span>Quick Enter as Shafeeq K. (Super Admin)</span>
             </button>
 
@@ -301,9 +302,7 @@ export default function AdminPage() {
       {/* Toast Notification Container */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 bg-[#1f5c3a] text-[#F6F2E9] rounded-2xl shadow-2xl border-2 border-[#F4A62A] animate-in fade-in slide-in-from-bottom-4 duration-200">
-          <span className="material-symbols-outlined text-[20px] text-[#F4A62A]">
-            check_circle
-          </span>
+          <Icon name="checkCircle" size={20} className="text-[#F4A62A]" />
           <span className="text-xs font-['DM_Sans'] font-bold">{toastMessage}</span>
         </div>
       )}

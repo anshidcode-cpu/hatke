@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Icon from '@/components/brand/Icon';
 
 type FestivalKey = 'vishu' | 'onam' | 'diwali' | 'monsoon' | 'standard';
 
@@ -107,9 +108,7 @@ export default function AdminFestivalTab() {
       {/* Toast Notification */}
       {showToast && (
         <div className="fixed top-6 right-6 z-50 flex items-center gap-3 p-4 bg-[#1f5c3a] text-[#F6F2E9] rounded-2xl shadow-2xl border-2 border-[#F4A62A] animate-in fade-in slide-in-from-top-4 duration-300">
-          <span className="material-symbols-outlined text-[24px] text-[#F4A62A]">
-            check_circle
-          </span>
+          <Icon name="checkCircle" size={24} className="text-[#F4A62A]" />
           <div>
             <h5 className="font-['Bricolage_Grotesque'] text-sm font-bold">
               Theme Published Live to Kerala Storefront!
@@ -142,7 +141,7 @@ export default function AdminFestivalTab() {
           onClick={handlePublishLive}
           className="px-6 py-3 rounded-full bg-[#1f5c3a] hover:bg-[#14462b] text-[#F6F2E9] font-['Bricolage_Grotesque'] font-bold text-sm shadow-[3px_3px_0px_#1A1410] hover:translate-y-[-1px] active:translate-y-[1px] transition-all flex items-center justify-center gap-2 shrink-0"
         >
-          <span className="material-symbols-outlined text-[18px]">publish</span>
+          <Icon name="upload" size={18} />
           <span>Publish Live to Storefront</span>
         </button>
       </div>
@@ -204,9 +203,7 @@ export default function AdminFestivalTab() {
 
             <label className="flex items-center justify-between cursor-pointer">
               <span className="text-xs font-['DM_Sans'] font-semibold text-[#1A1410] flex items-center gap-2">
-                <span className="material-symbols-outlined text-[16px] text-[#F4A62A]">
-                  auto_awesome
-                </span>
+                <Icon name="sparkle" size={16} className="text-[#F4A62A]" />
                 Festive Confetti Particles
               </span>
               <input
@@ -219,9 +216,7 @@ export default function AdminFestivalTab() {
 
             <label className="flex items-center justify-between cursor-pointer pt-2 border-t border-[#ede0d9]">
               <span className="text-xs font-['DM_Sans'] font-semibold text-[#1A1410] flex items-center gap-2">
-                <span className="material-symbols-outlined text-[16px] text-[#a2004e]">
-                  loyalty
-                </span>
+                <Icon name="tag" size={16} className="text-[#a2004e]" />
                 Floating Promotional Badge
               </span>
               <input
@@ -254,7 +249,7 @@ export default function AdminFestivalTab() {
                     : 'text-[#1A1410]/70 hover:text-[#1A1410]'
                 }`}
               >
-                <span className="material-symbols-outlined text-[14px]">desktop_windows</span>
+                <Icon name="monitor" size={14} />
                 <span>Desktop</span>
               </button>
               <button
@@ -265,7 +260,7 @@ export default function AdminFestivalTab() {
                     : 'text-[#1A1410]/70 hover:text-[#1A1410]'
                 }`}
               >
-                <span className="material-symbols-outlined text-[14px]">smartphone</span>
+                <Icon name="device" size={14} />
                 <span>Mobile</span>
               </button>
             </div>

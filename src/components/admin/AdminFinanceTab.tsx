@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Icon from '@/components/brand/Icon';
 
 export default function AdminFinanceTab() {
   const [exportingType, setExportingType] = useState<'csv' | 'pdf' | null>(null);
@@ -115,16 +116,12 @@ export default function AdminFinanceTab() {
             >
               {exportingType === 'csv' ? (
                 <>
-                  <span className="material-symbols-outlined text-[16px] animate-spin text-[#1f5c3a]">
-                    sync
-                  </span>
+                  <Icon name="sync" size={16} className="animate-spin text-[#1f5c3a]" />
                   <span>Preparing CSV...</span>
                 </>
               ) : (
                 <>
-                  <span className="material-symbols-outlined text-[16px] text-[#1f5c3a]">
-                    table_view
-                  </span>
+                  <Icon name="table" size={16} className="text-[#1f5c3a]" />
                   <span>Export GSTR-1 CSV</span>
                 </>
               )}
@@ -137,12 +134,12 @@ export default function AdminFinanceTab() {
             >
               {exportingType === 'pdf' ? (
                 <>
-                  <span className="material-symbols-outlined text-[16px] animate-spin">sync</span>
+                  <Icon name="sync" size={16} className="animate-spin" />
                   <span>Generating PDF...</span>
                 </>
               ) : (
                 <>
-                  <span className="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+                  <Icon name="document" size={16} />
                   <span>Export Tax Audit (PDF)</span>
                 </>
               )}
@@ -247,7 +244,7 @@ export default function AdminFinanceTab() {
                   </td>
                   <td className="py-3 px-4 text-right">
                     <span className="text-[11px] text-emerald-700 font-semibold flex items-center justify-end gap-1">
-                      <span className="material-symbols-outlined text-[14px]">check_circle</span>
+                      <Icon name="checkCircle" size={14} />
                       {row.gst}
                     </span>
                   </td>
@@ -262,7 +259,7 @@ export default function AdminFinanceTab() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-[#b1f1c4] text-[#004425] flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-[24px]">price_check</span>
+            <Icon name="rupee" size={24} />
           </div>
           <div>
             <h4 className="font-['Bricolage_Grotesque'] font-bold text-sm text-[#1A1410]">
@@ -276,7 +273,7 @@ export default function AdminFinanceTab() {
 
         <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-[#ffddb5] text-[#835400] flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-[24px]">local_shipping</span>
+            <Icon name="delivery" size={24} />
           </div>
           <div>
             <h4 className="font-['Bricolage_Grotesque'] font-bold text-sm text-[#1A1410]">
@@ -290,7 +287,7 @@ export default function AdminFinanceTab() {
 
         <div className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#ede0d9] shadow-xs flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-[#ffd9e1] text-[#a2004e] flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-[24px]">verified_user</span>
+            <Icon name="shield" size={24} />
           </div>
           <div>
             <h4 className="font-['Bricolage_Grotesque'] font-bold text-sm text-[#1A1410]">

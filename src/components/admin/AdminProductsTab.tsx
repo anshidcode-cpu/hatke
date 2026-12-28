@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { Product } from '@/lib/types';
 import { Package, ShoppingBag, TrendingUp, RotateCcw, Pencil, Trash2, Image as ImageIcon, Plus } from 'lucide-react';
 import AdminProductModal from './AdminProductModal';
+import Icon from '@/components/brand/Icon';
 
 interface AdminProductsTabProps {
   products: Product[];
@@ -281,9 +282,7 @@ export default function AdminProductsTab({
                               }}
                             />
                           ) : (
-                            <span className="material-symbols-outlined text-[18px] text-[#1A1410]/70">
-                              image
-                            </span>
+                            <Icon name="image" size={18} className="text-[#1A1410]/70" />
                           )}
                         </div>
                         <div className="min-w-0">
@@ -357,7 +356,7 @@ export default function AdminProductsTab({
                         {[84, 42, 63, 19, 31][idx % 5]} Sold
                       </div>
                       <span className="text-[10px] text-emerald-700 font-semibold flex items-center gap-0.5">
-                        <span className="material-symbols-outlined text-[12px]">trending_up</span>
+                        <Icon name="trend" size={12} />
                         Top Mover
                       </span>
                     </td>
@@ -373,7 +372,7 @@ export default function AdminProductsTab({
                           className="p-1.5 rounded-lg bg-[#F6F2E9] border border-[#ede0d9] hover:bg-[#ede0d9] text-[#1f5c3a] transition-colors"
                           title="Edit Product"
                         >
-                          <span className="material-symbols-outlined text-[16px]">edit</span>
+                          <Icon name="edit" size={16} />
                         </button>
                         <button
                           onClick={() => {
@@ -384,7 +383,7 @@ export default function AdminProductsTab({
                           className="p-1.5 rounded-lg bg-[#F6F2E9] border border-[#ede0d9] hover:bg-[#ffdad6] text-[#B03A1E] transition-colors"
                           title="Delete Product"
                         >
-                          <span className="material-symbols-outlined text-[16px]">delete</span>
+                          <Icon name="trash" size={16} />
                         </button>
                       </div>
                     </td>
