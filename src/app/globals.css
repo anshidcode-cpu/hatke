@@ -62,35 +62,7 @@
   --color-yellow-hover: var(--yellow-hover);
   --color-deep-black: var(--deep-black);
 
-  /* Stitch Spice Route Bazaar Palette */
-  --color-primary: #004425;
-  --color-primary-container: #1f5c3a;
-  --color-on-primary: #F6F2E9;
-  --color-on-primary-container: #94d2a7;
-  --color-primary-fixed: #b1f1c4;
-  --color-on-primary-fixed: #00210f;
-  --color-secondary: #835400;
-  --color-secondary-container: #F4A62A;
-  --color-on-secondary: #F6F2E9;
-  --color-on-secondary-container: #6c4500;
-  --color-secondary-fixed: #ffddb5;
-  --color-secondary-fixed-dim: #ffb956;
-  --color-on-secondary-fixed: #2a1800;
-  --color-tertiary: #780038;
-  --color-tertiary-container: #a2004e;
-  --color-on-tertiary: #F6F2E9;
-  --color-on-tertiary-container: #ffadc2;
-  --color-tertiary-fixed: #ffd9e1;
-  --color-surface: #F6F2E9;
-  --color-surface-container-lowest: #F6F2E9;
-  --color-surface-container-low: #fff1ea;
-  --color-surface-container: #F6F2E9;
-  --color-surface-container-high: #f3e6de;
-  --color-surface-container-highest: #ede0d9;
-  --color-on-surface: #1A1410;
-  --color-on-surface-variant: #404942;
-  --color-outline: #707971;
-  --color-outline-variant: #c0c9bf;
+
 
   --font-heading: 'Bricolage Grotesque', sans-serif;
   --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
