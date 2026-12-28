@@ -81,7 +81,6 @@ export default function AdminOrdersTab({
           <div className="text-2xl font-['Bricolage_Grotesque'] font-bold text-[#1A1410]">
             {deliveredCount} Orders
           </div>
-          <span className="text-[11px] text-emerald-700 font-bold">98.2% Satisfaction</span>
         </div>
       </div>
 

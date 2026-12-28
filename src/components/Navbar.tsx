@@ -13,7 +13,6 @@ import {
   Stamp,
   User,
   Heart,
-  Star,
   Home,
   Package,
   ShoppingCart,
@@ -284,11 +283,6 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
                         <div className="flex items-center gap-2 text-[10px] text-[#1A1410]/60 font-medium">
                           <span className="uppercase font-mono font-bold text-[#1F5C3A]">
                             {prod.category}
-                          </span>
-                          <span>•</span>
-                          <span className="flex items-center gap-0.5 text-[#F4A62A] font-bold">
-                            <Star className="w-2.5 h-2.5 fill-[#F4A62A]" />
-                            {prod.rating}
                           </span>
                         </div>
                       </div>

@@ -122,11 +122,6 @@ export default function WishlistDrawer({
                     </p>
                     <div className="flex items-center gap-2 mt-1">
                       <span className="text-sm font-black text-[#1A1410] font-hatke-title">₹{prod.price}</span>
-                      {prod.originalPrice && (
-                        <span className="text-[10px] text-[#1A1410]/50 line-through font-mono">
-                          ₹{prod.originalPrice}
-                        </span>
-                      )}
                     </div>
 
                     <div className="flex items-center gap-2 mt-2">

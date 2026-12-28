@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Product } from '@/lib/types';
-import { X, Star, Eye, ShoppingBag, Check, Sparkles, ShieldCheck, Truck, RotateCcw, MapPin, Heart } from 'lucide-react';
+import { X, Eye, ShoppingBag, Check, Sparkles, ShieldCheck, Truck, RotateCcw, MapPin, Heart } from 'lucide-react';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -165,12 +165,6 @@ export default function ProductDetailModal({
                   <span className="text-xs uppercase font-black tracking-wider text-[#1F5C3A]">
                     {product.category}
                   </span>
-                  <span className="text-xs text-[#1A1410]/40">•</span>
-                  <div className="flex items-center gap-1 text-xs font-black">
-                    <Star className="w-3.5 h-3.5 fill-[#F4A62A] text-[#1A1410]" />
-                    <span className="text-[#1A1410]">{product.rating}</span>
-                    <span className="text-[#1A1410]/50 font-mono">({product.reviewCount} reviews)</span>
-                  </div>
                 </div>
 
                 <h2 className="text-2xl sm:text-3xl font-black text-[#1A1410] font-hatke-title mb-2">
@@ -187,16 +181,6 @@ export default function ProductDetailModal({
                     <span className="text-3xl font-black text-[#1A1410] font-hatke-title">
                       ₹{product.price.toLocaleString('en-IN')}
                     </span>
-                    {product.originalPrice && (
-                      <span className="text-sm text-[#1A1410]/50 line-through font-mono">
-                        ₹{product.originalPrice.toLocaleString('en-IN')}
-                      </span>
-                    )}
-                    {product.discountPercent ? (
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#F4A62A] border border-[#1A1410] text-xs font-black text-[#1A1410]">
-                        Save {product.discountPercent}%
-                      </span>
-                    ) : null}
                   </div>
                   <span className="text-xs text-[#1F5C3A] font-bold mt-1 block">
                     ✓ Free postal delivery on orders above ₹999

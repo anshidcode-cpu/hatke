@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Product } from '@/lib/types';
-import { Star, Eye, Plus, Check, Sparkles } from 'lucide-react';
+import { Eye, Plus, Check, Sparkles } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
@@ -58,28 +58,16 @@ export default function ProductCard({ product, onSelect, onAddToCart, lang }: Pr
             <span>{product.traditionalArtTag}</span>
           </div>
         )}
-
-        {/* Discount Badge in Yellow (#F4A62A) with Black border */}
-        {product.discountPercent ? (
-          <div className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#F4A62A] border-2 border-[#1A1410] font-black text-[#1A1410] text-[10px] shadow-[2px_2px_0px_#1A1410] hatke-badge-tilt font-hatke-body">
-            -{product.discountPercent}% OFF
-          </div>
-        ) : null}
       </div>
 
       {/* Details Container */}
       <div className="p-4 flex-1 flex flex-col justify-between font-hatke-body bg-[#F6F2E9]">
         <div>
-          {/* Category & Rating */}
+          {/* Category */}
           <div className="flex items-center justify-between mb-1.5">
             <span className="text-[10px] uppercase font-black tracking-wider text-[#1F5C3A]">
               {product.category}
             </span>
-            <div className="flex items-center gap-1 text-[#F4A62A] text-xs font-black">
-              <Star className="w-3.5 h-3.5 fill-[#F4A62A] text-[#1A1410]" />
-              <span className="text-[#1A1410] font-bold">{product.rating}</span>
-              <span className="text-[#1A1410]/50 font-mono font-normal">({product.reviewCount})</span>
-            </div>
           </div>
 
           {/* Product Title */}
@@ -99,11 +87,6 @@ export default function ProductCard({ product, onSelect, onAddToCart, lang }: Pr
               <span className="text-lg font-black text-[#1A1410] font-hatke-title">
                 ₹{product.price.toLocaleString('en-IN')}
               </span>
-              {product.originalPrice && (
-                <span className="text-xs text-[#1A1410]/50 line-through font-mono">
-                  ₹{product.originalPrice.toLocaleString('en-IN')}
-                </span>
-              )}
             </div>
           </div>
 
