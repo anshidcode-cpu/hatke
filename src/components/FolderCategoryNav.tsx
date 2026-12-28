@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { CategoryFolder, Product } from '@/lib/types';
 import { ChevronLeft, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
+import Awning from '@/components/brand/Awning';
 
 interface FolderCategoryNavProps {
   categories: CategoryFolder[];
@@ -127,18 +128,8 @@ export default function FolderCategoryNav({
       id="categories"
       className="relative py-10 sm:py-16 bg-[#FAF8F0] text-[#1A1410] border-b-2 border-[#1A1410] scroll-mt-24 select-none"
     >
-      {/* Kada awning, built to the Ed03 p32 construction spec: U = 48 px, stripes always 1U wide,
-          hem a half circle of 1/2U, stripes vertical. Kada = Leaf + Coconut, everyday default.
-          Ink rail on top as the book's samples show. */}
-      <div aria-hidden="true" className="w-full h-12 flex overflow-hidden bg-[#F6F2E9] border-y-2 border-[#1A1410]">
-        {Array.from({ length: 24 }).map((_, i) => (
-          <div
-            key={i}
-            className="shrink-0 w-12 h-12 rounded-b-full"
-            style={{ backgroundColor: i % 2 === 0 ? '#1F5C3A' : '#F6F2E9' }}
-          />
-        ))}
-      </div>
+      {/* Kada awning (Ed03 p32 spec) as trim over the category rail. */}
+      <Awning colourway="kada" />
 
       <div className="max-w-4xl mx-auto px-3 sm:px-6 pt-5 font-hatke-body">
         {/* Amazon/Flipkart-style Curved Auto-Sliding Poster Carousel */}

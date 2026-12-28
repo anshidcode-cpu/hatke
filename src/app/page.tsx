@@ -12,6 +12,7 @@ import ProductDetailModal from '@/components/ProductDetailModal';
 import CartDrawer from '@/components/CartDrawer';
 import CheckoutModal from '@/components/CheckoutModal';
 import Footer from '@/components/Footer';
+import BazaarTape from '@/components/brand/BazaarTape';
 import WishlistDrawer from '@/components/WishlistDrawer';
 import { Product, CategoryFolder, CartItem, Order } from '@/lib/types';
 import { initialCategories, initialProducts } from '@/lib/seed-data';
@@ -427,10 +428,14 @@ export default function HomePage() {
           </section>
 
           {/* 5. Brand Vision Section */}
-          <section id="story" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t-2 border-[#1A1410] scroll-mt-24">
+          <section id="story" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
+            {/* Pattern v2 p3 item 3, the border strip in its other named role: tape. It is the
+                rule between the grid and the story instead of a plain hairline. */}
+            <BazaarTape cell={58} className="mb-12 border-y-2 border-[#1A1410]" />
+
             <div className="relative rounded-3xl p-8 sm:p-14 bg-[#F6F2E9] border-3 border-[#1A1410] shadow-[6px_6px_0px_#1A1410] overflow-hidden">
               <div className="max-w-2xl relative z-10">
-                <div style={{ transform: 'rotate(-9deg)' }} className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F6F2E9] border-2 border-[#1A1410] text-[#1A1410] text-xs font-black mb-4 shadow-[2px_2px_0px_#1A1410]">
+                <div className="hatke-tilt inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F6F2E9] border-2 border-[#1A1410] text-[#1A1410] text-xs font-black mb-4 shadow-[2px_2px_0px_#1A1410]">
                   <Sparkles className="w-3.5 h-3.5 text-[#1F5C3A]" />
                   <span>{lang === 'ml' ? 'ബ്രാൻഡ് ദർശനം' : 'DESI AT HEART • EDITION 02 • 2026'}</span>
                 </div>

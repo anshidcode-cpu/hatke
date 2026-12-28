@@ -3,6 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowUp, Truck, ShieldCheck, Package } from 'lucide-react';
+import BazaarPattern from '@/components/brand/BazaarPattern';
+import BazaarTape from '@/components/brand/BazaarTape';
 
 interface FooterProps {
   lang?: 'en' | 'ml';
@@ -26,15 +28,16 @@ export default function Footer({ lang, onSelectCategory }: FooterProps) {
 
   return (
     <footer className="w-full bg-[#1F5C3A] text-[#F6F2E9] border-t-4 border-[#1A1410] select-none overflow-hidden pb-16 md:pb-0">
-      {/* The Hatke Bazaar tile pattern. Cropped at 300 dpi from the Ed03 p31 pattern sheet itself:
-          four whole columns by all six rows, taken from inside the sheet so no motif is clipped and
-          the sheet's rounded outer corners are not included. One cell is 58 px on screen, the book's
-          tile size, so the motifs stay legible instead of reading as texture. */}
-      <div
-        aria-hidden="true"
-        className="w-full h-[348px] border-y-2 border-[#1A1410] bg-[#F6F2E9] bg-repeat-x bg-left-top"
-        style={{ backgroundImage: 'url(/brand/pattern-tiles.png)', backgroundSize: '232px auto' }}
-      />
+      {/* Pattern v2 p3 item 3: the border strip, which the book puts on "tape, website footer,
+          receipt edge". It is the footer's top edge, so it sits here as the footer's own rule. */}
+      <BazaarTape cell={58} />
+
+      {/* Pattern v2 p3 item 1: the Everyday tile field. Seven columns at the book's 58 px cell,
+          so the unit is 406 px wide and no motif repeats inside a 390 px viewport. The book draws
+          this field as a bleed, so the strip above and below closes it the way a kasavu border
+          closes a cloth: the band is framed, not cropped. */}
+      <BazaarPattern cell={58} />
+      <BazaarTape cell={58} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 font-hatke-body">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
