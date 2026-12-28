@@ -131,7 +131,7 @@ export default function FolderCategoryNav({
           receipt edge, like a kasavu border". Asset cropped from the supplied PDF, not redrawn. */}
       <div
         aria-hidden="true"
-        className="w-full h-8 sm:h-10 border-b-2 border-[#1A1410] bg-[#F6F2E9] bg-repeat-x bg-left"
+        className="w-full h-8 sm:h-10 border-y-2 border-[#1A1410] bg-[#F6F2E9] bg-repeat-x bg-left"
         style={{ backgroundImage: 'url(/brand/pattern-tape.png)', backgroundSize: 'auto 100%' }}
       />
 
