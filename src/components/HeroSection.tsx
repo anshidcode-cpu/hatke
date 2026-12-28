@@ -324,6 +324,29 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
     };
   }, [isMobileMode, onProgressUpdate, pushSceneScroll, setEmbedPaused]);
 
+  // 5. Publish the empty space at the bottom of the exit panel as a CSS variable so the store
+  // content can meet the quote card exactly, in any language and at any viewport height.
+  useEffect(() => {
+    const measure = () => {
+      const panel = exitOverlayRef.current;
+      const card = quoteCardRef.current;
+      if (!panel || !card) return;
+      // offsetTop/offsetHeight are unaffected by the card's animated transform.
+      const gap = Math.max(0, panel.clientHeight - (card.offsetTop + card.offsetHeight));
+      document.documentElement.style.setProperty('--hero-exit-gap', `${Math.round(gap)}px`);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    // border-box so a change in the card's padding or a wrapping text block both re-measure.
+    if (exitOverlayRef.current) observer.observe(exitOverlayRef.current, { box: 'border-box' });
+    if (quoteCardRef.current) observer.observe(quoteCardRef.current, { box: 'border-box' });
+    window.addEventListener('resize', measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [lang]);
+
   const cycleMood = () => {
     const order: MoodKey[] = ['golden', 'studio', 'night'];
     const next = order[(order.indexOf(mood) + 1) % order.length];

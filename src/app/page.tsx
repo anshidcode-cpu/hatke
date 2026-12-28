@@ -74,11 +74,9 @@ export default function HomePage() {
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     if (typeof window !== 'undefined' && window.scrollY > window.innerHeight * 1.2) {
-      if (navbarRef.current) {
-        navbarRef.current.style.opacity = '1';
-        navbarRef.current.style.pointerEvents = 'auto';
-        navbarRef.current.style.transform = 'translateY(0px)';
-      }
+      const root = document.documentElement;
+      root.style.setProperty('--navbar-reveal', '1');
+      root.style.setProperty('--navbar-pe', 'auto');
     }
 
     return () => window.removeEventListener('scroll', handleScroll);
@@ -157,21 +155,18 @@ export default function HomePage() {
 
   const handleHeroProgressUpdate = useCallback(
     ({ progress, isExited }: HeroProgressInfo) => {
-      const exitStart = 0.75;
-      const fade = progress > exitStart ? Math.min(1, (progress - exitStart) / (0.96 - exitStart)) : 0;
+      // The quote card arrives between 0.77 and 0.91, so the navbar only starts after that.
+      // The two never cross-fade in the same band.
+      const exitStart = 0.91;
+      const fade = progress > exitStart ? Math.min(1, (progress - exitStart) / (0.98 - exitStart)) : 0;
       const easeFade = fade < 0.5 ? 2 * fade * fade : 1 - Math.pow(-2 * fade + 2, 2) / 2;
+      const reveal = isExited || progress >= 0.95 ? 1 : easeFade;
 
-      if (navbarRef.current) {
-        if (isExited || progress >= 0.95) {
-          navbarRef.current.style.opacity = '1';
-          navbarRef.current.style.pointerEvents = 'auto';
-          navbarRef.current.style.transform = 'translateY(0px)';
-        } else {
-          navbarRef.current.style.opacity = String(easeFade);
-          navbarRef.current.style.pointerEvents = easeFade > 0.4 ? 'auto' : 'none';
-          navbarRef.current.style.transform = `translateY(${(1 - easeFade) * -12}px)`;
-        }
-      }
+      // Single owner for the header's visibility: CSS variables, so a React re-render cannot
+      // reset an imperatively written style back to hidden.
+      const root = document.documentElement;
+      root.style.setProperty('--navbar-reveal', reveal.toFixed(3));
+      root.style.setProperty('--navbar-pe', reveal > 0.4 ? 'auto' : 'none');
     },
     []
   );
@@ -223,7 +218,7 @@ export default function HomePage() {
         <HeroSection lang={lang} onProgressUpdate={handleHeroProgressUpdate} />
 
         {/* 2. Store Content in Clean Theme */}
-        <div id="store-content" className="relative z-30 bg-[#F6F2E9] -mt-[max(0px,calc(50dvh-230px))] md:mt-0">
+        <div id="store-content" className="relative z-30 bg-[#F6F2E9] -mt-[var(--hero-exit-gap,0px)] md:mt-0">
           {/* Flipkart-style Sticky Category Icon Strip */}
           <CategoryStrip
             activeSlug={selectedFilterCategory}
@@ -275,7 +270,7 @@ export default function HomePage() {
           />
 
           {/* 4. Complete Catalog & Filtering Grid */}
-          <section id="products" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
+          <section id="products" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-0">
             {/* Promo Banner Card in Edition 03 Mango */}
             <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-[#F4A62A] border-3 border-[#1A1410] shadow-[5px_5px_0px_#1A1410] flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative">
               <div className="max-w-xl z-10">
@@ -427,7 +422,7 @@ export default function HomePage() {
           </section>
 
           {/* 5. Brand Vision Section */}
-          <section id="story" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t-2 border-[#111827] scroll-mt-24">
+          <section id="story" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t-2 border-[#111827] scroll-mt-0">
             <div className="relative rounded-3xl p-8 sm:p-14 bg-[#FFFFFF] border-3 border-[#111827] shadow-[6px_6px_0px_#111827] overflow-hidden">
               <div className="max-w-2xl relative z-10">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FACC15] border-2 border-[#111827] text-[#111827] text-xs font-black mb-4 shadow-[2px_2px_0px_#111827]">

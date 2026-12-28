@@ -128,7 +128,7 @@ export default function CommerceFeed({
   return (
     <section
       id="deals-feed"
-      className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto font-hatke-body scroll-mt-32"
+      className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto font-hatke-body scroll-mt-0"
     >
       {/* DeoDap-Style Quick Budget & Value Zone Cards (3-up Grid) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">

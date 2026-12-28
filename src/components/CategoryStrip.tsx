@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   LayoutGrid,
   Tag,
@@ -28,6 +28,21 @@ export default function CategoryStrip({
   lang,
   onSelectCategory,
 }: CategoryStripProps) {
+  const stripRef = useRef<HTMLDivElement>(null);
+
+  // Publish this strip's own height so scroll padding can clear navbar + strip together.
+  useEffect(() => {
+    const el = stripRef.current;
+    if (!el) return;
+    const apply = () => {
+      document.documentElement.style.setProperty('--strip-h', `${Math.round(el.getBoundingClientRect().height)}px`);
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const items = [
     {
       id: 'all',
@@ -113,7 +128,7 @@ export default function CategoryStrip({
   ];
 
   return (
-    <div className="sticky top-[104px] md:top-[62px] z-30 w-full bg-[#FFFFFF]/95 backdrop-blur-sm border-b-2 border-[#111827] shadow-[0_2px_0_rgba(17,24,39,0.08)] select-none">
+    <div ref={stripRef} className="sticky top-[var(--navbar-h,104px)] z-30 w-full bg-[#FFFFFF]/95 backdrop-blur-sm border-b-2 border-[#111827] shadow-[0_2px_0_rgba(17,24,39,0.08)] select-none">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center gap-2 sm:gap-3 overflow-x-auto scrollbar-none font-hatke-body">
         {items.map((item) => {
           const IconComp = item.icon;

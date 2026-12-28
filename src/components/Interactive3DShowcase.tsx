@@ -121,7 +121,7 @@ export default function Interactive3DShowcase({
   };
 
   return (
-    <section id="showcase" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24 font-hatke-body">
+    <section id="showcase" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-0 font-hatke-body">
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div>

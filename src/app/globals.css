@@ -307,3 +307,15 @@ body {
 .animate-fadeIn {
   animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* One measured sticky stack: the real navbar height plus the category strip height. */
+html {
+  scroll-padding-top: calc(var(--navbar-h, 104px) + var(--strip-h, 58px));
+}
+
+/* Header and bottom bar take their interactivity from the same variable as their visibility,
+   so one owner controls both. */
+#main-top-navbar,
+nav[aria-label="Mobile Navigation"] {
+  pointer-events: var(--navbar-pe, none);
+}

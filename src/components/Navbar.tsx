@@ -58,25 +58,23 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
 
   useImperativeHandle(ref, () => headerRef.current as HTMLElement);
 
-  // Sync mobile bottom nav visibility with header opacity/pointerEvents controlled by parent scroll
+  // Publish the real header height so the sticky category strip and scroll padding can use one
+  // measured value instead of a hard-coded 104px.
   useEffect(() => {
     const header = headerRef.current;
-    const bottomNav = bottomNavRef.current;
-    if (!header || !bottomNav) return;
-
-    const syncVisibility = () => {
-      const op = header.style.opacity || '0';
-      const pe = header.style.pointerEvents || 'none';
-      bottomNav.style.opacity = op;
-      bottomNav.style.pointerEvents = pe;
-      bottomNav.style.transform = Number(op) > 0.05 ? 'translateY(0px)' : 'translateY(100%)';
+    if (!header) return;
+    const apply = () => {
+      document.documentElement.style.setProperty('--navbar-h', `${Math.round(header.getBoundingClientRect().height)}px`);
     };
-
-    syncVisibility();
-    const observer = new MutationObserver(syncVisibility);
-    observer.observe(header, { attributes: true, attributeFilter: ['style'] });
-    return () => observer.disconnect();
-  }, []);
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(header);
+    window.addEventListener('resize', apply);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', apply);
+    };
+  }, [lang]);
 
   // Close search dropdown when clicking outside
   useEffect(() => {
@@ -158,9 +156,10 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
       id="main-top-navbar"
       className="fixed top-0 left-0 right-0 z-50 w-full bg-[#FFFFFF] border-b-2 border-[#111827]/15 shadow-xs select-none transition-[opacity,transform] duration-200 pointer-events-none"
       style={{
-        opacity: initialVisible ? 1 : 0,
-        pointerEvents: initialVisible ? 'auto' : 'none',
-        transform: initialVisible ? 'translateY(0px)' : 'translateY(-12px)',
+        opacity: initialVisible ? 1 : 'var(--navbar-reveal, 0)',
+        transform: initialVisible
+          ? 'translateY(0px)'
+          : 'translateY(calc((1 - var(--navbar-reveal, 0)) * -12px))',
       }}
     >
       {/* Main Bar */}
@@ -485,9 +484,10 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
       aria-label="Mobile Navigation"
       className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#FAF8F0] border-t border-[#111827]/15 shadow-[0_-2px_10px_rgba(0,0,0,0.06)] select-none transition-[opacity,transform] duration-200"
       style={{
-        opacity: initialVisible ? 1 : 0,
-        pointerEvents: initialVisible ? 'auto' : 'none',
-        transform: initialVisible ? 'translateY(0px)' : 'translateY(100%)',
+        opacity: initialVisible ? 1 : 'var(--navbar-reveal, 0)',
+        transform: initialVisible
+          ? 'translateY(0px)'
+          : 'translateY(calc((1 - var(--navbar-reveal, 0)) * 100%))',
       }}
     >
       <div className="grid grid-cols-5 divide-x divide-[#111827]/15 py-2">

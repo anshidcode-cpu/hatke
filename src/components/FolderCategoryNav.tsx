@@ -125,7 +125,7 @@ export default function FolderCategoryNav({
   return (
     <section
       id="categories"
-      className="relative py-10 sm:py-16 bg-[#FAF8F0] text-[#111827] border-b-2 border-[#111827] scroll-mt-24 select-none"
+      className="relative py-10 sm:py-16 bg-[#FAF8F0] text-[#111827] border-b-2 border-[#111827] scroll-mt-0 select-none"
     >
       {/* Official Edition 03 Leaf & Coconut Scalloped Awning (PDF p.32 & Storefront Mockup) */}
       <div className="w-full h-5 sm:h-6 flex overflow-hidden border-b-2 border-[#111827] bg-[#F6F2E9]">
