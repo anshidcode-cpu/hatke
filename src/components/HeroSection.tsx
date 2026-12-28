@@ -536,7 +536,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
               </span>
             </div>
 
-            <blockquote className="text-3xl sm:text-5xl md:text-[3.25rem] font-black leading-[1.15] tracking-tight text-[#1A1410] font-hatke-title">
+            <blockquote className="hatke-headline text-[#1A1410] font-hatke-title">
               {lang === 'ml' ? (
                 <>
                   “സാധാരണ കാര്യങ്ങൾ എവിടെയും കിട്ടും. ദിവസവും{' '}

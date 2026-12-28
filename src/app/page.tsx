@@ -323,7 +323,7 @@ export default function HomePage() {
                   <Grid className="w-3.5 h-3.5 text-[#F4A62A]" />
                   <span>{lang === 'ml' ? 'സമ്പൂർണ്ണ കാറ്റലോഗ്' : 'CURATED DESI BAZAAR'}</span>
                 </div>
-                <h2 className="text-3xl sm:text-5xl font-black text-[#1A1410] font-hatke-title">
+                <h2 className="hatke-headline text-[#1A1410] font-hatke-title">
                   {lang === 'ml' ? 'അല്പം ഹട്കെ, തികച്ചും ഉപകാരം' : 'Thoda hatke, poora useful.'}
                 </h2>
               </div>
@@ -439,7 +439,7 @@ export default function HomePage() {
                   <Sparkles className="w-3.5 h-3.5 text-[#1F5C3A]" />
                   <span>{lang === 'ml' ? 'ബ്രാൻഡ് ദർശനം' : 'DESI AT HEART • EDITION 02 • 2026'}</span>
                 </div>
-                <h2 className="text-4xl sm:text-6xl font-black font-hatke-title text-[#1A1410] mb-4 leading-tight">
+                <h2 className="hatke-headline font-hatke-title text-[#1A1410] mb-4">
                   {lang === 'ml'
                     ? 'വ്യത്യസ്തത നമ്മുടെ ദേശിയിലാണ്.'
                     : 'Different is in our desi.'}

@@ -19,6 +19,17 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/* Ed03 p29, "Only three sizes". Website row: Large 40 px, leading 1.05, tracking -1%,
+   weight ExtraBold. Applied to hero and section headlines only - the rest of the page keeps
+   its existing type. Medium (24 px / 1.2 / 0 / Bold) and Small (16 px / 1.5 / 0 / Regular)
+   are the book's other two sizes and are not introduced here. */
+.hatke-headline {
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-weight: 800;
+}
+
 /* ============================================================ */
 /* HATKE OFFICIAL BRAND DESIGN SYSTEM                           */
 /* Core Palette: Green, Yellow, White & Selective Black         */
