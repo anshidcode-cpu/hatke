@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Product } from '@/lib/types';
-import { Star, Eye, Plus, Check, Sparkles } from 'lucide-react';
+import { Star, Plus, Check, Sparkles } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
@@ -34,22 +34,6 @@ export default function ProductCard({ product, onSelect, onAddToCart, lang }: Pr
           className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-sm"
           loading="lazy"
         />
-
-        {/* 3D badge (Leaf Green #1F5C3A with White text) */}
-        {product.is3dAvailable && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onSelect(product);
-            }}
-            className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#1F5C3A] text-white border-2 border-[#111827] text-[10px] font-black tracking-wider flex items-center gap-1 shadow-[1.5px_1.5px_0px_#111827] cursor-pointer hover:bg-[#14462B] active:translate-y-[1px]"
-            title="Inspect in 360° View"
-          >
-            <Eye className="w-3 h-3 text-[#FACC15]" />
-            <span>360° VIEW</span>
-          </button>
-        )}
 
         {/* Traditional / Desi Find Tag (Yellow #FACC15 with Black text) */}
         {product.traditionalArtTag && (

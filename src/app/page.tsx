@@ -6,7 +6,6 @@ import HeroSection, { HeroProgressInfo } from '@/components/HeroSection';
 import FolderCategoryNav from '@/components/FolderCategoryNav';
 import CategoryStrip from '@/components/CategoryStrip';
 import CommerceFeed from '@/components/CommerceFeed';
-import Interactive3DShowcase from '@/components/Interactive3DShowcase';
 import ProductCard from '@/components/ProductCard';
 import ProductDetailModal from '@/components/ProductDetailModal';
 import CartDrawer from '@/components/CartDrawer';
@@ -15,7 +14,7 @@ import Footer from '@/components/Footer';
 import WishlistDrawer from '@/components/WishlistDrawer';
 import { Product, CategoryFolder, CartItem, Order } from '@/lib/types';
 import { initialCategories, initialProducts } from '@/lib/seed-data';
-import { Sparkles, Eye, ShieldCheck, Grid, ShoppingBag, ArrowUp, Tag } from 'lucide-react';
+import { Sparkles, ShieldCheck, Grid, ShoppingBag, ArrowUp, Tag } from 'lucide-react';
 
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>(initialProducts);
@@ -265,15 +264,6 @@ export default function HomePage() {
             lang={lang}
           />
 
-          {/* 3. 3D Interactive Turntable */}
-          <Interactive3DShowcase
-            products={products}
-            onAddToCart={(p) => handleAddToCart(p, 1)}
-            onInstantBuy={(p) => handleBuyNow(p, 1)}
-            onSelectProduct={(p) => setSelectedProduct(p)}
-            lang={lang}
-          />
-
           {/* 4. Complete Catalog & Filtering Grid */}
           <section id="products" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
             {/* Promo Banner Card in Edition 03 Mango */}
@@ -339,18 +329,6 @@ export default function HomePage() {
                 >
                   <Tag className="w-3.5 h-3.5 text-[#1F5C3A]" />
                   <span>{lang === 'ml' ? '₹499 താഴെ' : 'Under ₹499'}</span>
-                </button>
-
-                <button
-                  onClick={() => setOnly3D(!only3D)}
-                  className={`px-3.5 py-2 rounded-full text-xs font-black border-2 border-[#111827] transition-all flex items-center gap-1.5 cursor-pointer ${
-                    only3D
-                      ? 'bg-[#1F5C3A] text-white shadow-[2px_2px_0px_#111827]'
-                      : 'bg-[#FFFFFF] text-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#FAF9F6]'
-                  }`}
-                >
-                  <Eye className="w-3.5 h-3.5 text-[#FACC15]" />
-                  <span>3D Ready Only</span>
                 </button>
 
                 <select

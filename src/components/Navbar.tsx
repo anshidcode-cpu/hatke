@@ -452,14 +452,6 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
             <span>{lang === 'ml' ? '9 കാറ്റഗറി സ്റ്റാമ്പുകൾ' : '9 Craft Stamps'}</span>
           </a>
           <a
-            href="#showcase"
-            onClick={(e) => scrollToSection(e, 'showcase')}
-            className="flex items-center gap-2 p-2.5 rounded-xl border-2 border-[#111827] bg-[#FAF9F6] font-bold text-xs hover:bg-[#FACC15]"
-          >
-            <Sparkles className="w-4 h-4 text-[#1F5C3A]" />
-            <span>{lang === 'ml' ? '3D കാർഖാന' : '3D Karkhana'}</span>
-          </a>
-          <a
             href="#products"
             onClick={(e) => scrollToSection(e, 'products')}
             className="flex items-center gap-2 p-2.5 rounded-xl border-2 border-[#111827] bg-[#FAF9F6] font-bold text-xs hover:bg-[#FACC15]"

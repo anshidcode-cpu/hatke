@@ -8,7 +8,6 @@ import {
   Laptop,
   Gamepad2,
   Home,
-  Eye,
   Sparkles,
   Flame,
 } from 'lucide-react';
@@ -100,15 +99,6 @@ export default function CategoryStrip({
       tint: '#D5E6B5',
       isActive: false,
       action: () => onSelectCategory('all', { under499: false, is3d: false, targetId: 'categories' }),
-    },
-    {
-      id: '3d',
-      label: lang === 'ml' ? '360° വ്യൂ' : '360° Ready',
-      badge: '3D',
-      icon: Eye,
-      tint: '#1F5C3A',
-      isActive: only3D,
-      action: () => onSelectCategory('all', { under499: false, is3d: true, targetId: 'products' }),
     },
   ];
 

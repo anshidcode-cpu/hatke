@@ -3,7 +3,7 @@
 import React, { useRef } from 'react';
 import { Product } from '@/lib/types';
 import ProductCard from '@/components/ProductCard';
-import { ChevronLeft, ChevronRight, ArrowRight, Flame, Sparkles, Tag, Eye } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight, Flame, Sparkles, Tag } from 'lucide-react';
 
 interface CommerceFeedProps {
   products: Product[];
@@ -130,8 +130,8 @@ export default function CommerceFeed({
       id="deals-feed"
       className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto font-hatke-body scroll-mt-32"
     >
-      {/* DeoDap-Style Quick Budget & Value Zone Cards (3-up Grid) */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
+      {/* DeoDap-Style Quick Budget & Value Zone Cards (2-up Grid) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
         <button
           type="button"
           onClick={() => onQuickFilter({ category: 'all', under499: true, is3d: false, sort: 'price-asc' })}
@@ -176,27 +176,6 @@ export default function CommerceFeed({
           </span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => onQuickFilter({ category: 'all', under499: false, is3d: true, sort: 'featured' })}
-          className="text-left p-5 rounded-2xl bg-[#FCE3B0] border-2 border-[#111827] shadow-[4px_4px_0px_#111827] hover:-translate-y-0.5 transition-all cursor-pointer flex items-center justify-between gap-3"
-        >
-          <div>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1F5C3A] text-[#FFFFFF] text-[10px] font-black uppercase tracking-wider mb-1.5">
-              <Eye className="w-3 h-3 text-[#F4A62A]" />
-              <span>360° Interactive</span>
-            </span>
-            <h4 className="text-xl font-black text-[#1A1410] font-hatke-title">
-              {lang === 'ml' ? '360° കറക്കി കാണാം' : 'Inspect Before You Pay'}
-            </h4>
-            <p className="text-xs font-bold text-[#1A1410]/80 mt-0.5">
-              Rotate craft details &amp; check exact arrival dates
-            </p>
-          </div>
-          <span className="w-9 h-9 rounded-full bg-[#FFFFFF] border-2 border-[#111827] flex items-center justify-center shrink-0">
-            <ArrowRight className="w-4 h-4 text-[#1F5C3A] stroke-[2.5]" />
-          </span>
-        </button>
       </div>
 
       {/* Rail 1: DeoDap Value Deals */}

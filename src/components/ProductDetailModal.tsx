@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Product } from '@/lib/types';
-import { X, Star, Eye, ShoppingBag, Check, Sparkles, ShieldCheck, Truck, RotateCcw, MapPin, Heart } from 'lucide-react';
+import { X, Star, ShoppingBag, Check, Sparkles, ShieldCheck, Truck, RotateCcw, MapPin, Heart } from 'lucide-react';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -125,13 +125,6 @@ export default function ProductDetailModal({
                   alt={product.name}
                   className="w-full h-full object-contain drop-shadow-sm"
                 />
-
-                {product.is3dAvailable && (
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#1F5C3A] text-white border-2 border-[#111827] text-xs font-black tracking-wider flex items-center gap-1.5 shadow-[1.5px_1.5px_0px_#111827]">
-                    <Eye className="w-3.5 h-3.5 text-[#F4A62A]" />
-                    <span>360° WORKSHOP READY</span>
-                  </div>
-                )}
 
                 {product.traditionalArtTag && (
                   <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#F4A62A] text-[#1A1410] border-2 border-[#111827] text-xs font-black shadow-[1.5px_1.5px_0px_#111827] flex items-center gap-1.5">
