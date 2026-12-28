@@ -217,8 +217,11 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
       const hudVisible = p > 0.05 && p < 0.78;
 
       if (sceneLayerRef.current) {
-        sceneLayerRef.current.style.opacity = sceneHidden ? '0' : String(1 - exitFade);
-        sceneLayerRef.current.style.visibility = sceneHidden ? 'hidden' : 'visible';
+        // The storefront stays behind the closing quote, dimmed rather than faded to nothing,
+        // so the last frame of the hero is the shop itself and not an empty cream field.
+        const sceneDim = 1 - exitFade * 0.55;
+        sceneLayerRef.current.style.opacity = sceneDim.toFixed(3);
+        sceneLayerRef.current.style.visibility = 'visible';
       }
 
       if (exitOverlayRef.current) {
@@ -544,8 +547,14 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
         {/* End-of-Scroll Hatke Coconut (#F6F2E9) Canvas + Official Brand Quote */}
         <div
           ref={exitOverlayRef}
-          className="absolute inset-0 z-30 flex flex-col items-center justify-end px-6 pt-16 pb-[calc(env(safe-area-inset-bottom,0px)+80px)] sm:pb-10 bg-[#FAF9F6] will-change-[opacity]"
-          style={{ opacity: 0, visibility: 'hidden', pointerEvents: 'none' }}
+          className="absolute inset-0 z-30 flex flex-col items-center justify-end px-6 pt-16 pb-[calc(env(safe-area-inset-bottom,0px)+80px)] sm:pb-10 will-change-[opacity]"
+          style={{
+            opacity: 0,
+            visibility: 'hidden',
+            pointerEvents: 'none',
+            background:
+              'linear-gradient(to top, rgba(250,249,246,0.97) 0%, rgba(250,249,246,0.88) 42%, rgba(250,249,246,0.35) 100%)',
+          }}
         >
           <div
             ref={quoteCardRef}
