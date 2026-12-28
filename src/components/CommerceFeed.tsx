@@ -100,7 +100,7 @@ function ProductRail({
         className="flex gap-4 overflow-x-auto pb-3 pt-1 snap-x snap-mandatory scrollbar-none"
       >
         {items.map((product) => (
-          <div key={product.id} className="w-[240px] sm:w-[270px] shrink-0 snap-start">
+          <div key={product.id} className="w-[calc((100%-1rem)/2)] sm:w-[270px] shrink-0 snap-start">
             <ProductCard
               product={product}
               onSelect={onSelect}

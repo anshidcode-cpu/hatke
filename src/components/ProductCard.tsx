@@ -93,7 +93,7 @@ export default function ProductCard({ product, onSelect, onAddToCart, lang }: Pr
         </div>
 
         {/* Pricing & Add to Cart (Bright Yellow Button #FACC15 with Deep Black text) */}
-        <div className="mt-4 pt-3 border-t border-[#111827]/15 flex items-center justify-between">
+        <div className="mt-4 pt-3 border-t border-[#111827]/15 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
           <div>
             <div className="flex items-baseline gap-1.5">
               <span className="text-lg font-black text-[#111827] font-hatke-title">
@@ -113,7 +113,7 @@ export default function ProductCard({ product, onSelect, onAddToCart, lang }: Pr
           {/* Add to Cart button in Yellow / Green */}
           <button
             onClick={handleAdd}
-            className={`px-3.5 py-1.5 rounded-full font-black text-xs border-2 border-[#111827] transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`shrink-0 px-3.5 py-1.5 rounded-full font-black text-xs border-2 border-[#111827] transition-all flex items-center gap-1.5 cursor-pointer ${
               added
                 ? 'bg-[#1F5C3A] text-white shadow-[1px_1px_0px_#111827]'
                 : 'bg-[#FACC15] text-[#111827] shadow-[2.5px_2.5px_0px_#111827] hover:bg-[#EAB308] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[0.5px_0.5px_0px_#111827]'
