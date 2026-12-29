@@ -251,6 +251,14 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
   // Intro UI fade out early in scroll
   const introFade = Math.max(0, 1 - progress / 0.15);
 
+  // Smooth volumetric doorway light-ray intensity during door-opening phase
+  const volumetricStrength =
+    progress <= 0.60
+      ? 0
+      : progress < 0.85
+      ? (progress - 0.60) / 0.25
+      : Math.max(0, 1 - (progress - 0.85) / 0.15);
+
   const getLocationLabel = () => {
     if (progress < 0.28) {
       return lang === 'ml' ? '🏮 വിളക്കുകളുടെ നിര' : '🏮 Lantern Row';
@@ -292,7 +300,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
           </div>
         )}
 
-        {/* Dual-responsive Video Layer */}
+        {/* Dual-responsive Denoised Video Layer */}
         <video
           ref={videoRef}
           preload="auto"
@@ -300,7 +308,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
           playsInline
           disablePictureInPicture
           disableRemotePlayback
-          className={`w-full h-full object-cover filter contrast-[1.03] brightness-[1.02] transform-gpu will-change-transform transition-opacity duration-500 ${
+          className={`w-full h-full object-cover filter brightness-[1.01] saturate-[1.03] transform-gpu will-change-transform transition-opacity duration-500 ${
             isVideoReady ? 'opacity-100' : 'opacity-0'
           }`}
         >
@@ -314,6 +322,31 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
             type="video/mp4"
           />
         </video>
+
+        {/* Smooth Real Volumetric Light Rays Overlay (Doorway Opening) */}
+        {volumetricStrength > 0.01 && (
+          <div
+            className="absolute inset-0 pointer-events-none overflow-hidden mix-blend-screen transition-opacity duration-150"
+            style={{ opacity: volumetricStrength * 0.85 }}
+          >
+            {/* Central warm doorway glow */}
+            <div
+              className="absolute left-1/2 top-[34%] -translate-x-1/2 -translate-y-1/2 w-[120vw] sm:w-[75vw] h-[75vh] rounded-full blur-3xl"
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(255, 246, 214, 0.55) 0%, rgba(244, 166, 42, 0.22) 36%, rgba(244, 166, 42, 0.05) 62%, transparent 78%)',
+              }}
+            />
+            {/* Soft fanning volumetric sunbeams (zero blocks, silky smooth) */}
+            <div
+              className="absolute left-1/2 top-[22%] -translate-x-1/2 w-[110vw] sm:w-[68vw] h-[78vh] blur-2xl opacity-75"
+              style={{
+                background:
+                  'conic-gradient(from 155deg at 50% 0%, transparent 0deg, rgba(255, 243, 205, 0.34) 12deg, transparent 22deg, rgba(250, 204, 21, 0.26) 30deg, transparent 40deg, rgba(255, 246, 220, 0.32) 48deg, transparent 58deg)',
+              }}
+            />
+          </div>
+        )}
 
         {/* Soft Vignettes */}
         <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black/75 via-black/25 to-transparent pointer-events-none" />
