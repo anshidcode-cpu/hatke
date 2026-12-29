@@ -26,27 +26,30 @@
 /* ============================================================ */
 
 :root {
-  /* Core Colours (Requested: Green, Yellow, White & Black) */
-  --background: #FAF9F6;       /* Clean Soft White / Ivory - Breathable space */
-  --foreground: #111827;       /* Deep Black - Ink speaks, sharp readability */
-  --white: #FFFFFF;            /* Pure Crisp White - Cards, surfaces, modals */
-  --vazhayila: #1F5C3A;        /* Vazhayila Green - Lead brand color */
+  /* Hatke Edition 03 Core Four: Leaf, Mango, Coconut, Ink */
+  --background: #FAF9F6;       /* Ground Ivory / Coconut */
+  --coconut: #F6F2E9;          /* Edition 03 Coconut */
+  --foreground: #111827;       /* Ink black */
+  --ink: #1A1410;              /* Edition 03 Ink */
+  --white: #FFFFFF;
+  --vazhayila: #1F5C3A;        /* Edition 03 Leaf */
   --leaf: #1F5C3A;
   --leaf-light: #2E7D50;
   --leaf-dark: #14462B;
-  --yellow: #FACC15;           /* Pure Haldi / Sun Yellow - Primary spark & CTAs */
-  --yellow-hover: #EAB308;     /* Rich Gold Yellow hover state */
-  --yellow-light: #FEF08A;     /* Soft pastel yellow tint for chips */
-  --deep-black: #111827;       /* Scientific crisp black for contrast */
-  --ink-border: #111827;       /* Tactile 2px crisp borders */
+  --yellow: #F4A62A;           /* Edition 03 Mango */
+  --yellow-hover: #E09214;
+  --yellow-light: #FCE3B0;     /* Kesar tint */
+  --deep-black: #1A1410;
+  --ink-border: #111827;
 
-  /* Legacy aliases mapped cleanly to Green & Yellow theme */
+  /* Brand aliases */
   --cream-card: #FFFFFF;
-  --mango: #FACC15;
-  --marigold: #FACC15;
-  --turmeric: #FACC15;
+  --mango: #F4A62A;
+  --haldi: #F2B31B;
+  --marigold: #F4A62A;
+  --turmeric: #F4A62A;
   --athangudi-teal: #1F5C3A;
-  --terracotta: #1F5C3A;
+  --terracotta: #C4532D;
 }
 
 @theme inline {

@@ -38,14 +38,18 @@ export default function LoginPage() {
           <span>തിരികെ അങ്ങാടിയിലേക്ക് (Back to Store)</span>
         </Link>
 
-        {/* Brand Logo */}
+        {/* Official Brand Logo */}
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-[#FACC15] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] p-1 flex items-center justify-center">
-            <span className="text-xs font-black text-[#111827]">H</span>
-          </div>
-          <span className="text-sm font-black tracking-tight text-[#111827] font-hatke-title">
-            hat<span className="hatke-k-tilt inline-block text-[#1F5C3A]">k</span>e<span className="text-[#1F5C3A]">.</span>haat
-          </span>
+          <img
+            src="/brand/k-symbol-mango.png"
+            alt="Hatke"
+            className="w-8 h-8 object-contain"
+          />
+          <img
+            src="/brand/wordmark-leaf.png"
+            alt="Hatke"
+            className="h-6 w-auto object-contain"
+          />
         </div>
       </header>
 
@@ -54,9 +58,11 @@ export default function LoginPage() {
         <div className="w-full max-w-md bg-[#FFFFFF] border-3 border-[#111827] shadow-[8px_8px_0px_#111827] rounded-3xl overflow-hidden">
           {/* Top Brand Banner */}
           <div className="bg-[#FAF9F6] border-b-2 border-[#111827] p-6 text-center">
-            <div className="w-16 h-16 mx-auto rounded-2xl bg-[#FACC15] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] flex items-center justify-center mb-3">
-              <User className="w-8 h-8 text-[#111827]" />
-            </div>
+            <img
+              src="/brand/k-symbol-mango.png"
+              alt="Hatke"
+              className="w-16 h-16 mx-auto object-contain mb-3"
+            />
             <h1 className="text-2xl font-black text-[#111827] font-hatke-title tracking-tight">
               {tab === 'signin' ? 'അക്കൗണ്ടിലേക്ക് സ്വാഗതം' : 'പുതിയ അക്കൗണ്ട് തുറക്കുക'}
             </h1>
@@ -190,8 +196,8 @@ export default function LoginPage() {
       </main>
 
       {/* Simple Footer */}
-      <footer className="w-full py-4 text-center text-xs font-bold text-[#111827]/60 font-mono">
-        © Hatke Haat • 100% Authentic Indian Desi Mart
+      <footer className="w-full py-4 text-center text-xs font-bold text-[#1A1410]/60 font-mono">
+        © 2026 Hatke • Har cheez, thoda hatke.
       </footer>
     </div>
   );

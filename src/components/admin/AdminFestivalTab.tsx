@@ -308,13 +308,9 @@ export default function AdminFestivalTab() {
 
               {/* Mini Mock Navbar */}
               <div className="px-4 py-2.5 border-b border-[#ede0d9] flex items-center justify-between bg-white">
-                <div className="flex items-center gap-1">
-                  <span className="font-['Bricolage_Grotesque'] font-black text-base text-[#211a16]">
-                    Hat<span className="text-[#feae32]">k</span>e
-                  </span>
-                  <span className="text-[9px] bg-[#1f5c3a] text-white px-1.5 py-0.2 rounded font-bold">
-                    Desi Mart
-                  </span>
+                <div className="flex items-center gap-1.5">
+                  <img src="/brand/k-symbol-mango.png" alt="Hatke" className="w-5 h-5 object-contain" />
+                  <img src="/brand/wordmark-leaf.png" alt="Hatke" className="h-4 w-auto object-contain" />
                 </div>
                 <div className="flex items-center gap-2 text-xs">
                   <span className="font-['Baloo_Chettan_2'] text-[#1f5c3a] font-bold">മലയാളം</span>
