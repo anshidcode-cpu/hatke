@@ -2401,30 +2401,56 @@ function createAwningTex(stripes = 18, colA = '#185335', colB = '#f2ebd9') {
 
 function createHatkeSignTex() {
   const w = 1024, h = 512, c = makeCanvas(w, h), ctx = c.getContext('2d');
-  ctx.fillStyle = '#f5eee0'; ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = 'rgba(160,130,85,0.05)';
-  for (let i = 0; i < 600; i++) ctx.fillRect(Math.random()*w, Math.random()*h, 6+Math.random()*14, 2);
-  ctx.save();
-  ctx.strokeStyle = '#c89b44'; ctx.lineWidth = 4; ctx.setLineDash([5, 7]);
-  ctx.beginPath();
-  ctx.moveTo(46, 126); ctx.lineTo(270, 126);
-  ctx.quadraticCurveTo(335, 126, 372, 74); ctx.quadraticCurveTo(512, 22, 652, 74); ctx.quadraticCurveTo(689, 126, 754, 126);
-  ctx.lineTo(978, 126); ctx.lineTo(978, 386); ctx.lineTo(754, 386);
-  ctx.quadraticCurveTo(689, 386, 652, 438); ctx.quadraticCurveTo(512, 490, 372, 438); ctx.quadraticCurveTo(335, 386, 270, 386);
-  ctx.lineTo(46, 386); ctx.closePath(); ctx.stroke();
-  ctx.restore();
-  ctx.fillStyle = '#2b3b31'; ctx.font = '700 22px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText('ESTD', w / 2 - 96, 102); ctx.fillText('2026', w / 2 + 96, 102);
-  ctx.beginPath(); ctx.arc(w / 2, 100, 34, 0, Math.PI * 2);
-  ctx.fillStyle = '#f5e8c8'; ctx.fill();
-  ctx.lineWidth = 3.5; ctx.strokeStyle = '#c89b44'; ctx.stroke();
-  ctx.fillStyle = '#185234'; ctx.font = '800 38px "Plus Jakarta Sans", Inter, sans-serif';
-  ctx.fillText('k', w / 2, 103);
-  ctx.fillStyle = '#185234'; ctx.font = '800 208px "Plus Jakarta Sans", Inter, sans-serif';
-  ctx.fillText('Hatke', w / 2, 272);
-  ctx.fillStyle = '#223328'; ctx.font = '600 34px Inter, sans-serif';
-  ctx.fillText('Har cheez, thoda hatke.', w / 2, 410);
-  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const drawFrame = (wmImg, kImg) => {
+    ctx.fillStyle = '#f5eee0'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(160,130,85,0.05)';
+    for (let i = 0; i < 600; i++) ctx.fillRect(((i * 73) % w), ((i * 137) % h), 10, 2);
+    ctx.save();
+    ctx.strokeStyle = '#c89b44'; ctx.lineWidth = 4; ctx.setLineDash([5, 7]);
+    ctx.beginPath();
+    ctx.moveTo(46, 126); ctx.lineTo(270, 126);
+    ctx.quadraticCurveTo(335, 126, 372, 74); ctx.quadraticCurveTo(512, 22, 652, 74); ctx.quadraticCurveTo(689, 126, 754, 126);
+    ctx.lineTo(978, 126); ctx.lineTo(978, 386); ctx.lineTo(754, 386);
+    ctx.quadraticCurveTo(689, 386, 652, 438); ctx.quadraticCurveTo(512, 490, 372, 438); ctx.quadraticCurveTo(335, 386, 270, 386);
+    ctx.lineTo(46, 386); ctx.closePath(); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#2b3b31'; ctx.font = '700 22px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('ESTD', w / 2 - 96, 102); ctx.fillText('2026', w / 2 + 96, 102);
+    if (kImg && kImg.complete && kImg.naturalWidth > 0) {
+      ctx.drawImage(kImg, w / 2 - 30, 70, 60, 60);
+    } else {
+      ctx.beginPath(); ctx.arc(w / 2, 100, 34, 0, Math.PI * 2);
+      ctx.fillStyle = '#f5e8c8'; ctx.fill();
+      ctx.lineWidth = 3.5; ctx.strokeStyle = '#c89b44'; ctx.stroke();
+      ctx.fillStyle = '#185234'; ctx.font = '800 38px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText('k', w / 2, 103);
+    }
+    if (wmImg && wmImg.complete && wmImg.naturalWidth > 0) {
+      const wmW = 600, wmH = Math.round(wmW * (wmImg.naturalHeight / wmImg.naturalWidth));
+      ctx.drawImage(wmImg, w / 2 - wmW / 2, 266 - wmH / 2, wmW, wmH);
+    } else {
+      ctx.fillStyle = '#185234'; ctx.font = '800 208px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText('Hatke', w / 2, 272);
+    }
+    ctx.fillStyle = '#223328'; ctx.font = '600 34px Inter, sans-serif';
+    ctx.fillText('Har cheez, thoda hatke.', w / 2, 410);
+  };
+
+  drawFrame(null, null);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+
+  const wmImg = new Image();
+  const kImg = new Image();
+  const onAssetLoad = () => {
+    drawFrame(wmImg, kImg);
+    tex.needsUpdate = true;
+  };
+  wmImg.onload = onAssetLoad;
+  kImg.onload = onAssetLoad;
+  wmImg.src = '/brand/wordmark-leaf.png';
+  kImg.src = '/brand/k-symbol-mango.png';
   return tex;
 }
 
@@ -2530,11 +2556,26 @@ function createPriceTagTex() {
 
 function createGreenKSignTex() {
   const w = 256, h = 192, c = makeCanvas(w, h), ctx = c.getContext('2d');
-  ctx.fillStyle = '#235e3e'; ctx.fillRect(0, 0, w, h);
-  ctx.strokeStyle = '#c89b44'; ctx.lineWidth = 8; ctx.strokeRect(8, 8, w - 16, h - 16);
-  ctx.fillStyle = '#e8b948'; ctx.font = '800 128px "Plus Jakarta Sans", Inter, sans-serif';
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('k', w / 2, h / 2 + 4);
-  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const drawBlade = (kImg) => {
+    ctx.fillStyle = '#235e3e'; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#c89b44'; ctx.lineWidth = 8; ctx.strokeRect(8, 8, w - 16, h - 16);
+    if (kImg && kImg.complete && kImg.naturalWidth > 0) {
+      ctx.drawImage(kImg, w / 2 - 64, h / 2 - 64, 128, 128);
+    } else {
+      ctx.fillStyle = '#e8b948'; ctx.font = '800 128px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('k', w / 2, h / 2 + 4);
+    }
+  };
+  drawBlade(null);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  const kImg = new Image();
+  kImg.onload = () => {
+    drawBlade(kImg);
+    tex.needsUpdate = true;
+  };
+  kImg.src = '/brand/k-symbol-mango.png';
   return tex;
 }
 
