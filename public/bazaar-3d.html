@@ -6770,9 +6770,9 @@ function buildDailyFindsDiorama() {
       // --- D. LEFT & RIGHT GABLE-END BRICK SIDE WALLS (WITH SIDE WINDOWS) ---
       for (const side of [-1, 1]) {
         const sShape = new THREE.Shape();
-        sShape.moveTo(Z_BACK, Y0); sShape.lineTo(Z_FRONT, Y0);
-        sShape.lineTo(Z_FRONT, Y_EAVE); sShape.lineTo(Z_MID, Y_RIDGE);
-        sShape.lineTo(Z_BACK, Y_EAVE); sShape.closePath();
+        sShape.moveTo(Z_BACK + 0.008, Y0); sShape.lineTo(Z_FRONT - 0.008, Y0);
+        sShape.lineTo(Z_FRONT - 0.008, Y_EAVE); sShape.lineTo(Z_MID, Y_RIDGE);
+        sShape.lineTo(Z_BACK + 0.008, Y_EAVE); sShape.closePath();
         sShape.holes.push(createArchedWindowHole(Z_MID, 3.96, 0.72, 0.66, 0.36));
 
         const sGeo = new THREE.ExtrudeGeometry(sShape, { depth: wallT, bevelEnabled: false });
@@ -6780,7 +6780,7 @@ function buildDailyFindsDiorama() {
         sGeo.computeVertexNormals();
         applyWorldUVs(sGeo, 0.76);
         const sWall = new THREE.Mesh(sGeo, matBrick);
-        sWall.position.x = side > 0 ? (BW / 2) : (-BW / 2 + wallT);
+        sWall.position.x = side > 0 ? (BW / 2 - 0.008) : (-BW / 2 + wallT + 0.008);
         g.add(sWall);
 
         const sw = buildSmallArchedWindow(0.72, 0.66, 0.36);
@@ -8169,11 +8169,11 @@ function buildStyleLivingDiorama() {
       for (const side of [-1, 1]) {
         const sShape = new THREE.Shape();
         // Local 2D: X runs from Z_BACK to Z_FRONT, Y runs from Y0 to Y_RIDGE
-        sShape.moveTo(Z_BACK, Y0);
-        sShape.lineTo(Z_FRONT, Y0);
-        sShape.lineTo(Z_FRONT, Y_EAVE);
+        sShape.moveTo(Z_BACK + 0.008, Y0);
+        sShape.lineTo(Z_FRONT - 0.008, Y0);
+        sShape.lineTo(Z_FRONT - 0.008, Y_EAVE);
         sShape.lineTo(Z_MID, Y_RIDGE);
-        sShape.lineTo(Z_BACK, Y_EAVE);
+        sShape.lineTo(Z_BACK + 0.008, Y_EAVE);
         sShape.closePath();
 
         // Cut 2F side window hole
@@ -8185,7 +8185,7 @@ function buildStyleLivingDiorama() {
         sGeo.computeVertexNormals();
         applyWorldUVs(sGeo, 0.76);
         const sWall = new THREE.Mesh(sGeo, matBrick);
-        sWall.position.x = side > 0 ? (BW / 2) : (-BW / 2 + wallT);
+        sWall.position.x = side > 0 ? (BW / 2 - 0.008) : (-BW / 2 + wallT + 0.008);
         g.add(sWall);
 
         // Attach detailed arched side window
@@ -9704,8 +9704,8 @@ function buildTechDeskDiorama() {
       // --- E. LEFT & RIGHT SIDE BRICK WALLS (MATCHING SIDE ELEVATION!) ---
       for (const side of [-1, 1]) {
         const sShape = new THREE.Shape();
-        sShape.moveTo(Z_BACK, Y0); sShape.lineTo(Z_FRONT, Y0);
-        sShape.lineTo(Z_FRONT, Y_EAVE); sShape.lineTo(Z_BACK, Y_EAVE);
+        sShape.moveTo(Z_BACK + 0.008, Y0); sShape.lineTo(Z_FRONT - 0.008, Y0);
+        sShape.lineTo(Z_FRONT - 0.008, Y_EAVE); sShape.lineTo(Z_BACK + 0.008, Y_EAVE);
         sShape.closePath();
         sShape.holes.push(createRectHole(0, fwY, 0.92, 0.96));
 
@@ -9714,7 +9714,7 @@ function buildTechDeskDiorama() {
         sGeo.computeVertexNormals();
         applyWorldUVs(sGeo, 0.76);
         const sWall = new THREE.Mesh(sGeo, matBrick);
-        sWall.position.x = side > 0 ? (BW / 2) : (-BW / 2 + wallT);
+        sWall.position.x = side > 0 ? (BW / 2 - 0.008) : (-BW / 2 + wallT + 0.008);
         g.add(sWall);
 
         const sw = buildAtelierWindow(0.92, 0.96, 3, 2);
@@ -13201,11 +13201,15 @@ function batchStaticWorldMeshes() {
     animatedHalos.forEach(h => dynamicSet.add(h));
   }
 
+  const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy() || 1);
   const buckets = new Map();
   scene.traverse((obj) => {
     if (!obj.isMesh || obj.isInstancedMesh || !obj.visible) return;
     if (dynamicSet.has(obj) || obj.userData?.dynamic) return;
     if (Array.isArray(obj.material) || !obj.material) return;
+    if (obj.material.map && obj.material.map.anisotropy < maxAniso) obj.material.map.anisotropy = maxAniso;
+    if (obj.material.normalMap && obj.material.normalMap.anisotropy < maxAniso) obj.material.normalMap.anisotropy = maxAniso;
+    if (obj.material.bumpMap && obj.material.bumpMap.anisotropy < maxAniso) obj.material.bumpMap.anisotropy = maxAniso;
     if (obj.material.transparent || obj.material.polygonOffset) return;
     if (obj.morphTargetInfluences || obj.isSkinnedMesh) return;
     // Skip negative-scale mirrored meshes to preserve exact winding order
