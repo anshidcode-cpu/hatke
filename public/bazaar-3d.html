@@ -1587,8 +1587,8 @@ const vp0 = getVPSize();
 const devMem = Number(navigator.deviceMemory) || 4;
 const isLowRamDevice = devMem <= 3 || Math.min(vp0.w, vp0.h) < 768;
 const targetDPR = isLowRamDevice
-  ? Math.min(window.devicePixelRatio || 1, 1.0)
-  : Math.min(window.devicePixelRatio || 1, 1.5);
+  ? Math.min(window.devicePixelRatio || 1, 1.5)
+  : Math.min(window.devicePixelRatio || 1, 1.75);
 const camera = new THREE.PerspectiveCamera(52, vp0.w / vp0.h, 0.22, 390);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -12073,31 +12073,28 @@ const SunRaysShader = {
       vec3 col = base.rgb;
 
       if (uRayStrength > 0.001) {
-        // Adaptive silky volumetric light scattering (16 steps on low-RAM mobile, 32 on desktop; equivalent integral)
-        float stepCount = ${isLowRamDevice ? '16.0' : '32.0'};
-        vec2 delta = (vUv - uSunUV) * (0.82 / stepCount);
+        // Silky-smooth 32-step sky-only volumetric light scattering (zero boxy ghosts on signs/doors)
+        vec2 delta = (vUv - uSunUV) * (0.56 / 32.0);
         vec2 tc = vUv;
         float illumDecay = 1.0;
         float accum = 0.0;
         vec3 rayNorm = normalize(max(uRayColor, vec3(0.05)));
-        float stepWeight = ${isLowRamDevice ? '0.285' : '0.1425'};
-        float decayFactor = ${isLowRamDevice ? '0.890' : '0.9435'};
 
-        for (int i = 0; i < ${isLowRamDevice ? 16 : 32}; i++) {
+        for (int i = 0; i < 32; i++) {
           tc -= delta;
           if (tc.x >= 0.0 && tc.x <= 1.0 && tc.y >= 0.0 && tc.y <= 1.0) {
             vec3 s = texture2D(tDiffuse, tc).rgb;
             float luma = dot(s, vec3(0.2126, 0.7152, 0.0722));
-            float skyMatch = smoothstep(0.46, 1.12, luma) * smoothstep(0.24, 1.02, dot(s, rayNorm));
-            accum += skyMatch * illumDecay * stepWeight;
+            float skyMatch = smoothstep(0.78, 1.38, luma) * smoothstep(0.40, 1.10, dot(s, rayNorm));
+            accum += skyMatch * illumDecay * 0.135;
           }
-          illumDecay *= decayFactor;
+          illumDecay *= 0.946;
         }
 
         float radialDist = length((vUv - uSunUV) * vec2(uAspect, 1.0));
-        float cone = exp(-radialDist * 0.48);
-        float halo = exp(-radialDist * 2.15) * 0.14;
-        float rays = (min(accum * cone, 0.48) + halo * cone) * uRayStrength;
+        float cone = exp(-radialDist * 0.55);
+        float halo = exp(-radialDist * 2.25) * 0.12;
+        float rays = (min(accum * cone, 0.44) + halo * cone) * uRayStrength;
         col += uRayColor * rays;
       }
 
@@ -12116,7 +12113,7 @@ const vpInit = getVPSize();
 const isEmbedMobile = IS_EMBED_MODE && Math.min(vpInit.w, vpInit.h) < 768;
 const composerRT = new THREE.WebGLRenderTarget(vpInit.w, vpInit.h, {
   type: THREE.HalfFloatType,
-  samples: (isEmbedMobile || isLowRamDevice) ? 0 : Math.min(4, renderer.capabilities.maxSamples || 0)
+  samples: (isEmbedMobile || isLowRamDevice) ? Math.min(2, renderer.capabilities.maxSamples || 0) : Math.min(4, renderer.capabilities.maxSamples || 0)
 });
 const composer = new EffectComposer(renderer, composerRT);
 composer.setPixelRatio(targetDPR);
@@ -12570,8 +12567,8 @@ function updateSunRaysUniforms() {
   camera.getWorldDirection(_camFwdTmp);
   const forwardVis = THREE.MathUtils.smoothstep(sunDir.dot(_camFwdTmp), -0.35, 0.35);
   const elevVis = THREE.MathUtils.smoothstep(sunDir.y, -0.02, 0.14) * (1.0 - THREE.MathUtils.smoothstep(sunDir.y, 0.55, 0.92) * 0.52);
-  // Fade atmospheric sky rays smoothly when entering Hatke interior
-  const interiorFade = 1.0 - THREE.MathUtils.smoothstep(camera.position.z, -11.5, -13.8);
+  // Fade atmospheric sky rays smoothly before reaching the Hatke storefront glass door
+  const interiorFade = 1.0 - THREE.MathUtils.smoothstep(camera.position.z, -9.5, -11.8);
   const strength = rayStrengthCur * rayUserScale * forwardVis * elevVis * interiorFade;
   sunRaysPass.uniforms.uRayStrength.value = strength;
 
