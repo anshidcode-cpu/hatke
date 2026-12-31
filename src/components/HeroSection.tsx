@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Sun, Sunset, Moon, ShoppingBag, ArrowDown } from 'lucide-react';
+import { hasHatkeEntered, markHatkeEntered } from '@/lib/hatke-client-store';
 
 export interface HeroProgressInfo {
   progress: number;
@@ -67,6 +68,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
   const lastSceneTRef = useRef(-1);
   const lastZoneRef = useRef(-1);
   const embedPausedRef = useRef(false);
+  const hasAutoReplacedRef = useRef(false);
   const langRef = useRef(lang);
 
   useEffect(() => {
@@ -147,15 +149,14 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
     // Trap 2 & 3 Fix: auto-bypass splash on ?view=store, repeat visits, saveData, or reduced motion
     try {
       const params = new URLSearchParams(window.location.search);
+      const wantsReplay = params.get('replay') === '1' || params.get('replay3d') === '1';
       const wantsStore = params.get('view') === 'store';
-      const enteredBefore = sessionStorage.getItem('hatke_entered') === '1';
+      const enteredBefore = hasHatkeEntered();
       const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
       const saveData = (navigator as unknown as { connection?: { saveData?: boolean } })?.connection?.saveData;
-      if (wantsStore || enteredBefore || reducedMotion || saveData) {
-        const storeEl = document.getElementById('store-content');
-        if (storeEl) {
-          requestAnimationFrame(() => storeEl.scrollIntoView({ behavior: 'auto' }));
-        }
+      if ((enteredBefore && !wantsReplay) || wantsStore || reducedMotion || saveData) {
+        markHatkeEntered();
+        window.location.replace('/shop');
       }
     } catch {
       // ignore
@@ -348,6 +349,12 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
         pushSceneScroll(sceneT);
       }
 
+      if (p >= 0.98 && !hasAutoReplacedRef.current) {
+        hasAutoReplacedRef.current = true;
+        markHatkeEntered();
+        window.location.replace('/shop');
+      }
+
       rafIdRef.current = requestAnimationFrame(loop);
     };
 
@@ -376,17 +383,8 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
   };
 
   const handleSkipToStore = () => {
-    try {
-      sessionStorage.setItem('hatke_entered', '1');
-    } catch {
-      // ignore
-    }
-    const storeSection = document.getElementById('store-content') || document.getElementById('categories');
-    if (storeSection) {
-      storeSection.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.scrollTo({ top: window.innerHeight * 2.8, behavior: 'smooth' });
-    }
+    markHatkeEntered();
+    window.location.replace('/shop');
   };
 
   return (
@@ -398,14 +396,17 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
       {/* Sticky Fullscreen Viewport Layer */}
       <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden flex items-center justify-center bg-[#FAF9F6] select-none z-20">
         {/* Always-Ready 0ms Skip to Store Pill in Bottom Thumb Zone */}
-        <button
-          type="button"
-          onClick={handleSkipToStore}
+        <a
+          href="/shop"
+          onClick={(e) => {
+            e.preventDefault();
+            handleSkipToStore();
+          }}
           className="fixed md:absolute bottom-5 right-4 z-40 flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#F4A62A] border-2 border-[#111827] text-[#1A1410] text-xs font-black tracking-wide shadow-[2.5px_2.5px_0px_#111827] hover:bg-[#E09214] active:translate-x-[1px] active:translate-y-[1px] transition-colors cursor-pointer font-hatke-body"
         >
           <ShoppingBag className="w-3.5 h-3.5" />
           <span>{lang === 'ml' ? 'ഷോപ്പിലേക്ക്' : 'Skip to Store →'}</span>
-        </button>
+        </a>
 
         {/* 3D Bazaar Scene + Soft Atmospheric Vignettes (fades cleanly to #FAF9F6 at scroll end) */}
         <div
