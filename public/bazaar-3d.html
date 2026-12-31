@@ -134,6 +134,15 @@
     .sun-pill input[type="range"] { width: 58px; }
     #scroll-rail { right: 6px; height: 132px; width: 22px; }
   }
+  .embed-mode .top-bar,
+  .embed-mode .bottom-dock,
+  .embed-mode .hint-pill,
+  .embed-mode #scroll-rail {
+    display: none !important;
+  }
+  .embed-mode #canvas-container {
+    cursor: default;
+  }
 </style>
 </head>
 <body>
@@ -11899,9 +11908,32 @@ function formatHours(h) {
   return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
 }
 
-function setSunTime(hours) {
+let seasonOverride = null;
+function getSeasonProfile(date = new Date()) {
+  const m = date.getMonth(); // 0=Jan..11=Dec
+  const key = seasonOverride || (
+    (m === 11 || m <= 1) ? 'winter' :
+    (m >= 2 && m <= 4) ? 'summer' :
+    (m >= 5 && m <= 8) ? 'monsoon' : 'autumn'
+  );
+  if (key === 'winter') {
+    return { name: 'winter', fogMult: 1.06, rayMult: 0.96, contrast: 1.06, lanternBoost: 1.04, mistTint: 0xdbe6f6, mistMix: 0.14, sunTint: 0xfff1dc, sunMix: 0.08 };
+  }
+  if (key === 'summer') {
+    return { name: 'summer', fogMult: 0.78, rayMult: 1.24, contrast: 1.11, lanternBoost: 0.95, mistTint: 0xffe4be, mistMix: 0.10, sunTint: 0xffd28a, sunMix: 0.14 };
+  }
+  if (key === 'monsoon') {
+    return { name: 'monsoon', fogMult: 1.38, rayMult: 0.72, contrast: 1.09, lanternBoost: 1.22, mistTint: 0x8da4ba, mistMix: 0.28, sunTint: 0xdbe8f5, sunMix: 0.16 };
+  }
+  return { name: 'autumn', fogMult: 0.96, rayMult: 1.12, contrast: 1.08, lanternBoost: 1.08, mistTint: 0xffdca8, mistMix: 0.10, sunTint: 0xffcf88, sunMix: 0.10 };
+}
+let activeSeason = getSeasonProfile();
+const _seasonTintTmp = new THREE.Color();
+
+function setSunTime(hours, dateObj = new Date()) {
   const h = Math.max(5.5, Math.min(21.5, Number(hours) || 17.65));
   currentSunHours = h;
+  activeSeason = getSeasonProfile(dateObj);
 
   let i0 = 0;
   while (i0 < TIME_STOPS.length - 2 && h > TIME_STOPS[i0 + 1].h) i0++;
@@ -11915,8 +11947,16 @@ function setSunTime(hours) {
   lerpStopColor(skyUniforms.uMidColor.value, s0.mid, s1.mid, u);
   lerpStopColor(skyUniforms.uHorizonColor.value, s0.hor, s1.hor, u);
   lerpStopColor(scene.fog.color, s0.fog, s1.fog, u);
+
+  // Automatic seasonal atmospheric tinting on fog & horizon
+  _seasonTintTmp.setHex(activeSeason.mistTint);
+  scene.fog.color.lerp(_seasonTintTmp, activeSeason.mistMix);
+  skyUniforms.uHorizonColor.value.lerp(_seasonTintTmp, activeSeason.mistMix * 0.72);
+
   fxUniforms.uMistColor.value.copy(scene.fog.color);
   lerpStopColor(sunKey.color, s0.sunC, s1.sunC, u);
+  _seasonTintTmp.setHex(activeSeason.sunTint);
+  sunKey.color.lerp(_seasonTintTmp, activeSeason.sunMix);
   skyUniforms.uSunColor.value.copy(sunKey.color);
   fxUniforms.uSunColor.value.copy(sunKey.color);
   lerpStopColor(hemi.color, s0.hemiS, s1.hemiS, u);
@@ -11928,14 +11968,14 @@ function setSunTime(hours) {
   skyUniforms.uNightMix.value = nightMix;
   skyUniforms.uDuskMix.value = lerpNum(s0.dusk, s1.dusk);
   skyUniforms.uSunHours.value = h;
-  fxUniforms.uMistStrength.value = 0.72 * (1.0 - 0.55 * nightMix);
-  sunKey.intensity = lerpNum(s0.sunI, s1.sunI);
+  fxUniforms.uMistStrength.value = 0.72 * (1.0 - 0.55 * nightMix) * (0.85 + 0.25 * activeSeason.fogMult);
+  sunKey.intensity = lerpNum(s0.sunI, s1.sunI) * (activeSeason.name === 'monsoon' ? 0.88 : 1.0);
   hemi.intensity = lerpNum(s0.hemiI, s1.hemiI);
   rimFill.intensity = lerpNum(s0.rimI, s1.rimI);
   scene.environmentIntensity = lerpNum(s0.envI, s1.envI);
 
   const baseFog = lerpNum(s0.fogD, s1.fogD);
-  scene.fog.density = fogDensityOverride !== null ? fogDensityOverride : baseFog * fogDensityScale;
+  scene.fog.density = fogDensityOverride !== null ? fogDensityOverride : baseFog * fogDensityScale * activeSeason.fogMult;
 
   // Solar arc over the bazaar alley: east morning (-X,-Z) -> high noon -> golden above Hatke right roof (+X,-Z)
   const dayFrac = (h - 6.0) / 12.6;
@@ -11955,14 +11995,17 @@ function setSunTime(hours) {
     sunKey.position.set(-22, 34, 24);
   }
 
-  const intI = lerpNum(s0.intI, s1.intI);
+  const intI = lerpNum(s0.intI, s1.intI) * activeSeason.lanternBoost;
   intLightFront.intensity = intI;
   intLightBack.intensity = intI * 0.94;
-  const latI = lerpNum(s0.latI, s1.latI);
+  const latI = lerpNum(s0.latI, s1.latI) * activeSeason.lanternBoost;
   crossStreetLights.forEach(l => l.intensity = latI);
-  matWarmGlow.emissiveIntensity = lerpNum(s0.glow, s1.glow);
-  matBulb.emissiveIntensity = lerpNum(s0.bulb, s1.bulb);
-  rayStrengthCur = lerpNum(s0.rayStr, s1.rayStr);
+  matWarmGlow.emissiveIntensity = lerpNum(s0.glow, s1.glow) * activeSeason.lanternBoost;
+  matBulb.emissiveIntensity = lerpNum(s0.bulb, s1.bulb) * activeSeason.lanternBoost;
+  rayStrengthCur = lerpNum(s0.rayStr, s1.rayStr) * activeSeason.rayMult;
+  if (typeof sunRaysPass !== 'undefined' && sunRaysPass.uniforms.uContrast) {
+    sunRaysPass.uniforms.uContrast.value = activeSeason.contrast;
+  }
 
   for (const item of neonSignMats) {
     const dayV = item.day, duskV = item.dusk, nightV = item.night;
@@ -11999,6 +12042,7 @@ const SunRaysShader = {
     uSunUV: { value: new THREE.Vector2(0.62, 0.78) },
     uRayColor: { value: new THREE.Color(0xffbe74) },
     uRayStrength: { value: 0.34 },
+    uContrast: { value: activeSeason ? activeSeason.contrast : 1.08 },
     uAspect: { value: 1.77 },
     uTime: fxUniforms.uTime
   },
@@ -12014,58 +12058,57 @@ const SunRaysShader = {
     uniform vec2 uSunUV;
     uniform vec3 uRayColor;
     uniform float uRayStrength;
+    uniform float uContrast;
     uniform float uAspect;
     uniform float uTime;
     varying vec2 vUv;
-
-    float bGrainHash(vec2 p) {
-      vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-      p3 += dot(p3, p3.yzx + 33.33);
-      return fract((p3.x + p3.y) * p3.z);
-    }
 
     void main() {
       vec4 base = texture2D(tDiffuse, vUv);
       vec3 col = base.rgb;
 
       if (uRayStrength > 0.001) {
-        // Tracked & mapped radial occlusion: 24 deterministic steps (zero jitter = zero flicker)
-        vec2 delta = (vUv - uSunUV) * (0.76 / 24.0);
+        // Silky-smooth 48-step volumetric light scattering (zero grain, zero flicker)
+        vec2 delta = (vUv - uSunUV) * (0.82 / 48.0);
         vec2 tc = vUv;
         float illumDecay = 1.0;
         float accum = 0.0;
         vec3 rayNorm = normalize(max(uRayColor, vec3(0.05)));
 
-        for (int i = 0; i < 24; i++) {
+        for (int i = 0; i < 48; i++) {
           tc -= delta;
           if (tc.x >= 0.0 && tc.x <= 1.0 && tc.y >= 0.0 && tc.y <= 1.0) {
             vec3 s = texture2D(tDiffuse, tc).rgb;
             float luma = dot(s, vec3(0.2126, 0.7152, 0.0722));
-            float skyMatch = smoothstep(0.52, 1.15, luma) * smoothstep(0.28, 1.05, dot(s, rayNorm));
-            accum += skyMatch * illumDecay * 0.16;
+            float skyMatch = smoothstep(0.46, 1.12, luma) * smoothstep(0.24, 1.02, dot(s, rayNorm));
+            accum += skyMatch * illumDecay * 0.095;
           }
-          illumDecay *= 0.935;
+          illumDecay *= 0.962;
         }
 
         float radialDist = length((vUv - uSunUV) * vec2(uAspect, 1.0));
-        float cone = exp(-radialDist * 0.56);
-        float rays = min(accum * cone, 0.42) * uRayStrength;
+        float cone = exp(-radialDist * 0.48);
+        float halo = exp(-radialDist * 2.15) * 0.14;
+        float rays = (min(accum * cone, 0.48) + halo * cone) * uRayStrength;
         col += uRayColor * rays;
       }
 
-      // Subtle 6% corner vignette + 1.5% luminance grain against 8-bit sky banding (Keyword 83)
-      float vig = 1.0 - smoothstep(0.42, 1.12, length(vUv - 0.5) * 1.32) * 0.065;
-      float grain = (bGrainHash(gl_FragCoord.xy + fract(uTime * 11.7) * 97.0) - 0.5) * 0.015;
-      col = max(col * vig + grain, vec3(0.0));
+      // Crisp filmic contrast & shadow definition + subtle 5% vignette (zero grain)
+      float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
+      float contrastMask = smoothstep(0.04, 0.88, luma);
+      col = mix(col, max((col - 0.42) * uContrast + 0.42, vec3(0.0)), 0.42 * contrastMask + 0.35);
+      float vig = 1.0 - smoothstep(0.46, 1.15, length(vUv - 0.5) * 1.30) * 0.055;
+      col = max(col * vig, vec3(0.0));
       gl_FragColor = vec4(col, base.a);
     }
   `
 };
 
 const vpInit = getVPSize();
+const isEmbedMobile = IS_EMBED_MODE && Math.min(vpInit.w, vpInit.h) < 768;
 const composerRT = new THREE.WebGLRenderTarget(vpInit.w, vpInit.h, {
   type: THREE.HalfFloatType,
-  samples: Math.min(4, renderer.capabilities.maxSamples || 0)
+  samples: isEmbedMobile ? 0 : Math.min(4, renderer.capabilities.maxSamples || 0)
 });
 const composer = new EffectComposer(renderer, composerRT);
 composer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -12540,6 +12583,12 @@ function renderScene() {
 
 window.__BAZAAR_FX__ = {
   setSunTime,
+  setSeason: (season) => {
+    seasonOverride = season || null;
+    setSunTime(currentSunHours);
+    return activeSeason;
+  },
+  getSeason: () => activeSeason,
   setFogDensity: (density, hexColor) => {
     fogDensityOverride = density === null ? null : Math.max(0, Number(density) || 0);
     if (fogDensityOverride !== null) scene.fog.density = fogDensityOverride;
