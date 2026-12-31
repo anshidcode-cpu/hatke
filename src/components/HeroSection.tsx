@@ -189,27 +189,37 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
     };
   }, [pushSceneScroll]);
 
-  // 3. Scroll tracking across the hero container
+  // 3. Zero-reflow scroll tracking across the hero container (bounds cached on resize)
   useEffect(() => {
-    const handleScroll = () => {
+    let cachedTop = 0;
+    let cachedDist = 1;
+
+    const measureBounds = () => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
-      const scrollableDist = rect.height - window.innerHeight;
-      scrollableDistRef.current = scrollableDist;
-      if (scrollableDist <= 0) return;
-
-      const rawProgress = -rect.top / scrollableDist;
-      const clamped = Math.max(0, Math.min(1, rawProgress));
-      targetProgressRef.current = clamped;
+      cachedTop = rect.top + window.scrollY;
+      cachedDist = Math.max(1, rect.height - window.innerHeight);
+      scrollableDistRef.current = cachedDist;
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
+    const handleScroll = () => {
+      const rawProgress = (window.scrollY - cachedTop) / cachedDist;
+      targetProgressRef.current = Math.max(0, Math.min(1, rawProgress));
+    };
+
+    const handleResize = () => {
+      measureBounds();
+      handleScroll();
+    };
+
+    measureBounds();
     handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
+      window.removeEventListener('resize', handleResize);
     };
   }, []);
 
