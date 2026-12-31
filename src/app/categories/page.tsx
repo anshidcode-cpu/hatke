@@ -27,9 +27,11 @@ const CATEGORY_LIST = [
   { slug: 'combos', label: 'Combos', desc: 'Curated value bundles & gift sets', icon: Layers, tint: '#F4A62A' },
   { slug: 'under-499', label: 'Under ₹499', desc: 'Pocket-friendly everyday picks', icon: Tag, tint: '#DCFCE7' },
   { slug: '3d-ready', label: '360° Ready', desc: 'Inspect in interactive 3D', icon: Eye, tint: '#FEF08A' },
+  { slug: 'all', label: 'All Finds', desc: 'Browse the complete Hatke catalog', icon: Layers, tint: '#F6F2E9' },
 ];
 
 function filterBySlug(slug: string) {
+  if (slug === 'all') return initialProducts;
   if (slug === 'kitchen') return initialProducts.filter((p) => p.categorySlug === 'kitchen');
   if (slug === 'home') return initialProducts.filter((p) => p.categorySlug === 'home');
   if (slug === 'storage') {
@@ -136,7 +138,7 @@ export default function CategoriesPage() {
             return (
               <Link
                 key={cat.slug}
-                href={`/category/${cat.slug}`}
+                href={cat.slug === 'all' ? '/shop' : `/category/${cat.slug}`}
                 className="group rounded-3xl bg-white border-2 border-[#111827] shadow-[4px_4px_0px_#111827] hover:shadow-[6px_6px_0px_#111827] hover:-translate-y-0.5 transition-all p-5 flex flex-col justify-between gap-4"
               >
                 <div className="flex items-start justify-between">
@@ -147,7 +149,7 @@ export default function CategoriesPage() {
                     <Icon className="w-6 h-6 text-[#1A1410]" />
                   </div>
                   <span className="px-2.5 py-1 rounded-full bg-[#F6F2E9] border border-[#111827] text-[10px] font-black">
-                    {count} items
+                    {count} {count === 1 ? 'item' : 'items'}
                   </span>
                 </div>
                 <div>

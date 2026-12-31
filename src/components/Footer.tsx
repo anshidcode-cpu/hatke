@@ -17,11 +17,11 @@ export default function Footer({ lang, onSelectCategory }: FooterProps) {
   };
 
   const quickLinks = [
-    { label: lang === 'ml' ? 'എല്ലാം കാണുക' : 'All Finds', slug: 'all' },
-    { label: lang === 'ml' ? 'അടുക്കള' : 'Kitchen & Dabbas', slug: 'kitchen' },
-    { label: lang === 'ml' ? 'ഹോം & ഡെക്കർ' : 'Home & Decor', slug: 'home' },
-    { label: lang === 'ml' ? 'ഡെസ്ക് & സ്റ്റഡി' : 'Desk & Study', slug: 'desk' },
-    { label: lang === 'ml' ? 'ഹെറിറ്റേജ് ക്രാഫ്റ്റ്' : 'Heritage Craft', slug: 'craft' },
+    { label: lang === 'ml' ? 'അടുക്കള' : 'Kitchen', slug: 'kitchen', href: '/category/kitchen' },
+    { label: lang === 'ml' ? 'ഹോം & ഡെക്കർ' : 'Home & Decor', slug: 'home', href: '/category/home' },
+    { label: lang === 'ml' ? 'ഗാഡ്ജറ്റുകൾ' : 'Gadgets', slug: 'gadgets', href: '/category/gadgets' },
+    { label: lang === 'ml' ? 'സ്റ്റോറേജ്' : 'Storage', slug: 'storage', href: '/category/storage' },
+    { label: lang === 'ml' ? 'കോംബോസ്' : 'Combos', slug: 'combos', href: '/category/combos' },
   ];
 
   const policyLinks = [
@@ -88,7 +88,7 @@ export default function Footer({ lang, onSelectCategory }: FooterProps) {
                 ) : (
                   <Link
                     key={lnk.slug}
-                    href={`/shop?cat=${lnk.slug}`}
+                    href={lnk.href}
                     className="text-left text-xs font-bold text-[#F6F2E9]/90 hover:text-[#F4A62A] transition-colors py-1"
                   >
                     {lnk.label}
