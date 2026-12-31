@@ -408,10 +408,19 @@ export default function CheckoutPage() {
               >
               <div className="flex items-center justify-between">
                 <h1 className="text-2xl font-black font-hatke-title">Express Checkout</h1>
-                <Link href="/shop" className="text-xs font-black text-[#1F5C3A] inline-flex items-center gap-1 min-h-[44px]">
+                <Link href="/cart" className="text-xs font-black text-[#1F5C3A] inline-flex items-center gap-1 min-h-[44px]">
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  Edit Potli
+                  Back to Cart
                 </Link>
+              </div>
+
+              <div className="flex items-center gap-2 pb-2 border-b border-[#1A1410]/15">
+                <span className="w-6 h-6 rounded-full bg-[#1F5C3A] text-white text-xs font-black flex items-center justify-center">
+                  1
+                </span>
+                <h2 className="text-sm font-black uppercase tracking-wider text-[#1A1410]">
+                  Delivery Address
+                </h2>
               </div>
 
               {errorMsg && (
@@ -522,9 +531,14 @@ export default function CheckoutPage() {
               </div>
 
               {/* 2x2 Touch Payment Grid (UPI Intent / UPI QR / Card / COD) */}
-              <div className="space-y-2.5 pt-2">
-                <div className="text-xs font-black uppercase tracking-wider text-[#1A1410]/70">
-                  Select Payment Method
+              <div className="space-y-3 pt-3 border-t border-[#1A1410]/15">
+                <div className="flex items-center gap-2">
+                  <span className="w-6 h-6 rounded-full bg-[#1F5C3A] text-white text-xs font-black flex items-center justify-center">
+                    3
+                  </span>
+                  <h2 className="text-sm font-black uppercase tracking-wider text-[#1A1410]">
+                    Payment Options
+                  </h2>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   {[
@@ -610,7 +624,12 @@ export default function CheckoutPage() {
 
             {/* Right 5 Cols: Sticky Always-Visible Itemized Order Summary */}
             <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-white rounded-3xl border-2 border-[#1A1410] shadow-[5px_5px_0px_#1A1410] p-5 sm:p-6 space-y-4">
-              <h2 className="text-lg font-black font-hatke-title">Order Summary</h2>
+              <div className="flex items-center gap-2">
+                <span className="w-6 h-6 rounded-full bg-[#1F5C3A] text-white text-xs font-black flex items-center justify-center">
+                  2
+                </span>
+                <h2 className="text-lg font-black font-hatke-title">Order Summary &amp; Price Details</h2>
+              </div>
 
               <div className="divide-y divide-[#1A1410]/10 max-h-64 overflow-y-auto pr-1">
                 {cart.map((item) => (

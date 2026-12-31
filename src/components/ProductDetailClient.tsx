@@ -1,10 +1,9 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Navbar from '@/components/Navbar';
-import CartDrawer from '@/components/CartDrawer';
 import Footer from '@/components/Footer';
 import { ProductEnriched, PackVariant, getProductSlug } from '@/lib/catalog';
 import {
@@ -15,7 +14,8 @@ import {
   UPI_PREPAID_DISCOUNT_INR,
 } from '@/lib/pricing';
 import { trackCommerceEvent } from '@/lib/tracking';
-import { CartItem, Product } from '@/lib/types';
+import { addItemToCart, getCart, markHatkeEntered } from '@/lib/hatke-client-store';
+import { Product } from '@/lib/types';
 import {
   Star,
   ShieldCheck,
@@ -26,10 +26,11 @@ import {
   ChevronUp,
   MessageCircle,
   Eye,
-  ShoppingBag,
-  Sparkles,
+  ShoppingCart,
   MapPin,
   ArrowLeft,
+  Search,
+  Share2,
 } from 'lucide-react';
 
 interface ProductDetailClientProps {
@@ -39,18 +40,14 @@ interface ProductDetailClientProps {
 
 export default function ProductDetailClient({ product, relatedProducts }: ProductDetailClientProps) {
   const router = useRouter();
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const [appliedDiscount, setAppliedDiscount] = useState(0);
+  const [cartCount, setCartCount] = useState(0);
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
   const [selectedVariant, setSelectedVariant] = useState<PackVariant>(product.variants[0]);
   const [pincode, setPincode] = useState('682016');
   const [now, setNow] = useState<Date | undefined>(undefined);
   const [istCutoff, setIstCutoff] = useState('Same-day Kochi dispatch before 4:00 PM IST');
-  const [showStickyAtc, setShowStickyAtc] = useState(false);
-  const inlineAtcRef = useRef<HTMLDivElement>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [addedFeedback, setAddedFeedback] = useState(false);
+  const [sharedMsg, setSharedMsg] = useState(false);
 
   const gallery = useMemo(() => {
     const imgs = [product.image, ...(product.gallery || [])].filter(Boolean);
@@ -64,17 +61,19 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
   const deliveryEstimate = useMemo(() => estimateDeliveryByPincode(pincode, now), [pincode, now]);
 
   const unitEffectivePrice = selectedVariant.price;
-  const shippingPreview = unitEffectivePrice >= FREE_SHIPPING_THRESHOLD_INR ? 0 : STANDARD_SHIPPING_FEE_INR;
+  const shippingPreview =
+    unitEffectivePrice >= FREE_SHIPPING_THRESHOLD_INR ? 0 : STANDARD_SHIPPING_FEE_INR;
   const upiTotalPreview = Math.max(1, unitEffectivePrice + shippingPreview - UPI_PREPAID_DISCOUNT_INR);
 
   useEffect(() => {
+    markHatkeEntered();
     const d = new Date();
     setNow(d);
     try {
       const istString = d.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' });
       const istDate = new Date(istString);
       const minsNow = istDate.getHours() * 60 + istDate.getMinutes();
-      const cutoffMins = 16 * 60; // 4:00 PM IST
+      const cutoffMins = 16 * 60;
       if (minsNow < cutoffMins) {
         const diff = cutoffMins - minsNow;
         const hrs = Math.floor(diff / 60);
@@ -87,24 +86,11 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
       // ignore
     }
 
-    try {
-      sessionStorage.setItem('hatke_entered', '1');
-      document.cookie = 'hatke_entered=1; max-age=604800; path=/';
-      const saved = localStorage.getItem('hatke_cart');
-      if (saved) setCart(JSON.parse(saved));
-    } catch {
-      // ignore storage errors
-    }
-
-    const el = inlineAtcRef.current;
-    let obs: IntersectionObserver | null = null;
-    if (el && typeof IntersectionObserver !== 'undefined') {
-      obs = new IntersectionObserver(
-        ([entry]) => setShowStickyAtc(!entry.isIntersecting),
-        { threshold: 0.1 }
-      );
-      obs.observe(el);
-    }
+    const sync = () => {
+      setCartCount(getCart().reduce((s, i) => s + i.quantity, 0));
+    };
+    sync();
+    window.addEventListener('hatke-store-sync', sync);
 
     trackCommerceEvent({
       eventName: 'ViewContent',
@@ -115,40 +101,20 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
       numItems: 1,
     });
 
-    return () => {
-      if (obs) obs.disconnect();
-    };
+    return () => window.removeEventListener('hatke-store-sync', sync);
   }, [product.id, product.name, product.price]);
 
-  const syncCart = (next: CartItem[]) => {
-    setCart(next);
-    try {
-      localStorage.setItem('hatke_cart', JSON.stringify(next));
-    } catch {
-      // ignore
-    }
-  };
+  const buildCartProduct = (): Product => ({
+    ...product,
+    id: selectedVariant.packSize === 1 ? product.id : `${product.id}::pack-${selectedVariant.packSize}`,
+    name: selectedVariant.packSize === 1 ? product.name : `${product.name} (${selectedVariant.label})`,
+    price: selectedVariant.price,
+    originalPrice: selectedVariant.originalPrice,
+  });
 
-  const handleAddToCart = (openDrawer = true) => {
-    const cartProduct: Product = {
-      ...product,
-      id: selectedVariant.packSize === 1 ? product.id : `${product.id}::pack-${selectedVariant.packSize}`,
-      name: selectedVariant.packSize === 1 ? product.name : `${product.name} (${selectedVariant.label})`,
-      price: selectedVariant.price,
-      originalPrice: selectedVariant.originalPrice,
-    };
-
-    const existing = cart.find((item) => item.product.id === cartProduct.id);
-    const nextCart = existing
-      ? cart.map((item) =>
-          item.product.id === cartProduct.id ? { ...item, quantity: item.quantity + 1 } : item
-        )
-      : [...cart, { product: cartProduct, quantity: 1 }];
-
-    syncCart(nextCart);
-    setAddedFeedback(true);
-    setTimeout(() => setAddedFeedback(false), 1600);
-
+  const handleAddToCart = () => {
+    const cartProduct = buildCartProduct();
+    addItemToCart(cartProduct, 1);
     trackCommerceEvent({
       eventName: 'AddToCart',
       value: selectedVariant.price,
@@ -157,36 +123,43 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
       contentName: cartProduct.name,
       numItems: 1,
     });
-
-    if (openDrawer) {
-      setIsCartOpen(true);
-    }
+    router.push('/cart');
   };
 
   const handleBuyNow = () => {
-    handleAddToCart(false);
+    const cartProduct = buildCartProduct();
+    addItemToCart(cartProduct, 1);
+    trackCommerceEvent({
+      eventName: 'AddToCart',
+      value: selectedVariant.price,
+      currency: 'INR',
+      contentIds: [product.id],
+      contentName: cartProduct.name,
+      numItems: 1,
+    });
     router.push('/checkout');
   };
 
-  const handleUpdateQuantity = (productId: string, quantity: number) => {
-    if (quantity <= 0) {
-      syncCart(cart.filter((i) => i.product.id !== productId));
-      return;
+  const handleBack = () => {
+    if (typeof window !== 'undefined' && window.history.length > 1 && document.referrer.includes(window.location.origin)) {
+      router.back();
+    } else {
+      router.push('/shop');
     }
-    syncCart(cart.map((i) => (i.product.id === productId ? { ...i, quantity } : i)));
   };
 
-  const handleApplyPromo = (code: string) => {
-    const normalized = code.trim().toUpperCase();
-    if (normalized === 'HATKE15') {
-      setAppliedDiscount(15);
-      return true;
+  const handleShare = async () => {
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: product.name, url: window.location.href });
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(window.location.href);
+        setSharedMsg(true);
+        setTimeout(() => setSharedMsg(false), 1800);
+      }
+    } catch {
+      // ignore
     }
-    if (normalized === 'KERALA10') {
-      setAppliedDiscount(10);
-      return true;
-    }
-    return false;
   };
 
   const discountPct =
@@ -199,39 +172,80 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
   )}`;
 
   return (
-    <div className="min-h-screen bg-[#F6F2E9] text-[#1A1410] pb-24 md:pb-0">
-      <Navbar
-        cart={cart}
-        onOpenCart={() => setIsCartOpen(true)}
-        onOpenWishlist={() => router.push('/shop')}
-        onSearch={(q) => router.push(`/shop?q=${encodeURIComponent(q)}`)}
-        lang="en"
-        onToggleLang={() => {}}
-        initialVisible={true}
-      />
-
-      {/* Above-the-fold Trust Strip */}
-      <div className="bg-[#1F5C3A] text-[#F6F2E9] border-b-2 border-[#1A1410] px-4 py-2 text-center text-xs sm:text-sm font-bold tracking-wide">
-        UPI &amp; COD Available • Free Delivery ₹999+ (₹99 under ₹999) • 7-Day Easy Returns
+    <div className="min-h-screen bg-[#F6F2E9] text-[#1A1410] pb-24 lg:pb-0">
+      {/* Desktop Navbar */}
+      <div className="hidden md:block">
+        <Navbar initialVisible={true} />
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-16">
-        {/* Breadcrumb */}
-        <div className="flex items-center justify-between gap-3 mb-5 text-xs font-bold text-[#1A1410]/70">
-          <div className="flex items-center gap-2 flex-wrap">
-            <Link href="/shop" className="inline-flex items-center gap-1 text-[#1F5C3A] hover:underline min-h-[44px]">
-              <ArrowLeft className="w-4 h-4" />
-              Back to Shop
+      {/* Mobile Flipkart-Style Top Bar */}
+      <header className="md:hidden sticky top-0 z-40 h-[52px] bg-[#FFFFFF] border-b-2 border-[#111827] px-3 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <button
+            type="button"
+            onClick={handleBack}
+            aria-label="Back"
+            className="w-10 h-10 rounded-xl bg-[#F6F2E9] border border-[#111827] flex items-center justify-center shrink-0"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </button>
+          <span className="text-xs font-black truncate">{product.name}</span>
+        </div>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <Link
+            href="/search"
+            aria-label="Search"
+            className="w-10 h-10 rounded-xl bg-[#F6F2E9] border border-[#111827] flex items-center justify-center"
+          >
+            <Search className="w-4 h-4" />
+          </Link>
+          <button
+            type="button"
+            onClick={handleShare}
+            aria-label="Share"
+            className="w-10 h-10 rounded-xl bg-[#F6F2E9] border border-[#111827] flex items-center justify-center"
+          >
+            <Share2 className="w-4 h-4" />
+          </button>
+          <Link
+            href="/cart"
+            aria-label="Cart"
+            className="relative w-10 h-10 rounded-xl bg-[#F4A62A] border border-[#111827] flex items-center justify-center"
+          >
+            <ShoppingCart className="w-4 h-4" />
+            {cartCount > 0 && (
+              <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#1F5C3A] text-white text-[9px] font-black flex items-center justify-center border border-[#111827]">
+                {cartCount}
+              </span>
+            )}
+          </Link>
+        </div>
+      </header>
+
+      {sharedMsg && (
+        <div className="bg-[#1F5C3A] text-white text-center text-xs font-black py-1.5">
+          Product link copied!
+        </div>
+      )}
+
+      <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-16">
+        {/* Desktop Breadcrumb */}
+        <div className="hidden md:flex items-center justify-between gap-3 mb-5 text-xs font-bold text-[#1A1410]/70">
+          <div className="flex items-center gap-2">
+            <Link href="/shop" className="text-[#1F5C3A] hover:underline">
+              Shop
             </Link>
             <span>/</span>
-            <span>{product.category}</span>
+            <Link href={`/category/${product.categorySlug}`} className="text-[#1F5C3A] hover:underline">
+              {product.category}
+            </Link>
             <span>/</span>
-            <span className="text-[#1A1410] truncate max-w-[180px] sm:max-w-none">{product.name}</span>
+            <span className="text-[#1A1410]">{product.name}</span>
           </div>
           {product.is3dAvailable && (
             <Link
               href={`/inspect/${product.id}`}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#1F5C3A] text-white border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] text-xs font-black hover:bg-[#14462B] min-h-[44px]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1F5C3A] text-white border-2 border-[#111827] text-xs font-black"
             >
               <Eye className="w-3.5 h-3.5 text-[#F4A62A]" />
               Inspect 3D Model
@@ -239,11 +253,11 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
           )}
         </div>
 
-        {/* 12-Column Sticky Split on Desktop */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left 7 Cols: Sticky Gallery */}
-          <div className="lg:col-span-7 lg:sticky lg:top-24 space-y-3">
-            <div className="relative aspect-square w-full rounded-3xl bg-white border-2 border-[#1A1410] shadow-[6px_6px_0px_#1A1410] overflow-hidden">
+        {/* Classic Flipkart 12-Col Split: Left 5 Cols Sticky Gallery + CTA, Right 7 Cols Scrollable Details */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          {/* Left 5 Cols: Gallery + Desktop CTA right below image */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-3">
+            <div className="relative aspect-square w-full rounded-2xl sm:rounded-3xl bg-white border-2 border-[#111827] shadow-[5px_5px_0px_#111827] overflow-hidden">
               <img
                 src={gallery[selectedImageIdx]}
                 alt={product.name}
@@ -252,237 +266,234 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                 fetchPriority="high"
                 className="w-full h-full object-cover"
               />
-              {discountPct > 0 && (
-                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#F4A62A] text-[#1A1410] border-2 border-[#1A1410] font-black text-xs shadow-[2px_2px_0px_#1A1410]">
-                  -{discountPct}% OFF
-                </span>
-              )}
-              {product.badge && (
-                <span className="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#1F5C3A] text-white border-2 border-[#1A1410] font-black text-xs shadow-[2px_2px_0px_#1A1410]">
-                  {product.badge}
-                </span>
+              {product.is3dAvailable && (
+                <Link
+                  href={`/inspect/${product.id}`}
+                  className="md:hidden absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-[#1F5C3A] text-white border border-[#111827] text-[11px] font-black inline-flex items-center gap-1"
+                >
+                  <Eye className="w-3.5 h-3.5 text-[#F4A62A]" />
+                  3D View
+                </Link>
               )}
             </div>
 
-            <div className="grid grid-cols-4 gap-3">
+            {/* Gallery Dots (Mobile) & Thumbnails (All) */}
+            <div className="flex justify-center gap-1.5 lg:hidden">
+              {gallery.slice(0, 4).map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  aria-label={`Slide ${idx + 1}`}
+                  onClick={() => setSelectedImageIdx(idx)}
+                  className={`h-2 rounded-full transition-all ${
+                    selectedImageIdx === idx ? 'w-5 bg-[#1F5C3A]' : 'w-2 bg-[#111827]/25'
+                  }`}
+                />
+              ))}
+            </div>
+
+            <div className="grid grid-cols-4 gap-2.5">
               {gallery.slice(0, 4).map((imgUrl, idx) => (
                 <button
                   key={`${imgUrl}-${idx}`}
                   type="button"
                   onClick={() => setSelectedImageIdx(idx)}
-                  className={`aspect-square rounded-2xl border-2 overflow-hidden bg-white transition-all min-h-[44px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A] ${
+                  className={`aspect-square rounded-xl border-2 overflow-hidden bg-white cursor-pointer ${
                     selectedImageIdx === idx
-                      ? 'border-[#1F5C3A] ring-2 ring-[#F4A62A] shadow-[3px_3px_0px_#1A1410]'
-                      : 'border-[#1A1410]/40 hover:border-[#1A1410]'
+                      ? 'border-[#1F5C3A] ring-2 ring-[#F4A62A]'
+                      : 'border-[#111827]/35 hover:border-[#111827]'
                   }`}
                 >
-                  <img
-                    src={imgUrl}
-                    alt={`${product.name} view ${idx + 1}`}
-                    width={240}
-                    height={240}
-                    className="w-full h-full object-cover"
-                  />
+                  <img src={imgUrl} alt={`${product.name} ${idx + 1}`} className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>
-          </div>
 
-          {/* Right 5 Cols: Buy Box */}
-          <div className="lg:col-span-5 bg-white rounded-3xl border-2 border-[#1A1410] shadow-[6px_6px_0px_#1A1410] p-5 sm:p-7 space-y-5">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F6F2E9] border border-[#1A1410]/30 text-[11px] font-black uppercase tracking-wider text-[#1F5C3A]">
-                  <Sparkles className="w-3 h-3 text-[#F4A62A]" />
-                  {product.category}
-                </span>
-                <div className="flex items-center gap-1.5 text-sm font-black">
-                  <Star className="w-4 h-4 fill-[#F4A62A] text-[#F4A62A]" />
-                  <span>{product.rating.toFixed(1)}</span>
-                  <span className="text-[#1A1410]/60 font-semibold">({product.reviewCount} reviews)</span>
-                </div>
-              </div>
-
-              <h1 className="text-2xl sm:text-3xl font-black font-hatke-title leading-tight text-[#1A1410]">
-                {product.name}
-              </h1>
-              <p className="mt-2 text-sm sm:text-base font-medium text-[#1A1410]/80 leading-relaxed">
-                {product.benefitHeadline}
-              </p>
-            </div>
-
-            {/* Scannable Benefit Bullets */}
-            <ul className="space-y-2 bg-[#F6F2E9] rounded-2xl p-4 border border-[#1A1410]/20">
-              {product.benefits.map((b, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-sm font-semibold text-[#1A1410]">
-                  <Check className="w-4 h-4 text-[#1F5C3A] shrink-0 mt-0.5" />
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-
-            {/* Visible Tappable Pack Variants */}
-            <div>
-              <div className="text-xs font-black uppercase tracking-wider text-[#1A1410]/70 mb-2">
-                Choose Pack Size
-              </div>
-              <div className="grid grid-cols-3 gap-2.5">
-                {product.variants.map((variant) => {
-                  const active = selectedVariant.id === variant.id;
-                  return (
-                    <button
-                      key={variant.id}
-                      type="button"
-                      onClick={() => setSelectedVariant(variant)}
-                      className={`relative rounded-2xl border-2 p-2.5 text-left transition-all min-h-[68px] ${
-                        active
-                          ? 'bg-[#1F5C3A] text-white border-[#1A1410] shadow-[3px_3px_0px_#1A1410]'
-                          : 'bg-[#F6F2E9] text-[#1A1410] border-[#1A1410]/40 hover:border-[#1A1410]'
-                      }`}
-                    >
-                      {variant.badge && (
-                        <span className="inline-block mb-1 px-1.5 py-0.5 rounded bg-[#F4A62A] text-[#1A1410] text-[9px] font-black uppercase">
-                          {variant.badge}
-                        </span>
-                      )}
-                      <div className="text-xs font-black">{variant.label}</div>
-                      <div className="text-sm font-black mt-0.5">{formatINR(variant.price)}</div>
-                      {variant.savingsText && (
-                        <div className={`text-[10px] font-bold ${active ? 'text-[#F4A62A]' : 'text-[#1F5C3A]'}`}>
-                          {variant.savingsText}
-                        </div>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Price + Total + Return Link */}
-            <div className="border-t-2 border-b-2 border-[#1A1410]/15 py-4 space-y-1.5">
-              <div className="flex items-baseline gap-3 flex-wrap">
-                <span className="text-3xl font-black text-[#1A1410]">{formatINR(selectedVariant.price)}</span>
-                {selectedVariant.originalPrice > selectedVariant.price && (
-                  <span className="text-base line-through text-[#1A1410]/50 font-bold">
-                    {formatINR(selectedVariant.originalPrice)}
-                  </span>
-                )}
-                <span className="text-xs font-black text-[#1F5C3A] bg-[#DCFCE7] px-2.5 py-1 rounded-full border border-[#1F5C3A]/30">
-                  Pay {formatINR(upiTotalPreview)} with ₹50 UPI Prepaid Off
-                </span>
-              </div>
-              <p className="text-xs font-semibold text-[#1A1410]/75">
-                MRP inclusive of all taxes •{' '}
-                {shippingPreview === 0
-                  ? 'Qualifies for FREE delivery'
-                  : `+ ${formatINR(shippingPreview)} delivery (Free on ₹999+)`}{' '}
-                •{' '}
-                <Link href="/return-policy" className="text-[#1F5C3A] underline font-bold">
-                  7-Day Easy Return Policy
-                </Link>
-              </p>
-            </div>
-
-            {/* 6-digit Indian Pincode ETA Check */}
-            <div className="bg-[#FAF8F0] rounded-2xl border-2 border-[#1A1410]/20 p-3.5 space-y-2">
-              <label htmlFor="pdp-pincode" className="flex items-center gap-1.5 text-xs font-black text-[#1A1410]">
-                <MapPin className="w-4 h-4 text-[#1F5C3A]" />
-                Check Delivery Date to Your Pincode
-              </label>
-              <div className="flex items-center gap-2">
-                <input
-                  id="pdp-pincode"
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={6}
-                  value={pincode}
-                  onChange={(e) => setPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                  placeholder="Enter 6-digit PIN"
-                  className="flex-1 min-h-[44px] px-3 rounded-xl border-2 border-[#1A1410] bg-white font-bold text-sm"
-                />
-                <span className="text-xs font-black text-[#1F5C3A] px-2">
-                  {deliveryEstimate.serviceable ? deliveryEstimate.etaText : 'Enter 6-digit PIN'}
-                </span>
-              </div>
-              <p className="text-xs font-semibold text-[#1A1410]/75">
-                {deliveryEstimate.serviceable
-                  ? `${deliveryEstimate.region} • ${istCutoff}`
-                  : deliveryEstimate.error}
-              </p>
-            </div>
-
-            {/* Primary CTAs */}
-            <div ref={inlineAtcRef} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* Desktop Add to Cart + Buy Now right below image */}
+            <div className="hidden lg:grid grid-cols-2 gap-3 pt-2">
               <button
                 type="button"
-                onClick={() => handleAddToCart(true)}
-                className="min-h-[52px] px-5 py-3 rounded-2xl bg-[#1F5C3A] text-white border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] font-black text-base flex items-center justify-center gap-2 hover:bg-[#14462B] active:translate-y-[2px] cursor-pointer"
+                onClick={handleAddToCart}
+                className="min-h-[52px] px-4 py-3 rounded-2xl bg-[#FFFFFF] text-[#111827] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] font-black text-sm flex items-center justify-center gap-2 hover:bg-[#FAF8F0] cursor-pointer"
               >
-                <ShoppingBag className="w-5 h-5" />
-                {addedFeedback ? 'Added to Potli!' : 'ADD TO CART'}
+                <ShoppingCart className="w-4 h-4" />
+                Add to Cart
               </button>
               <button
                 type="button"
                 onClick={handleBuyNow}
-                className="min-h-[52px] px-5 py-3 rounded-2xl bg-[#F4A62A] text-[#1A1410] border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] font-black text-base flex items-center justify-center gap-2 hover:bg-[#eab308] active:translate-y-[2px] cursor-pointer"
+                className="min-h-[52px] px-4 py-3 rounded-2xl bg-[#1F5C3A] text-white border-2 border-[#111827] shadow-[3px_3px_0px_#111827] font-black text-sm flex items-center justify-center gap-2 hover:bg-[#14462B] cursor-pointer"
               >
-                Buy Now (UPI / COD) →
+                Buy Now →
               </button>
             </div>
-
-            {/* WhatsApp Order CTA */}
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[48px] w-full px-4 py-2.5 rounded-2xl bg-[#FFFFFF] text-[#1F5C3A] border-2 border-[#1F5C3A] font-black text-sm flex items-center justify-center gap-2 hover:bg-[#DCFCE7] transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" />
-              Order or Ask on WhatsApp
-            </a>
-
-            {/* 3-Line Risk Reversal Block */}
-            <div className="space-y-2 pt-2 border-t border-[#1A1410]/15 text-xs font-bold text-[#1A1410]/85">
-              <div className="flex items-center gap-2.5">
-                <ShieldCheck className="w-4 h-4 text-[#1F5C3A] shrink-0" />
-                <span>100% Secure Razorpay UPI &amp; Cards (₹50 Instant Prepaid Off)</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Truck className="w-4 h-4 text-[#1F5C3A] shrink-0" />
-                <span>Tracked India Post / Shiprocket Dispatch from Kochi, Kerala</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <RotateCcw className="w-4 h-4 text-[#1F5C3A] shrink-0" />
-                <span>7-Day Easy Replacement or Refund on Damaged / Wrong Items</span>
-              </div>
-            </div>
           </div>
-        </div>
 
-        {/* Vertical Scannable Sections (NO horizontal tabs) */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-7 space-y-6">
+          {/* Right 7 Cols: Scrollable Product Details */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="bg-white rounded-3xl border-2 border-[#111827] shadow-[5px_5px_0px_#111827] p-5 sm:p-7 space-y-5">
+              {/* Title & Rating Pill */}
+              <div>
+                <h1 className="text-xl sm:text-3xl font-black font-hatke-title leading-tight text-[#111827]">
+                  {product.name}
+                </h1>
+                <p className="mt-1.5 text-xs sm:text-sm font-medium text-[#1A1410]/80">
+                  {product.benefitHeadline}
+                </p>
+
+                <div className="flex items-center gap-2 mt-3">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#1F5C3A] text-white text-xs font-black tabular-nums">
+                    <span>{product.rating.toFixed(1)}</span>
+                    <Star className="w-3 h-3 fill-[#F4A62A] text-[#F4A62A]" />
+                  </span>
+                  <span className="text-xs font-bold text-[#1A1410]/65">
+                    {product.reviewCount} ratings &amp; verified reviews
+                  </span>
+                </div>
+              </div>
+
+              {/* Price Anchor Block */}
+              <div className="border-t border-b border-[#111827]/15 py-4 space-y-1.5 tabular-nums">
+                <div className="flex items-baseline gap-2.5 flex-wrap">
+                  {discountPct > 0 && (
+                    <span className="text-lg sm:text-xl font-black text-[#1F5C3A]">
+                      {discountPct}% off
+                    </span>
+                  )}
+                  {selectedVariant.originalPrice > selectedVariant.price && (
+                    <span className="text-base line-through text-[#111827]/50 font-bold">
+                      {formatINR(selectedVariant.originalPrice)}
+                    </span>
+                  )}
+                  <span className="text-2xl sm:text-3xl font-black text-[#111827]">
+                    {formatINR(selectedVariant.price)}
+                  </span>
+                </div>
+                <p className="text-xs font-bold text-[#1F5C3A]">
+                  Or pay {formatINR(upiTotalPreview)} with ₹50 instant UPI Prepaid discount
+                </p>
+              </div>
+
+              {/* 3-Tier Pack Selector */}
+              <div>
+                <div className="text-xs font-black uppercase tracking-wider text-[#1A1410]/70 mb-2">
+                  Select Pack
+                </div>
+                <div className="grid grid-cols-3 gap-2.5">
+                  {product.variants.map((variant) => {
+                    const active = selectedVariant.id === variant.id;
+                    return (
+                      <button
+                        key={variant.id}
+                        type="button"
+                        onClick={() => setSelectedVariant(variant)}
+                        className={`rounded-2xl border-2 p-2.5 text-left transition-all min-h-[64px] cursor-pointer ${
+                          active
+                            ? 'bg-[#1F5C3A] text-white border-[#111827] shadow-[2.5px_2.5px_0px_#111827]'
+                            : 'bg-[#F6F2E9] text-[#111827] border-[#111827]/40 hover:border-[#111827]'
+                        }`}
+                      >
+                        <div className="text-xs font-black">{variant.label}</div>
+                        <div className="text-sm font-black mt-0.5 tabular-nums">
+                          {formatINR(variant.price)}
+                        </div>
+                        {variant.savingsText && (
+                          <div className={`text-[10px] font-bold ${active ? 'text-[#F4A62A]' : 'text-[#1F5C3A]'}`}>
+                            {variant.savingsText}
+                          </div>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Inline Pincode Delivery Checker */}
+              <div className="bg-[#FAF8F0] rounded-2xl border-2 border-[#111827]/20 p-3.5 space-y-2">
+                <label htmlFor="pdp-pincode" className="flex items-center gap-1.5 text-xs font-black">
+                  <MapPin className="w-4 h-4 text-[#1F5C3A]" />
+                  Delivery Pincode
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    id="pdp-pincode"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    value={pincode}
+                    onChange={(e) => setPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    className="w-32 min-h-[42px] px-3 rounded-xl border-2 border-[#111827] bg-white font-black text-sm"
+                  />
+                  <span className="text-xs font-black text-[#1F5C3A]">
+                    {deliveryEstimate.serviceable ? `Arrives ${deliveryEstimate.etaText}` : deliveryEstimate.error}
+                  </span>
+                </div>
+                <p className="text-[11px] font-semibold text-[#1A1410]/75">
+                  {istCutoff} •{' '}
+                  <Link href="/return-policy" className="text-[#1F5C3A] underline font-bold">
+                    7-Day Easy Return Policy
+                  </Link>
+                </p>
+              </div>
+
+              {/* 3-Line Risk Reversal */}
+              <div className="space-y-2 pt-1 text-xs font-bold text-[#1A1410]/85">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#1F5C3A] shrink-0" />
+                  <span>COD &amp; UPI Available (₹50 Instant Prepaid Off)</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <RotateCcw className="w-4 h-4 text-[#1F5C3A] shrink-0" />
+                  <span>7-Day Free Replacement on Damaged or Wrong Items</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Truck className="w-4 h-4 text-[#1F5C3A] shrink-0" />
+                  <span>Kerala WhatsApp Support • Tracked India Post / Shiprocket</span>
+                </div>
+              </div>
+
+              {/* Highlights */}
+              <ul className="space-y-2 bg-[#F6F2E9] rounded-2xl p-4 border border-[#111827]/15">
+                {product.benefits.map((b, i) => (
+                  <li key={i} className="flex items-start gap-2 text-xs sm:text-sm font-semibold">
+                    <Check className="w-4 h-4 text-[#1F5C3A] shrink-0 mt-0.5" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] w-full px-4 py-2.5 rounded-2xl bg-white text-[#1F5C3A] border-2 border-[#1F5C3A] font-black text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-[#DCFCE7]"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Order or Ask on WhatsApp
+              </a>
+            </div>
+
             {/* Specifications */}
-            <section className="bg-white rounded-3xl border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] p-6">
-              <h2 className="text-xl font-black font-hatke-title mb-4">Product Specifications</h2>
-              <dl className="divide-y divide-[#1A1410]/10">
-                {Object.entries(product.specs || {}).map(([key, val]) => (
-                  <div key={key} className="py-2.5 flex justify-between gap-4 text-sm">
-                    <dt className="font-bold text-[#1A1410]/70">{key}</dt>
-                    <dd className="font-black text-[#1A1410] text-right">{val}</dd>
+            <section className="bg-white rounded-3xl border-2 border-[#111827] shadow-[4px_4px_0px_#111827] p-5 sm:p-6">
+              <h2 className="text-lg font-black font-hatke-title mb-3">Specifications</h2>
+              <dl className="divide-y divide-[#111827]/10">
+                {Object.entries(product.specs || {}).map(([k, v]) => (
+                  <div key={k} className="py-2 flex justify-between gap-4 text-xs sm:text-sm">
+                    <dt className="font-bold text-[#1A1410]/70">{k}</dt>
+                    <dd className="font-black text-right">{v}</dd>
                   </div>
                 ))}
               </dl>
             </section>
 
-            {/* Legal Metrology Block (Mandatory India E-Commerce Compliance) */}
-            <section className="bg-[#FAF8F0] rounded-3xl border-2 border-[#1A1410] p-6">
-              <h2 className="text-lg font-black font-hatke-title mb-3">
+            {/* Legal Metrology */}
+            <section className="bg-[#FAF8F0] rounded-3xl border-2 border-[#111827] p-5 sm:p-6">
+              <h2 className="text-base font-black font-hatke-title mb-2">
                 Legal Metrology &amp; Importer Information
               </h2>
-              <dl className="space-y-2 text-xs sm:text-sm">
+              <dl className="space-y-1.5 text-xs">
                 <div className="flex justify-between gap-4">
-                  <dt className="font-bold text-[#1A1410]/70">MRP (Inclusive of all taxes)</dt>
+                  <dt className="font-bold text-[#1A1410]/70">MRP (Incl. of all taxes)</dt>
                   <dd className="font-black">{formatINR(selectedVariant.originalPrice)}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
@@ -502,82 +513,50 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
               </dl>
             </section>
 
-            {/* Customer Photo Reviews */}
-            <section className="bg-white rounded-3xl border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] p-6 space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-xl font-black font-hatke-title">Verified Customer Reviews</h2>
-                <span className="text-sm font-black text-[#1F5C3A]">★ {product.rating.toFixed(1)} / 5</span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <article className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#1A1410]/20 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-black">
-                    <span>Ananya M. • Kochi</span>
-                    <span className="text-[#1F5C3A]">Verified Buyer</span>
+            {/* Buyer FAQ */}
+            <section className="bg-white rounded-3xl border-2 border-[#111827] shadow-[4px_4px_0px_#111827] p-5 sm:p-6 space-y-2.5">
+              <h2 className="text-lg font-black font-hatke-title">Buyer FAQs</h2>
+              {product.faqs.map((faq, idx) => {
+                const open = openFaq === idx;
+                return (
+                  <div key={idx} className="rounded-xl border border-[#111827]/25 overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(open ? null : idx)}
+                      className="w-full min-h-[44px] px-4 py-2.5 flex items-center justify-between gap-3 text-left font-black text-xs sm:text-sm bg-[#F6F2E9]"
+                    >
+                      <span>{faq.q}</span>
+                      {open ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
+                    </button>
+                    {open && (
+                      <div className="px-4 py-2.5 text-xs font-medium text-[#1A1410]/85 bg-white">
+                        {faq.a}
+                      </div>
+                    )}
                   </div>
-                  <p className="text-xs sm:text-sm font-medium text-[#1A1410]/85">
-                    “Reached in 2 days! Finish is super sturdy and looks way better than the usual generic plastic stuff.”
-                  </p>
-                </article>
-                <article className="p-4 rounded-2xl bg-[#F6F2E9] border border-[#1A1410]/20 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-black">
-                    <span>Rahul K. • Bengaluru</span>
-                    <span className="text-[#1F5C3A]">Verified Buyer</span>
-                  </div>
-                  <p className="text-xs sm:text-sm font-medium text-[#1A1410]/85">
-                    “Paid via UPI for the ₹50 off. Packaging was neat and exact size as shown in photos.”
-                  </p>
-                </article>
-              </div>
-            </section>
-          </div>
-
-          {/* 4-Question Buyer FAQ Accordion */}
-          <div className="lg:col-span-5 space-y-4">
-            <section className="bg-white rounded-3xl border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] p-6">
-              <h2 className="text-xl font-black font-hatke-title mb-4">Common Buyer Questions</h2>
-              <div className="space-y-3">
-                {product.faqs.map((faq, idx) => {
-                  const open = openFaq === idx;
-                  return (
-                    <div key={idx} className="rounded-2xl border-2 border-[#1A1410]/20 overflow-hidden">
-                      <button
-                        type="button"
-                        onClick={() => setOpenFaq(open ? null : idx)}
-                        className="w-full min-h-[48px] px-4 py-3 flex items-center justify-between gap-3 text-left font-black text-sm bg-[#F6F2E9]"
-                      >
-                        <span>{faq.q}</span>
-                        {open ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
-                      </button>
-                      {open && (
-                        <div className="px-4 py-3 text-xs sm:text-sm font-medium text-[#1A1410]/85 bg-white">
-                          {faq.a}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+                );
+              })}
             </section>
           </div>
         </div>
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <section className="mt-12">
-            <h2 className="text-xl font-black font-hatke-title mb-4">Pair It With These Finds</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <section className="mt-10">
+            <h2 className="text-lg sm:text-xl font-black font-hatke-title mb-4">Similar Finds</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
               {relatedProducts.slice(0, 4).map((rel) => (
                 <Link
                   key={rel.id}
                   href={`/product/${getProductSlug(rel)}`}
-                  className="group rounded-2xl bg-white border-2 border-[#1A1410] shadow-[3px_3px_0px_#1A1410] overflow-hidden flex flex-col hover:-translate-y-0.5 transition-transform"
+                  className="rounded-2xl bg-white border-2 border-[#111827] shadow-[3px_3px_0px_#111827] overflow-hidden flex flex-col"
                 >
-                  <div className="aspect-[4/3] bg-[#FAF8F0] overflow-hidden border-b-2 border-[#1A1410]">
-                    <img src={rel.image} alt={rel.name} width={320} height={240} className="w-full h-full object-cover" />
+                  <div className="aspect-[4/3] bg-[#FAF8F0] border-b-2 border-[#111827]">
+                    <img src={rel.image} alt={rel.name} className="w-full h-full object-cover" />
                   </div>
-                  <div className="p-3">
-                    <div className="text-xs sm:text-sm font-black line-clamp-1">{rel.name}</div>
-                    <div className="text-sm font-black text-[#1F5C3A] mt-1">{formatINR(rel.price)}</div>
+                  <div className="p-2.5">
+                    <div className="text-xs font-black line-clamp-1">{rel.name}</div>
+                    <div className="text-xs font-black text-[#1F5C3A] mt-0.5">{formatINR(rel.price)}</div>
                   </div>
                 </Link>
               ))}
@@ -586,41 +565,24 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
         )}
       </main>
 
-      {/* Smart Sticky Mobile Add-to-Cart Bar (visible once scrolled past inline ATC, hidden on lg+) */}
-      {showStickyAtc && (
-        <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-[#FFFFFF] border-t-2 border-[#1A1410] px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-3 shadow-[0_-4px_12px_rgba(0,0,0,0.1)]">
-          <div className="min-w-0">
-            <div className="text-xs font-black truncate">{product.name}</div>
-            <div className="text-sm font-black text-[#1F5C3A]">
-              {formatINR(selectedVariant.price)}{' '}
-              <span className="text-[10px] font-bold text-[#1A1410]/60">({selectedVariant.label})</span>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => handleAddToCart(true)}
-            className="shrink-0 min-h-[44px] px-4 py-2 rounded-xl bg-[#1F5C3A] text-white border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] font-black text-xs flex items-center gap-1.5"
-          >
-            <ShoppingBag className="w-4 h-4" />
-            ADD TO CART
-          </button>
-        </div>
-      )}
-
-      <CartDrawer
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        cart={cart}
-        onUpdateQuantity={handleUpdateQuantity}
-        onRemoveItem={(id) => syncCart(cart.filter((i) => i.product.id !== id))}
-        onProceedToCheckout={() => {
-          setIsCartOpen(false);
-          router.push('/checkout');
-        }}
-        appliedDiscount={appliedDiscount}
-        onApplyPromo={handleApplyPromo}
-        lang="en"
-      />
+      {/* Mobile Sticky Bottom Bar: 2 Equal Crisp Buttons (Add to Cart | Buy Now) */}
+      <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-[#FFFFFF] border-t-2 border-[#111827] px-3 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] grid grid-cols-2 gap-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.1)]">
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          className="min-h-[46px] rounded-xl bg-[#FFFFFF] text-[#111827] border-2 border-[#111827] font-black text-xs sm:text-sm flex items-center justify-center gap-1.5"
+        >
+          <ShoppingCart className="w-4 h-4" />
+          Add to Cart
+        </button>
+        <button
+          type="button"
+          onClick={handleBuyNow}
+          className="min-h-[46px] rounded-xl bg-[#1F5C3A] text-white border-2 border-[#111827] shadow-[2px_2px_0px_#111827] font-black text-xs sm:text-sm flex items-center justify-center"
+        >
+          Buy Now →
+        </button>
+      </div>
 
       <Footer />
     </div>

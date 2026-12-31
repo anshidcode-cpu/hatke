@@ -1,151 +1,72 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
+import Link from 'next/link';
 import AthangudiTileBanner from '@/components/AthangudiTileBanner';
 import {
-  LayoutGrid,
-  Tag,
   UtensilsCrossed,
   Home,
-  Eye,
+  Cpu,
+  Archive,
+  Layers,
 } from 'lucide-react';
 
 interface CategoryStripProps {
-  activeSlug: string;
-  onlyUnder499: boolean;
-  only3D: boolean;
-  lang: 'en' | 'ml';
-  onSelectCategory: (slug: string, opts?: { under499?: boolean; is3d?: boolean; targetId?: string }) => void;
+  activeSlug?: string;
+  onlyUnder499?: boolean;
+  only3D?: boolean;
+  lang?: 'en' | 'ml';
+  onSelectCategory?: (slug: string, opts?: { under499?: boolean; is3d?: boolean; targetId?: string }) => void;
 }
 
-export default function CategoryStrip({
-  activeSlug,
-  onlyUnder499,
-  only3D,
-  lang,
-  onSelectCategory,
-}: CategoryStripProps) {
-  const [collapsedOnMobile, setCollapsedOnMobile] = useState(false);
-  const lastYRef = useRef(0);
+const CATEGORIES = [
+  { slug: 'kitchen', label: 'Kitchen', icon: UtensilsCrossed, tint: '#D5E6B5' },
+  { slug: 'home', label: 'Home & Decor', icon: Home, tint: '#FCE3B0' },
+  { slug: 'gadgets', label: 'Gadgets', icon: Cpu, tint: '#CFE0F5' },
+  { slug: 'storage', label: 'Storage', icon: Archive, tint: '#F6F2E9' },
+  { slug: 'combos', label: 'Combos', icon: Layers, tint: '#F4A62A' },
+];
 
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (y > 140 && y > lastYRef.current + 8) {
-        setCollapsedOnMobile(true);
-      } else if (y < lastYRef.current - 8 || y < 80) {
-        setCollapsedOnMobile(false);
-      }
-      lastYRef.current = y;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  const items = [
-    {
-      id: 'all',
-      label: lang === 'ml' ? 'എല്ലാം' : 'All Finds',
-      badge: null,
-      icon: LayoutGrid,
-      tint: '#F6F2E9',
-      isActive: activeSlug === 'all' && !onlyUnder499 && !only3D,
-      action: () => onSelectCategory('all', { under499: false, is3d: false, targetId: 'products' }),
-    },
-    {
-      id: 'kitchen',
-      label: lang === 'ml' ? 'അടുക്കള' : 'Kitchen',
-      badge: null,
-      icon: UtensilsCrossed,
-      tint: '#D5E6B5',
-      isActive: activeSlug === 'kitchen' && !onlyUnder499 && !only3D,
-      action: () => onSelectCategory('kitchen', { under499: false, is3d: false, targetId: 'products' }),
-    },
-    {
-      id: 'home',
-      label: lang === 'ml' ? 'ഹോം & ഡെക്കർ' : 'Home & Decor',
-      badge: null,
-      icon: Home,
-      tint: '#FCE3B0',
-      isActive: activeSlug === 'home' && !onlyUnder499 && !only3D,
-      action: () => onSelectCategory('home', { under499: false, is3d: false, targetId: 'products' }),
-    },
-    {
-      id: 'under499',
-      label: lang === 'ml' ? '₹499 താഴെ' : 'Under ₹499',
-      badge: 'STEAL',
-      icon: Tag,
-      tint: '#FCE3B0',
-      isActive: onlyUnder499,
-      action: () => onSelectCategory('all', { under499: true, is3d: false, targetId: 'products' }),
-    },
-    {
-      id: '3d',
-      label: lang === 'ml' ? '360° വ്യൂ' : '360° Ready',
-      badge: '3D',
-      icon: Eye,
-      tint: '#1F5C3A',
-      isActive: only3D,
-      action: () => onSelectCategory('all', { under499: false, is3d: true, targetId: 'products' }),
-    },
-  ];
-
+export default function CategoryStrip({ activeSlug }: CategoryStripProps) {
   return (
-    <div
-      className={`sticky top-[56px] md:top-[68px] z-30 w-full bg-[#FFFFFF]/95 backdrop-blur-sm border-b-2 border-[#111827] shadow-[0_2px_0_rgba(17,24,39,0.08)] select-none transition-all duration-200 overflow-hidden ${
-        collapsedOnMobile
-          ? 'max-h-0 opacity-0 border-b-0 md:max-h-40 md:opacity-100 md:border-b-2'
-          : 'max-h-40 opacity-100'
-      }`}
-    >
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="py-2 flex items-center gap-2 sm:gap-3 overflow-x-auto scrollbar-none pr-8 font-hatke-body">
-          {items.map((item) => {
-            const IconComp = item.icon;
-            const isDarkIcon = item.id === '3d';
+    <div className="w-full bg-[#FFFFFF] border-b-2 border-[#111827] select-none font-hatke-body">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+        <div className="flex items-start justify-between sm:justify-around gap-3 overflow-x-auto scrollbar-none">
+          {CATEGORIES.map((cat) => {
+            const Icon = cat.icon;
+            const isActive = activeSlug === cat.slug;
             return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={item.action}
-                className={`group relative shrink-0 flex items-center gap-2 px-3 py-1.5 min-h-[40px] rounded-full border-2 border-[#111827] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A] ${
-                  item.isActive
-                    ? 'bg-[#1F5C3A] text-[#FFFFFF] shadow-[2px_2px_0px_#111827]'
-                    : 'bg-[#F6F2E9] text-[#1A1410] hover:bg-[#FCE3B0] shadow-[1.5px_1.5px_0px_#111827]'
-                }`}
+              <Link
+                key={cat.slug}
+                href={`/category/${cat.slug}`}
+                className="group shrink-0 flex flex-col items-center gap-1.5 min-w-[68px] py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A] rounded-xl"
               >
-                <span
-                  className="w-6 h-6 rounded-full border border-[#111827] flex items-center justify-center shrink-0"
-                  style={{ backgroundColor: item.isActive ? '#F4A62A' : item.tint }}
+                <div
+                  className={`w-12 h-12 rounded-2xl border-2 flex items-center justify-center transition-transform group-hover:-translate-y-0.5 ${
+                    isActive
+                      ? 'border-[#1F5C3A] ring-2 ring-[#F4A62A] shadow-[2px_2px_0px_#111827]'
+                      : 'border-[#111827] shadow-[2px_2px_0px_#111827]'
+                  }`}
+                  style={{ backgroundColor: cat.tint }}
                 >
-                  <IconComp
-                    className={`w-3.5 h-3.5 stroke-[2.2] ${
-                      item.isActive ? 'text-[#1A1410]' : isDarkIcon ? 'text-[#FFFFFF]' : 'text-[#1A1410]'
-                    }`}
-                  />
+                  <Icon className="w-5 h-5 text-[#1A1410] stroke-[2]" />
+                </div>
+                <span
+                  className={`text-[11px] sm:text-xs text-center leading-tight whitespace-nowrap ${
+                    isActive ? 'font-black text-[#1F5C3A]' : 'font-bold text-[#1A1410]'
+                  }`}
+                >
+                  {cat.label}
                 </span>
-                <span className="text-[11px] sm:text-xs font-black whitespace-nowrap">
-                  {item.label}
-                </span>
-                {item.badge && (
-                  <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded-full bg-[#F4A62A] text-[#1A1410] border border-[#111827]">
-                    {item.badge}
-                  </span>
-                )}
-              </button>
+              </Link>
             );
           })}
         </div>
-        {/* Right-edge fade mask for horizontal scroll on mobile */}
-        <div
-          aria-hidden="true"
-          className="md:hidden pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#FFFFFF] via-[#FFFFFF]/80 to-transparent"
-        />
       </div>
 
       {/* Full-width repeating decorative strip on Desktop */}
       <div className="hidden lg:block w-full">
-        <AthangudiTileBanner height={24} className="border-b-0 border-t-2" />
+        <AthangudiTileBanner height={22} className="border-b-0 border-t-2" />
       </div>
     </div>
   );
