@@ -5,12 +5,8 @@ import {
   LayoutGrid,
   Tag,
   UtensilsCrossed,
-  Laptop,
-  Gamepad2,
   Home,
   Eye,
-  Sparkles,
-  Flame,
 } from 'lucide-react';
 
 interface CategoryStripProps {
@@ -39,49 +35,13 @@ export default function CategoryStrip({
       action: () => onSelectCategory('all', { under499: false, is3d: false, targetId: 'products' }),
     },
     {
-      id: 'under499',
-      label: lang === 'ml' ? '₹499 താഴെ' : 'Under ₹499',
-      badge: 'STEAL',
-      icon: Tag,
-      tint: '#FCE3B0',
-      isActive: onlyUnder499,
-      action: () => onSelectCategory('all', { under499: true, is3d: false, targetId: 'deals-feed' }),
-    },
-    {
-      id: 'deals',
-      label: lang === 'ml' ? 'ടോപ്പ് ഡീലുകൾ' : 'Top Deals',
-      badge: 'HOT',
-      icon: Flame,
-      tint: '#F4A62A',
-      isActive: false,
-      action: () => onSelectCategory('all', { under499: false, is3d: false, targetId: 'deals-feed' }),
-    },
-    {
       id: 'kitchen',
       label: lang === 'ml' ? 'അടുക്കള' : 'Kitchen',
       badge: null,
       icon: UtensilsCrossed,
       tint: '#D5E6B5',
-      isActive: activeSlug === 'kitchen' && !onlyUnder499,
+      isActive: activeSlug === 'kitchen' && !onlyUnder499 && !only3D,
       action: () => onSelectCategory('kitchen', { under499: false, is3d: false, targetId: 'products' }),
-    },
-    {
-      id: 'tech',
-      label: lang === 'ml' ? 'ടെക് & ഡെസ്ക്' : 'Tech & Desk',
-      badge: null,
-      icon: Laptop,
-      tint: '#CFE0F5',
-      isActive: activeSlug === 'tech' && !onlyUnder499,
-      action: () => onSelectCategory('tech', { under499: false, is3d: false, targetId: 'products' }),
-    },
-    {
-      id: 'kids',
-      label: lang === 'ml' ? 'കുട്ടികൾ' : 'Kids & Toys',
-      badge: null,
-      icon: Gamepad2,
-      tint: '#F7C9D4',
-      isActive: activeSlug === 'kids' && !onlyUnder499,
-      action: () => onSelectCategory('kids', { under499: false, is3d: false, targetId: 'products' }),
     },
     {
       id: 'home',
@@ -89,17 +49,17 @@ export default function CategoryStrip({
       badge: null,
       icon: Home,
       tint: '#FCE3B0',
-      isActive: activeSlug === 'home' && !onlyUnder499,
+      isActive: activeSlug === 'home' && !onlyUnder499 && !only3D,
       action: () => onSelectCategory('home', { under499: false, is3d: false, targetId: 'products' }),
     },
     {
-      id: 'craft',
-      label: lang === 'ml' ? 'കല & കരകൗശലം' : 'Brass & Craft',
-      badge: null,
-      icon: Sparkles,
-      tint: '#D5E6B5',
-      isActive: false,
-      action: () => onSelectCategory('all', { under499: false, is3d: false, targetId: 'categories' }),
+      id: 'under499',
+      label: lang === 'ml' ? '₹499 താഴെ' : 'Under ₹499',
+      badge: 'STEAL',
+      icon: Tag,
+      tint: '#FCE3B0',
+      isActive: onlyUnder499,
+      action: () => onSelectCategory('all', { under499: true, is3d: false, targetId: 'products' }),
     },
     {
       id: '3d',
@@ -114,7 +74,7 @@ export default function CategoryStrip({
 
   return (
     <div className="sticky top-[104px] md:top-[62px] z-30 w-full bg-[#FFFFFF]/95 backdrop-blur-sm border-b-2 border-[#111827] shadow-[0_2px_0_rgba(17,24,39,0.08)] select-none">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center gap-2 sm:gap-3 overflow-x-auto scrollbar-none font-hatke-body">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center gap-2 sm:gap-3 overflow-x-auto scrollbar-none pr-6 font-hatke-body">
         {items.map((item) => {
           const IconComp = item.icon;
           const isDarkIcon = item.id === '3d';

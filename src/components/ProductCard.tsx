@@ -1,7 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { Product } from '@/lib/types';
+import { getProductSlug } from '@/lib/catalog';
+import { formatINR } from '@/lib/pricing';
 import { Star, Eye, Plus, Check, Sparkles } from 'lucide-react';
 
 interface ProductCardProps {
@@ -91,37 +94,43 @@ export default function ProductCard({ product, onSelect, onAddToCart, lang }: Pr
           </div>
 
           {/* Product Title */}
-          <h3 className="text-base font-black text-[#111827] group-hover:text-[#1F5C3A] transition-colors line-clamp-1 mb-1 font-hatke-title">
-            {lang === 'ml' && product.nameMl ? product.nameMl : product.name}
-          </h3>
+          <Link
+            href={`/product/${getProductSlug(product)}`}
+            onClick={(e) => e.stopPropagation()}
+            className="block"
+          >
+            <h3 className="text-base font-black text-[#111827] group-hover:text-[#1F5C3A] transition-colors line-clamp-1 mb-1 font-hatke-title">
+              {lang === 'ml' && product.nameMl ? product.nameMl : product.name}
+            </h3>
+          </Link>
 
           <p className="text-xs text-[#111827]/75 line-clamp-2 leading-relaxed font-medium">
             {lang === 'ml' && product.descriptionMl ? product.descriptionMl : product.description}
           </p>
         </div>
 
-        {/* Pricing & Add to Cart (Bright Yellow Button #FACC15 with Deep Black text) */}
-        <div className="mt-4 pt-3 border-t border-[#111827]/15 flex items-center justify-between">
+        {/* Pricing & Add to Cart */}
+        <div className="mt-4 pt-3 border-t border-[#111827]/15 flex items-center justify-between gap-2">
           <div>
             <div className="flex items-baseline gap-1.5">
               <span className="text-lg font-black text-[#111827] font-hatke-title">
-                ₹{product.price.toLocaleString('en-IN')}
+                {formatINR(product.price)}
               </span>
               {product.originalPrice && (
                 <span className="text-xs text-[#111827]/50 line-through font-mono">
-                  ₹{product.originalPrice.toLocaleString('en-IN')}
+                  {formatINR(product.originalPrice)}
                 </span>
               )}
             </div>
             <span className="text-[10px] text-[#1F5C3A] font-bold block">
-              delivery date at checkout
+              ETA at checkout
             </span>
           </div>
 
-          {/* Add to Cart button in Yellow / Green */}
           <button
+            type="button"
             onClick={handleAdd}
-            className={`px-3.5 py-1.5 rounded-full font-black text-xs border-2 border-[#111827] transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`min-h-[44px] px-3.5 py-2 rounded-full font-black text-xs border-2 border-[#111827] transition-all flex items-center gap-1.5 cursor-pointer ${
               added
                 ? 'bg-[#1F5C3A] text-white shadow-[1px_1px_0px_#111827]'
                 : 'bg-[#FACC15] text-[#111827] shadow-[2.5px_2.5px_0px_#111827] hover:bg-[#EAB308] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[0.5px_0.5px_0px_#111827]'

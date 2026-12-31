@@ -19,13 +19,22 @@ export default function Footer({ lang, onSelectCategory }: FooterProps) {
   const quickLinks = [
     { label: lang === 'ml' ? 'എല്ലാം കാണുക' : 'All Finds', slug: 'all' },
     { label: lang === 'ml' ? 'അടുക്കള' : 'Kitchen & Dabbas', slug: 'kitchen' },
-    { label: lang === 'ml' ? 'ടെക് & ഡെസ്ക്' : 'Tech & Desk', slug: 'tech' },
-    { label: lang === 'ml' ? 'കുട്ടികൾ & കളിപ്പാട്ടങ്ങൾ' : 'Kids & Toys', slug: 'kids' },
-    { label: lang === 'ml' ? 'ഹോം & ലിവിംഗ്' : 'Home & Living', slug: 'home' },
+    { label: lang === 'ml' ? 'ഹോം & ഡെക്കർ' : 'Home & Decor', slug: 'home' },
+    { label: lang === 'ml' ? 'ഡെസ്ക് & സ്റ്റഡി' : 'Desk & Study', slug: 'desk' },
+    { label: lang === 'ml' ? 'ഹെറിറ്റേജ് ക്രാഫ്റ്റ്' : 'Heritage Craft', slug: 'craft' },
+  ];
+
+  const policyLinks = [
+    { label: 'Track Order', href: '/track-order' },
+    { label: 'Shipping Policy', href: '/shipping-policy' },
+    { label: 'Return & Refund Policy', href: '/return-policy' },
+    { label: 'Privacy Policy', href: '/privacy-policy' },
+    { label: 'Terms & Conditions', href: '/terms' },
+    { label: 'Contact & Grievance Officer', href: '/contact' },
   ];
 
   return (
-    <footer className="w-full bg-[#1F5C3A] text-[#F6F2E9] border-t-4 border-[#111827] select-none overflow-hidden pb-16 md:pb-0">
+    <footer className="w-full bg-[#1F5C3A] text-[#F6F2E9] border-t-4 border-[#111827] select-none overflow-hidden pb-20 md:pb-0">
       {/* Edition 03 Coconut & Mango Scalloped Awning Trim */}
       <div className="w-full h-5 flex overflow-hidden border-b-2 border-[#111827]">
         {Array.from({ length: 48 }).map((_, i) => (
@@ -37,10 +46,10 @@ export default function Footer({ lang, onSelectCategory }: FooterProps) {
         ))}
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 font-hatke-body">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 font-hatke-body">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 items-start">
           {/* Brand Column: Official Wordmark & Seal */}
-          <div className="md:col-span-5 space-y-4">
+          <div className="md:col-span-4 space-y-4">
             <div className="flex items-center gap-4">
               <img
                 src="/brand/wordmark-mango.png"
@@ -61,46 +70,74 @@ export default function Footer({ lang, onSelectCategory }: FooterProps) {
             <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-bold">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#14462B] border border-[#F4A62A]/50 text-[#F6F2E9]">
                 <Truck className="w-3.5 h-3.5 text-[#F4A62A]" />
-                <span>Delivery date before payment</span>
+                <span>UPI ₹50 OFF • Free Delivery ₹999+</span>
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#14462B] border border-[#F4A62A]/50 text-[#F6F2E9]">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#F4A62A]" />
-                <span>Honest price always</span>
+                <span>7-Day Easy Returns</span>
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#14462B] border border-[#F4A62A]/50 text-[#F6F2E9]">
                 <Package className="w-3.5 h-3.5 text-[#F4A62A]" />
-                <span>Kerala-first dispatch</span>
+                <span>Kochi, Kerala Dispatch</span>
               </span>
             </div>
           </div>
 
           {/* Categories Column */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-3">
             <h4 className="text-xs font-black uppercase tracking-wider text-[#F4A62A] mb-3">
               {lang === 'ml' ? 'വിഭാഗങ്ങൾ' : 'Shop Categories'}
             </h4>
-            <div className="grid grid-cols-2 gap-2">
-              {quickLinks.map((lnk) => (
-                <button
-                  key={lnk.slug}
-                  type="button"
-                  onClick={() => onSelectCategory?.(lnk.slug)}
-                  className="text-left text-xs font-bold text-[#F6F2E9]/90 hover:text-[#F4A62A] transition-colors py-1 cursor-pointer"
+            <div className="grid grid-cols-1 gap-1.5">
+              {quickLinks.map((lnk) =>
+                onSelectCategory ? (
+                  <button
+                    key={lnk.slug}
+                    type="button"
+                    onClick={() => onSelectCategory(lnk.slug)}
+                    className="text-left text-xs font-bold text-[#F6F2E9]/90 hover:text-[#F4A62A] transition-colors py-1 cursor-pointer"
+                  >
+                    {lnk.label}
+                  </button>
+                ) : (
+                  <Link
+                    key={lnk.slug}
+                    href={`/shop?cat=${lnk.slug}`}
+                    className="text-left text-xs font-bold text-[#F6F2E9]/90 hover:text-[#F4A62A] transition-colors py-1"
+                  >
+                    {lnk.label}
+                  </Link>
+                )
+              )}
+            </div>
+          </div>
+
+          {/* Mandatory Indian Compliance & Support Links */}
+          <div className="md:col-span-3">
+            <h4 className="text-xs font-black uppercase tracking-wider text-[#F4A62A] mb-3">
+              Help &amp; Policies
+            </h4>
+            <div className="grid grid-cols-1 gap-1.5">
+              {policyLinks.map((lnk) => (
+                <Link
+                  key={lnk.href}
+                  href={lnk.href}
+                  className="text-left text-xs font-bold text-[#F6F2E9]/90 hover:text-[#F4A62A] transition-colors py-1"
                 >
                   {lnk.label}
-                </button>
+                </Link>
               ))}
             </div>
           </div>
 
           {/* Quick Actions & Top Jump */}
-          <div className="md:col-span-3 flex flex-col md:items-end justify-between gap-4">
+          <div className="md:col-span-2 flex flex-col md:items-end justify-between gap-4">
             <div className="flex flex-wrap gap-2">
               <Link
-                href="/login"
+                href="/shop"
                 className="px-4 py-2 rounded-full bg-[#F6F2E9] text-[#1A1410] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-xs font-black hover:bg-[#F4A62A] transition-colors"
               >
-                {lang === 'ml' ? 'അക്കൗണ്ട്' : 'Account & Orders'}
+                Shop All
               </Link>
               <button
                 type="button"
@@ -111,8 +148,8 @@ export default function Footer({ lang, onSelectCategory }: FooterProps) {
                 <span>{lang === 'ml' ? 'മുകളിലേക്ക്' : 'Top'}</span>
               </button>
             </div>
-            <p className="text-[11px] text-[#F6F2E9]/70 md:text-right">
-              © 2026 Hatke • Kerala first, all India next.
+            <p className="text-[11px] text-[#F6F2E9]/80 md:text-right">
+              © 2026 Hatke Bazaar Crafts • Kochi, Kerala.
             </p>
           </div>
         </div>

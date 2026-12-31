@@ -144,6 +144,23 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
       mql.addListener(handleMqlChange);
     }
 
+    // Trap 2 & 3 Fix: auto-bypass splash on ?view=store, repeat visits, saveData, or reduced motion
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const wantsStore = params.get('view') === 'store';
+      const enteredBefore = sessionStorage.getItem('hatke_entered') === '1';
+      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+      const saveData = (navigator as unknown as { connection?: { saveData?: boolean } })?.connection?.saveData;
+      if (wantsStore || enteredBefore || reducedMotion || saveData) {
+        const storeEl = document.getElementById('store-content');
+        if (storeEl) {
+          requestAnimationFrame(() => storeEl.scrollIntoView({ behavior: 'auto' }));
+        }
+      }
+    } catch {
+      // ignore
+    }
+
     return () => {
       if (mql.removeEventListener) {
         mql.removeEventListener('change', handleMqlChange);
@@ -359,9 +376,14 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
   };
 
   const handleSkipToStore = () => {
-    const categorySection = document.getElementById('categories');
-    if (categorySection) {
-      categorySection.scrollIntoView({ behavior: 'smooth' });
+    try {
+      sessionStorage.setItem('hatke_entered', '1');
+    } catch {
+      // ignore
+    }
+    const storeSection = document.getElementById('store-content') || document.getElementById('categories');
+    if (storeSection) {
+      storeSection.scrollIntoView({ behavior: 'smooth' });
     } else {
       window.scrollTo({ top: window.innerHeight * 2.8, behavior: 'smooth' });
     }
@@ -375,22 +397,24 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
     >
       {/* Sticky Fullscreen Viewport Layer */}
       <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden flex items-center justify-center bg-[#FAF9F6] select-none z-20">
+        {/* Always-Ready 0ms Skip to Store Pill in Bottom Thumb Zone */}
+        <button
+          type="button"
+          onClick={handleSkipToStore}
+          className="fixed md:absolute bottom-5 right-4 z-40 flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#F4A62A] border-2 border-[#111827] text-[#1A1410] text-xs font-black tracking-wide shadow-[2.5px_2.5px_0px_#111827] hover:bg-[#E09214] active:translate-x-[1px] active:translate-y-[1px] transition-colors cursor-pointer font-hatke-body"
+        >
+          <ShoppingBag className="w-3.5 h-3.5" />
+          <span>{lang === 'ml' ? 'ഷോപ്പിലേക്ക്' : 'Skip to Store →'}</span>
+        </button>
+
         {/* 3D Bazaar Scene + Soft Atmospheric Vignettes (fades cleanly to #FAF9F6 at scroll end) */}
         <div
           ref={sceneLayerRef}
-          className="absolute inset-0 bg-[#111827] will-change-[opacity]"
+          className="absolute inset-0 bg-[#FAF9F6] will-change-[opacity]"
         >
-          {/* Loading Skeleton */}
+          {/* Lightweight 0ms Static Poster (no blocking spinner/loader) */}
           {!isSceneReady && (
-            <div className="absolute inset-0 z-0 flex flex-col items-center justify-center bg-[#FAF9F6]">
-              <div className="relative w-16 h-16 sm:w-20 sm:h-20">
-                <div className="absolute inset-0 rounded-full border-4 border-[#1F5C3A]/30 animate-ping"></div>
-                <div className="w-full h-full rounded-full border-4 border-[#1F5C3A] border-t-transparent animate-spin"></div>
-              </div>
-              <p className="mt-4 text-xs tracking-wider uppercase font-hatke-body font-bold text-[#111827]">
-                {lang === 'ml' ? 'ഹട്കെ അങ്ങാടി ഒരുങ്ങുന്നു...' : 'Opening Hatke Bazaar...'}
-              </p>
-            </div>
+            <div className="absolute inset-0 z-0 bg-[#F6F2E9]" aria-hidden="true" />
           )}
 
           {/* Live Scroll-Driven Three.js 3D Bazaar Scene */}
@@ -398,7 +422,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
             ref={iframeRef}
             src="/bazaar-3d.html?embed=1"
             title="Hatke Bazaar Interactive 3D Walkthrough"
-            className={`relative z-0 w-full h-full border-0 pointer-events-none transition-opacity duration-500 ${
+            className={`relative z-0 w-full h-full border-0 pointer-events-none transition-opacity duration-300 ${
               isSceneReady ? 'opacity-100' : 'opacity-0'
             }`}
             onLoad={() => {

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import HeroSection, { HeroProgressInfo } from '@/components/HeroSection';
 import FolderCategoryNav from '@/components/FolderCategoryNav';
@@ -14,9 +15,11 @@ import Footer from '@/components/Footer';
 import WishlistDrawer from '@/components/WishlistDrawer';
 import { Product, CategoryFolder, CartItem, Order } from '@/lib/types';
 import { initialCategories, initialProducts } from '@/lib/seed-data';
+import { getProductSlug } from '@/lib/catalog';
 import { Sparkles, Eye, ShieldCheck, Grid, ShoppingBag, ArrowUp, Tag } from 'lucide-react';
 
 export default function HomePage() {
+  const router = useRouter();
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [categories, setCategories] = useState<CategoryFolder[]>(initialCategories);
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -223,6 +226,11 @@ export default function HomePage() {
 
         {/* 2. Store Content in Clean Theme */}
         <div id="store-content" className="relative z-10 bg-[#F6F2E9]">
+          {/* Above-the-fold Trust Strip */}
+          <div className="bg-[#1F5C3A] text-[#F6F2E9] border-b-2 border-[#1A1410] px-4 py-2 text-center text-xs sm:text-sm font-bold">
+            UPI &amp; COD Available • Free Delivery ₹999+ (₹99 under ₹999) • 7-Day Easy Returns
+          </div>
+
           {/* Flipkart-style Sticky Category Icon Strip */}
           <CategoryStrip
             activeSlug={selectedFilterCategory}
@@ -242,7 +250,7 @@ export default function HomePage() {
           <FolderCategoryNav
             categories={categories}
             products={products}
-            onSelectProduct={(p) => setSelectedProduct(p)}
+            onSelectProduct={(p) => router.push(`/product/${getProductSlug(p)}`)}
             onAddToCart={(p) => handleAddToCart(p, 1)}
             onFilterCatalog={(slug) => setSelectedFilterCategory(slug)}
             lang={lang}
@@ -251,7 +259,7 @@ export default function HomePage() {
           {/* Flipkart x DeoDap Curated Deal Rails */}
           <CommerceFeed
             products={products}
-            onSelectProduct={(p) => setSelectedProduct(p)}
+            onSelectProduct={(p) => router.push(`/product/${getProductSlug(p)}`)}
             onAddToCart={(p) => handleAddToCart(p, 1)}
             onQuickFilter={(opts) => {
               if (opts.category !== undefined) setSelectedFilterCategory(opts.category);
@@ -265,7 +273,7 @@ export default function HomePage() {
           />
 
           {/* 4. Complete Catalog & Filtering Grid */}
-          <section id="products" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
+          <section id="products" className="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-24">
             {/* Promo Banner Card in Edition 03 Mango */}
             <div className="mb-12 p-6 sm:p-8 rounded-3xl bg-[#F4A62A] border-3 border-[#1A1410] shadow-[5px_5px_0px_#1A1410] flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative">
               <div className="max-w-xl z-10">
@@ -385,12 +393,12 @@ export default function HomePage() {
 
             {/* Products Grid */}
             {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredProducts.map((product) => (
                   <ProductCard
                     key={product.id}
                     product={product}
-                    onSelect={(p) => setSelectedProduct(p)}
+                    onSelect={(p) => router.push(`/product/${getProductSlug(p)}`)}
                     onAddToCart={(p) => handleAddToCart(p, 1)}
                     lang={lang}
                   />
@@ -451,15 +459,6 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-4">
-                  <a
-                    href="/admin"
-                    className="desi-btn hatke-btn-yellow px-6 py-3 text-xs uppercase tracking-wider cursor-pointer"
-                  >
-                    <ShieldCheck className="w-4 h-4 text-[#111827]" />
-                    <span>{lang === 'ml' ? 'അഡ്മിൻ പാനലിലേക്ക് കടക്കുക' : 'Access Admin Dashboard'}</span>
-                  </a>
-                </div>
               </div>
 
               {/* Decorative Giant Hatke Watermark Wordmark */}
@@ -485,18 +484,6 @@ export default function HomePage() {
         </div>
       </main>
 
-      {/* Floating Back to Top Button */}
-      {showScrollTop && (
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40 p-3 rounded-full bg-[#FACC15] text-[#111827] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] hover:bg-[#EAB308] active:translate-x-[1px] active:translate-y-[1px] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-black animate-fadeIn"
-          title="Back to Top"
-        >
-          <ArrowUp className="w-4 h-4 stroke-[3]" />
-          <span className="hidden sm:inline font-hatke-body">{lang === 'ml' ? 'മുകളിലേക്ക്' : 'Top'}</span>
-        </button>
-      )}
-
       {/* Product Detail Modal */}
       <ProductDetailModal
         product={selectedProduct}
@@ -517,7 +504,7 @@ export default function HomePage() {
         onRemoveItem={handleRemoveItem}
         onProceedToCheckout={() => {
           setIsCartOpen(false);
-          setIsCheckoutOpen(true);
+          router.push('/checkout');
         }}
         appliedDiscount={appliedDiscount}
         onApplyPromo={handleApplyPromo}
@@ -532,7 +519,10 @@ export default function HomePage() {
         products={products}
         onAddToCart={(p) => handleAddToCart(p, 1)}
         onRemoveWishlist={handleToggleWishlist}
-        onSelectProduct={(p) => setSelectedProduct(p)}
+        onSelectProduct={(p) => {
+          setIsWishlistOpen(false);
+          router.push(`/product/${getProductSlug(p)}`);
+        }}
         lang={lang}
       />
 
