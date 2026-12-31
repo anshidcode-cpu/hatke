@@ -26,9 +26,36 @@ export default function ProductCard({ product, onSelect, onAddToCart, lang }: Pr
       onClick={() => onSelect(product)}
       className="group relative rounded-2xl bg-[#FFFFFF] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] hover:shadow-[5px_5px_0px_#111827] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200 flex flex-col overflow-hidden cursor-pointer"
     >
-      {/* Top Media Area: Real CSS Black-Bordered Hard Drop-Shadow Image Card */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F6F2E9] border-b-2 border-[#111827] p-3 flex items-center justify-center">
-        <div className="w-full h-full rounded-xl border-2 border-[#111827] shadow-[3px_3px_0px_#111827] overflow-hidden bg-[#FFFFFF]">
+      {/* Top Header Pills + Framed Media Area */}
+      <div className="bg-[#FAF8F0] border-b-2 border-[#111827] p-3 flex flex-col gap-2.5">
+        {/* Top Pill Row: 360 VIEW & Discount */}
+        <div className="flex items-center justify-between gap-2 min-h-[22px]">
+          {product.is3dAvailable ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelect(product);
+              }}
+              className="px-2.5 py-0.5 rounded-full bg-[#1F5C3A] text-white border-2 border-[#111827] text-[10px] font-black tracking-wider flex items-center gap-1 shadow-[1.5px_1.5px_0px_#111827] cursor-pointer hover:bg-[#14462B] active:translate-y-[1px]"
+              title="Inspect in 360° View"
+            >
+              <Eye className="w-3 h-3 text-[#FACC15]" />
+              <span>360° VIEW</span>
+            </button>
+          ) : (
+            <span />
+          )}
+
+          {product.discountPercent ? (
+            <div className="px-2.5 py-0.5 rounded-full bg-[#FACC15] border-2 border-[#111827] font-black text-[#111827] text-[10px] shadow-[2px_2px_0px_#111827] hatke-badge-tilt font-hatke-body">
+              -{product.discountPercent}% OFF
+            </div>
+          ) : null}
+        </div>
+
+        {/* Framed Product Photo with Hard Drop Shadow */}
+        <div className="relative aspect-[4/3] w-full rounded-xl border-2 border-[#111827] shadow-[3px_3px_0px_#111827] overflow-hidden bg-[#FFFFFF]">
           <img
             src={product.image}
             alt={product.name}
@@ -37,36 +64,15 @@ export default function ProductCard({ product, onSelect, onAddToCart, lang }: Pr
           />
         </div>
 
-        {/* 3D badge (Leaf Green #1F5C3A with White text) */}
-        {product.is3dAvailable && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onSelect(product);
-            }}
-            className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#1F5C3A] text-white border-2 border-[#111827] text-[10px] font-black tracking-wider flex items-center gap-1 shadow-[1.5px_1.5px_0px_#111827] cursor-pointer hover:bg-[#14462B] active:translate-y-[1px]"
-            title="Inspect in 360° View"
-          >
-            <Eye className="w-3 h-3 text-[#FACC15]" />
-            <span>360° VIEW</span>
-          </button>
-        )}
-
-        {/* Traditional / Desi Find Tag (Yellow #FACC15 with Black text) */}
+        {/* Everyday Finds / Traditional Tag Pill */}
         {product.traditionalArtTag && (
-          <div className="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#111827] border-2 border-[#111827] text-[10px] font-black shadow-[1.5px_1.5px_0px_#111827] flex items-center gap-1 font-hatke-body">
-            <Sparkles className="w-2.5 h-2.5 text-[#1F5C3A]" />
-            <span>{product.traditionalArtTag}</span>
+          <div className="flex items-center">
+            <div className="px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#111827] border-2 border-[#111827] text-[10px] font-black shadow-[1.5px_1.5px_0px_#111827] inline-flex items-center gap-1 font-hatke-body">
+              <Sparkles className="w-2.5 h-2.5 text-[#1F5C3A]" />
+              <span>{product.traditionalArtTag}</span>
+            </div>
           </div>
         )}
-
-        {/* Discount Badge in Yellow (#FACC15) with Black border */}
-        {product.discountPercent ? (
-          <div className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#FACC15] border-2 border-[#111827] font-black text-[#111827] text-[10px] shadow-[2px_2px_0px_#111827] hatke-badge-tilt font-hatke-body">
-            -{product.discountPercent}% OFF
-          </div>
-        ) : null}
       </div>
 
       {/* Details Container */}
