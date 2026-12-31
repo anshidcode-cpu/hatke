@@ -126,14 +126,14 @@ export default function FolderCategoryNav({
   return (
     <section
       id="categories"
-      className="relative py-10 sm:py-16 bg-[#FAF8F0] text-[#111827] border-b-2 border-[#111827] scroll-mt-24 select-none"
+      className="relative pt-4 pb-10 sm:pt-5 sm:pb-16 bg-[#FAF8F0] text-[#111827] border-b-2 border-[#111827] scroll-mt-24 select-none"
     >
-      {/* Moving Athangudi Indian Heritage Pattern Ribbon across top */}
-      <div className="absolute top-0 left-0 right-0 z-10">
-        <AthangudiTileBanner height={24} />
+      {/* Moving Athangudi Indian Heritage Pattern Ribbon centered with symmetric borders */}
+      <div className="w-full mb-4 sm:mb-5">
+        <AthangudiTileBanner height={28} />
       </div>
 
-      <div className="max-w-4xl mx-auto px-3 sm:px-6 pt-5 font-hatke-body">
+      <div className="max-w-4xl mx-auto px-3 sm:px-6 font-hatke-body">
         {/* Amazon/Flipkart-style Curved Auto-Sliding Poster Carousel */}
         <div
           className="relative mb-7 sm:mb-9 rounded-2xl sm:rounded-3xl border-2 border-[#111827] shadow-[4px_4px_0px_#111827] overflow-hidden bg-[#FFFFFF]"
@@ -358,15 +358,15 @@ export default function FolderCategoryNav({
                     onClick={() => onSelectProduct(prod)}
                     className="group rounded-xl border border-[#111827] bg-[#FFFFFF] p-1.5 sm:p-2.5 cursor-pointer hover:shadow-[3px_3px_0px_#111827] hover:-translate-y-0.5 transition-all flex flex-col"
                   >
-                    {/* Product Image Box */}
+                    {/* Product Image Box with Real CSS Hard Drop Shadow */}
                     <div
-                      className="relative w-full aspect-[4/3] rounded-lg border border-[#111827]/20 overflow-hidden mb-1.5 flex items-center justify-center"
+                      className="relative w-full aspect-[4/3] rounded-xl border-2 border-[#111827] shadow-[2.5px_2.5px_0px_#111827] overflow-hidden mb-2 flex items-center justify-center"
                       style={{ backgroundColor: bgTint }}
                     >
                       <img
                         src={prod.image}
                         alt={prod.name}
-                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                       />
                     </div>
 

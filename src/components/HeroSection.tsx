@@ -36,6 +36,9 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
   // Direct DOM refs for 60/120fps butter-smooth compositor updates without React re-renders
   const sceneLayerRef = useRef<HTMLDivElement>(null);
   const introOverlayRef = useRef<HTMLDivElement>(null);
+  const introLogoRef = useRef<HTMLDivElement>(null);
+  const introTopBadgeRef = useRef<HTMLDivElement>(null);
+  const introCueRef = useRef<HTMLButtonElement>(null);
   const hudWrapperRef = useRef<HTMLDivElement>(null);
   const hudLocationTextRef = useRef<HTMLSpanElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -46,6 +49,15 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
   const [isSceneReady, setIsSceneReady] = useState(false);
   const [mood, setMood] = useState<MoodKey>('golden');
   const [isMobileMode, setIsMobileMode] = useState(false);
+
+  // Sync mood icon to user's real local time on client mount
+  useEffect(() => {
+    const h = new Date().getHours() + new Date().getMinutes() / 60;
+    const realMood: MoodKey =
+      h >= 7.0 && h < 16.5 ? 'studio' : (h >= 5.5 && h < 7.0) || (h >= 16.5 && h < 19.0) ? 'golden' : 'night';
+    const t = setTimeout(() => setMood(realMood), 0);
+    return () => clearTimeout(t);
+  }, []);
 
   // Performance references for frame-rate-independent scroll-driven 3D camera engine
   const targetProgressRef = useRef(0);
@@ -213,8 +225,13 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
       const quoteT = p > 0.77 ? Math.min(1, (p - 0.77) / 0.14) : 0;
       const quoteEase = quoteT * quoteT * (3 - 2 * quoteT);
       const sceneHidden = p >= 0.94;
-      const introFade = Math.max(0, 1 - p / 0.14);
-      const hudVisible = p > 0.05 && p < 0.78;
+
+      // Scroll 0 -> 0.22: Hatke wordmark zooms & glides smoothly left so the center opens right into the 3D bazaar
+      const introT = Math.min(1, p / 0.22);
+      const introEase = introT * introT * (3 - 2 * introT);
+      const introOpacity = Math.max(0, 1 - Math.pow(introT, 1.3));
+      const badgeOpacity = Math.max(0, 1 - p / 0.12);
+      const hudVisible = p > 0.16 && p < 0.78;
 
       if (sceneLayerRef.current) {
         sceneLayerRef.current.style.opacity = sceneHidden ? '0' : String(1 - exitFade);
@@ -235,9 +252,26 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
       }
 
       if (introOverlayRef.current) {
-        introOverlayRef.current.style.opacity = String(introFade);
-        introOverlayRef.current.style.visibility = introFade > 0.01 ? 'visible' : 'hidden';
-        introOverlayRef.current.style.pointerEvents = introFade > 0.25 ? 'auto' : 'none';
+        introOverlayRef.current.style.opacity = String(introOpacity);
+        introOverlayRef.current.style.visibility = introOpacity > 0.01 ? 'visible' : 'hidden';
+        introOverlayRef.current.style.pointerEvents = introOpacity > 0.2 ? 'auto' : 'none';
+      }
+
+      if (introLogoRef.current) {
+        const moveX = -introEase * 44; // glides left out of center
+        const moveY = -introEase * 4;
+        const zoom = 1 + introEase * 0.72; // smooth zoom-in as user enters
+        introLogoRef.current.style.transform = `translate3d(${moveX.toFixed(2)}vw, ${moveY.toFixed(2)}vh, 0) scale(${zoom.toFixed(4)})`;
+      }
+
+      if (introTopBadgeRef.current) {
+        introTopBadgeRef.current.style.opacity = String(badgeOpacity);
+        introTopBadgeRef.current.style.transform = `translate3d(0, ${(-18 * (1 - badgeOpacity)).toFixed(2)}px, 0)`;
+      }
+
+      if (introCueRef.current) {
+        introCueRef.current.style.opacity = String(badgeOpacity);
+        introCueRef.current.style.transform = `translate3d(0, ${(18 * (1 - badgeOpacity)).toFixed(2)}px, 0)`;
       }
 
       if (hudWrapperRef.current) {
@@ -394,55 +428,61 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
             }}
           />
 
-          {/* Soft Vignettes */}
-          <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black/75 via-black/25 to-transparent pointer-events-none z-10" />
-          <div className="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-t from-[#FAF9F6] via-[#FAF9F6]/80 to-transparent pointer-events-none z-10" />
+          {/* Subtle Top Scrim Only (100% edge-to-edge fullscreen 3D canvas) */}
+          <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-black/50 via-black/15 to-transparent pointer-events-none z-10" />
         </div>
 
-        {/* Intro Overlay: Hatke Brand Card */}
+        {/* Fullscreen Intro Overlay: Borderless Official Hatke Lockup over 3D Bazaar */}
         <div
           ref={introOverlayRef}
-          className="absolute inset-0 z-10 flex flex-col items-center justify-between p-6 sm:p-10 pointer-events-none will-change-[opacity]"
+          className="absolute inset-0 z-10 flex flex-col items-center justify-between px-4 sm:px-10 py-6 sm:py-9 pointer-events-none will-change-[opacity]"
         >
-          {/* Top Badge: Green & Yellow */}
-          <div className="mt-4 flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFFFF] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] text-[#111827]">
+          {/* Top Badge */}
+          <div
+            ref={introTopBadgeRef}
+            className="mt-1 sm:mt-2 flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F6F2E9]/95 border-2 border-[#111827] shadow-[3px_3px_0px_#111827] text-[#111827] will-change-[transform,opacity]"
+          >
             <span className="w-2.5 h-2.5 rounded-full bg-[#1F5C3A] animate-ping" />
             <span className="text-[11px] sm:text-xs font-black tracking-wider uppercase font-hatke-body">
               {lang === 'ml' ? 'കേരളത്തിൽ ആരംഭിക്കുന്നു 🌴 • അല്പം വ്യത്യസ്തം' : 'LAUNCHING FIRST IN KERALA 🌴 • DESI AT HEART'}
             </span>
           </div>
 
-          {/* Center Title Card (Official PDF Wordmark Lockup p.13) */}
-          <div className="text-center max-w-xl mx-auto px-5 bg-[#F6F2E9]/95 p-6 sm:p-8 rounded-3xl border-3 border-[#111827] shadow-[6px_6px_0px_#111827]">
-            <div className="inline-flex items-center gap-2 mb-3">
+          {/* Center Fullscreen Hatke Wordmark (Zooms & glides left as user scrolls into center of 3D Bazaar) */}
+          <div
+            ref={introLogoRef}
+            className="text-center max-w-2xl mx-auto px-4 py-3 will-change-transform"
+          >
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F6F2E9]/90 border border-[#111827]/30 backdrop-blur-xs mb-3 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-[#F4A62A]" />
               <span className="text-[11px] font-black uppercase tracking-widest text-[#1F5C3A] font-hatke-body">
                 Har cheez, thoda hatke.
               </span>
               <span className="w-2 h-2 rounded-full bg-[#F4A62A]" />
             </div>
-            <img
-              src="/brand/wordmark-leaf.png"
-              alt="Hatke"
-              className="h-14 sm:h-20 w-auto mx-auto object-contain"
-            />
-            <div className="w-16 h-1.5 bg-[#F4A62A] mx-auto my-3.5 rounded-full" />
-            <p className="text-base sm:text-lg font-bold text-[#1F5C3A] font-hatke-body tracking-tight">
+
+            <div className="relative flex justify-center">
+              <img
+                src="/brand/wordmark-leaf.png"
+                alt="Hatke"
+                className="h-20 sm:h-28 md:h-32 w-auto mx-auto object-contain drop-shadow-[0_6px_18px_rgba(246,242,233,0.92)]"
+              />
+            </div>
+
+            <div className="w-20 h-1.5 bg-[#F4A62A] border border-[#111827] mx-auto my-3.5 rounded-full shadow-xs" />
+
+            <p className="inline-block px-4 py-1.5 rounded-full bg-[#F6F2E9]/90 backdrop-blur-xs border border-[#111827]/20 text-sm sm:text-lg font-black text-[#1F5C3A] font-hatke-body tracking-tight shadow-sm">
               {lang === 'ml'
                 ? 'ദിവസേനയുള്ള കണ്ടെത്തലുകൾ, കുറച്ച് വ്യത്യസ്തമായി.'
                 : 'Everyday finds, a little different.'}
-            </p>
-            <p className="mt-2 text-xs sm:text-sm text-[#1A1410]/80 font-medium font-hatke-body">
-              {lang === 'ml'
-                ? 'സാധനങ്ങൾ വിൽക്കാൻ മാത്രമല്ല, ദൈനംദിന ജീവിതം അല്പം കൂടുതൽ ആസ്വാദ്യകരമാക്കാൻ.'
-                : 'A store not just to sell things, but to make the everyday a little more fun.'}
             </p>
           </div>
 
           {/* Bottom Animated Scroll Cue Button in Mango */}
           <button
+            ref={introCueRef}
             onClick={handleSkipToStore}
-            className="mb-6 flex flex-col items-center gap-2 pointer-events-auto cursor-pointer group"
+            className="mb-3 sm:mb-5 flex flex-col items-center gap-2 pointer-events-auto cursor-pointer group will-change-[transform,opacity]"
             title="Click to enter Hatke Bazaar"
           >
             <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#1A1410] px-4 py-1.5 rounded-full bg-[#F4A62A] border-2 border-[#111827] shadow-[2.5px_2.5px_0px_#111827] group-hover:bg-[#E09214] transition-colors font-hatke-body">

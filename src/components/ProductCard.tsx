@@ -26,14 +26,16 @@ export default function ProductCard({ product, onSelect, onAddToCart, lang }: Pr
       onClick={() => onSelect(product)}
       className="group relative rounded-2xl bg-[#FFFFFF] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] hover:shadow-[5px_5px_0px_#111827] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200 flex flex-col overflow-hidden cursor-pointer"
     >
-      {/* Top Media Area: Clean White tile with subtle soft shadow */}
-      <div className="relative aspect-square w-full overflow-hidden bg-[#FAF9F6] border-b-2 border-[#111827] p-4 flex items-center justify-center">
-        <img
-          src={product.image}
-          alt={product.name}
-          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-sm"
-          loading="lazy"
-        />
+      {/* Top Media Area: Real CSS Black-Bordered Hard Drop-Shadow Image Card */}
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F6F2E9] border-b-2 border-[#111827] p-3 flex items-center justify-center">
+        <div className="w-full h-full rounded-xl border-2 border-[#111827] shadow-[3px_3px_0px_#111827] overflow-hidden bg-[#FFFFFF]">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            loading="lazy"
+          />
+        </div>
 
         {/* 3D badge (Leaf Green #1F5C3A with White text) */}
         {product.is3dAvailable && (

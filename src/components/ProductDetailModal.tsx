@@ -120,11 +120,11 @@ export default function ProductDetailModal({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {/* Left: Product Media Gallery */}
             <div className="flex flex-col gap-4">
-              <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-[#F6F2E9] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] p-4 flex items-center justify-center">
+              <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#FFFFFF] border-2 border-[#111827] shadow-[4px_4px_0px_#111827] flex items-center justify-center">
                 <img
                   src={product.image}
                   alt={product.name}
-                  className="w-full h-full object-contain drop-shadow-sm"
+                  className="w-full h-full object-cover"
                 />
 
                 <Link
