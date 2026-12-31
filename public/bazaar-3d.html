@@ -1584,11 +1584,16 @@ if (IS_EMBED_MODE) {
   document.body.classList.add('embed-mode');
 }
 const vp0 = getVPSize();
+const devMem = Number(navigator.deviceMemory) || 4;
+const isLowRamDevice = devMem <= 3 || Math.min(vp0.w, vp0.h) < 768;
+const targetDPR = isLowRamDevice
+  ? Math.min(window.devicePixelRatio || 1, 1.0)
+  : Math.min(window.devicePixelRatio || 1, 1.5);
 const camera = new THREE.PerspectiveCamera(52, vp0.w / vp0.h, 0.22, 390);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 if (!renderer || !renderer.getContext()) throw new Error('WebGL context could not be initialized.');
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+renderer.setPixelRatio(targetDPR);
 renderer.setSize(vp0.w, vp0.h);
 renderer.domElement.style.display = 'block';
 renderer.shadowMap.enabled = true;
@@ -11854,7 +11859,7 @@ scene.add(hemi);
 const sunKey = new THREE.DirectionalLight(0xffbe73, 2.85);
 sunKey.position.set(14, 13, -22);
 sunKey.castShadow = true;
-const shadowSz = Math.min(window.innerWidth < 768 ? 1024 : 2048, renderer.capabilities.maxTextureSize || 1024);
+const shadowSz = Math.min(isLowRamDevice ? 1024 : 2048, renderer.capabilities.maxTextureSize || 1024);
 sunKey.shadow.mapSize.set(shadowSz, shadowSz);
 sunKey.shadow.radius = 4;
 sunKey.shadow.camera.left = -32;
@@ -12068,22 +12073,25 @@ const SunRaysShader = {
       vec3 col = base.rgb;
 
       if (uRayStrength > 0.001) {
-        // Silky-smooth 48-step volumetric light scattering (zero grain, zero flicker)
-        vec2 delta = (vUv - uSunUV) * (0.82 / 48.0);
+        // Adaptive silky volumetric light scattering (16 steps on low-RAM mobile, 32 on desktop; equivalent integral)
+        float stepCount = ${isLowRamDevice ? '16.0' : '32.0'};
+        vec2 delta = (vUv - uSunUV) * (0.82 / stepCount);
         vec2 tc = vUv;
         float illumDecay = 1.0;
         float accum = 0.0;
         vec3 rayNorm = normalize(max(uRayColor, vec3(0.05)));
+        float stepWeight = ${isLowRamDevice ? '0.285' : '0.1425'};
+        float decayFactor = ${isLowRamDevice ? '0.890' : '0.9435'};
 
-        for (int i = 0; i < 48; i++) {
+        for (int i = 0; i < ${isLowRamDevice ? 16 : 32}; i++) {
           tc -= delta;
           if (tc.x >= 0.0 && tc.x <= 1.0 && tc.y >= 0.0 && tc.y <= 1.0) {
             vec3 s = texture2D(tDiffuse, tc).rgb;
             float luma = dot(s, vec3(0.2126, 0.7152, 0.0722));
             float skyMatch = smoothstep(0.46, 1.12, luma) * smoothstep(0.24, 1.02, dot(s, rayNorm));
-            accum += skyMatch * illumDecay * 0.095;
+            accum += skyMatch * illumDecay * stepWeight;
           }
-          illumDecay *= 0.962;
+          illumDecay *= decayFactor;
         }
 
         float radialDist = length((vUv - uSunUV) * vec2(uAspect, 1.0));
@@ -12108,10 +12116,10 @@ const vpInit = getVPSize();
 const isEmbedMobile = IS_EMBED_MODE && Math.min(vpInit.w, vpInit.h) < 768;
 const composerRT = new THREE.WebGLRenderTarget(vpInit.w, vpInit.h, {
   type: THREE.HalfFloatType,
-  samples: isEmbedMobile ? 0 : Math.min(4, renderer.capabilities.maxSamples || 0)
+  samples: (isEmbedMobile || isLowRamDevice) ? 0 : Math.min(4, renderer.capabilities.maxSamples || 0)
 });
 const composer = new EffectComposer(renderer, composerRT);
-composer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+composer.setPixelRatio(targetDPR);
 composer.setSize(vpInit.w, vpInit.h);
 
 const renderPass = new RenderPass(scene, camera);
@@ -13051,18 +13059,11 @@ window.__BAZAAR_QA__ = {
   })
 };
 
-let _lastEmbedDoorShadow = -1;
 function setEmbedScrollImmediate(t) {
   const clamped = Math.max(0, Math.min(1, Number(t) || 0));
   scrollMode = true;
   tourOn = false;
   scrollCur = scrollDst = clamped;
-  applyScrollToCamera(clamped);
-  const doorVal = doorOpenDst > 0.02 ? Math.round(doorOpenDst * 8) : 0;
-  if (doorVal !== _lastEmbedDoorShadow) {
-    _lastEmbedDoorShadow = doorVal;
-    renderer.shadowMap.needsUpdate = true;
-  }
 }
 
 window.__BAZAAR_EMBED__ = {
@@ -13101,6 +13102,135 @@ setMood = function(mood) {
   manualTimeOverride = true;
   return origSetMood(mood);
 };
+function mergeStaticGeometries(entries) {
+  let totalVerts = 0;
+  let hasUv = false;
+  let hasColor = false;
+  const prepared = [];
+
+  for (let i = 0; i < entries.length; i++) {
+    const { mesh } = entries[i];
+    if (!mesh.geometry || !mesh.geometry.attributes || !mesh.geometry.attributes.position) continue;
+    const g = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
+    g.applyMatrix4(mesh.matrixWorld);
+    if (!g.attributes.normal) g.computeVertexNormals();
+    if (g.attributes.uv) hasUv = true;
+    if (g.attributes.color) hasColor = true;
+    const count = g.attributes.position.count;
+    if (count > 0) {
+      totalVerts += count;
+      prepared.push(g);
+    } else {
+      g.dispose();
+    }
+  }
+  if (prepared.length < 2 || totalVerts === 0) {
+    prepared.forEach(g => g.dispose());
+    return null;
+  }
+
+  const posOut = new Float32Array(totalVerts * 3);
+  const normOut = new Float32Array(totalVerts * 3);
+  const uvOut = hasUv ? new Float32Array(totalVerts * 2) : null;
+  const colOut = hasColor ? new Float32Array(totalVerts * 3) : null;
+
+  let offset = 0;
+  for (let i = 0; i < prepared.length; i++) {
+    const g = prepared[i];
+    const count = g.attributes.position.count;
+    const pArr = g.attributes.position.array;
+    const nArr = g.attributes.normal.array;
+    posOut.set(pArr.subarray(0, count * 3), offset * 3);
+    normOut.set(nArr.subarray(0, count * 3), offset * 3);
+
+    if (uvOut) {
+      if (g.attributes.uv) {
+        uvOut.set(g.attributes.uv.array.subarray(0, count * 2), offset * 2);
+      }
+    }
+    if (colOut) {
+      if (g.attributes.color) {
+        const cAttr = g.attributes.color;
+        const itemSize = cAttr.itemSize || 3;
+        for (let v = 0; v < count; v++) {
+          colOut[(offset + v) * 3] = cAttr.array[v * itemSize];
+          colOut[(offset + v) * 3 + 1] = cAttr.array[v * itemSize + 1];
+          colOut[(offset + v) * 3 + 2] = cAttr.array[v * itemSize + 2];
+        }
+      } else {
+        colOut.fill(1, offset * 3, (offset + count) * 3);
+      }
+    }
+    offset += count;
+    g.dispose();
+  }
+
+  const merged = new THREE.BufferGeometry();
+  merged.setAttribute('position', new THREE.BufferAttribute(posOut, 3));
+  merged.setAttribute('normal', new THREE.BufferAttribute(normOut, 3));
+  if (uvOut) merged.setAttribute('uv', new THREE.BufferAttribute(uvOut, 2));
+  if (colOut) merged.setAttribute('color', new THREE.BufferAttribute(colOut, 3));
+  merged.computeBoundingSphere();
+  return merged;
+}
+
+function batchStaticWorldMeshes() {
+  if (typeof scene === 'undefined' || !scene) return;
+  scene.updateMatrixWorld(true);
+  const dynamicSet = new Set();
+  const markDynamic = (obj) => {
+    if (!obj) return;
+    obj.traverse(c => dynamicSet.add(c));
+  };
+  if (typeof skyDome !== 'undefined') markDynamic(skyDome);
+  if (typeof birdGroup !== 'undefined') markDynamic(birdGroup);
+  if (typeof doorPivots !== 'undefined' && doorPivots) {
+    markDynamic(doorPivots.left);
+    markDynamic(doorPivots.right);
+  }
+  if (typeof animatedHalos !== 'undefined') {
+    animatedHalos.forEach(h => dynamicSet.add(h));
+  }
+
+  const buckets = new Map();
+  scene.traverse((obj) => {
+    if (!obj.isMesh || obj.isInstancedMesh || !obj.visible) return;
+    if (dynamicSet.has(obj) || obj.userData?.dynamic) return;
+    if (Array.isArray(obj.material) || !obj.material) return;
+    if (obj.morphTargetInfluences || obj.isSkinnedMesh) return;
+    // Skip negative-scale mirrored meshes to preserve exact winding order
+    if (obj.matrixWorld.determinant() < 0) return;
+
+    const key = `${obj.material.uuid}|${obj.castShadow ? 1 : 0}|${obj.receiveShadow ? 1 : 0}`;
+    let list = buckets.get(key);
+    if (!list) {
+      list = [];
+      buckets.set(key, list);
+    }
+    list.push({ mesh: obj });
+  });
+
+  const batchGroup = new THREE.Group();
+  batchGroup.name = 'BatchedStaticScene';
+  for (const [, entries] of buckets) {
+    if (entries.length < 2) continue;
+    const sample = entries[0].mesh;
+    const mergedGeo = mergeStaticGeometries(entries);
+    if (!mergedGeo) continue;
+    const mergedMesh = new THREE.Mesh(mergedGeo, sample.material);
+    mergedMesh.castShadow = sample.castShadow;
+    mergedMesh.receiveShadow = sample.receiveShadow;
+    batchGroup.add(mergedMesh);
+    for (let i = 0; i < entries.length; i++) {
+      entries[i].mesh.visible = false;
+    }
+  }
+  if (batchGroup.children.length > 0) {
+    scene.add(batchGroup);
+  }
+}
+
+batchStaticWorldMeshes();
 setSunTime(getLocalSunHours());
 setInterval(() => {
   if (!manualTimeOverride && !document.hidden) {
@@ -13190,7 +13320,10 @@ function animate(now) {
     const openAngle = doorOpenCur * (Math.PI * 0.46);
     doorPivots.left.rotation.y  =  openAngle;
     doorPivots.right.rotation.y = -openAngle;
-    renderer.shadowMap.needsUpdate = true;
+    if (typeof window._lastDoorShadowCur !== 'number' || Math.abs(doorOpenCur - window._lastDoorShadowCur) > 0.14 || doorDelta <= 0.005) {
+      window._lastDoorShadowCur = doorOpenCur;
+      renderer.shadowMap.needsUpdate = true;
+    }
   }
 
   renderScene();
