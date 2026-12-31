@@ -1,377 +1,425 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Product, Order, OrderStatus } from '@/lib/types';
-import { initialProducts, initialOrders } from '@/lib/seed-data';
+import { getSupabasePublic } from '@/lib/supabase';
+import { formatINR } from '@/lib/pricing';
+import {
+  ShieldCheck,
+  RefreshCw,
+  MessageCircle,
+  LogOut,
+  ArrowLeft,
+  Save,
+  Lock,
+} from 'lucide-react';
 
-import AdminSidebar, { AdminNavTab } from '@/components/admin/AdminSidebar';
-import AdminHeader from '@/components/admin/AdminHeader';
-import AdminDashboardTab from '@/components/admin/AdminDashboardTab';
-import AdminProductsTab from '@/components/admin/AdminProductsTab';
-import AdminOrdersTab from '@/components/admin/AdminOrdersTab';
-import AdminMarketingTab from '@/components/admin/AdminMarketingTab';
-import AdminFestivalTab from '@/components/admin/AdminFestivalTab';
-import AdminReviewsTab from '@/components/admin/AdminReviewsTab';
-import AdminFinanceTab from '@/components/admin/AdminFinanceTab';
+interface AdminOrderItem {
+  id: string;
+  product_name: string;
+  variant_label?: string;
+  quantity: number;
+  unit_price_inr: number;
+}
 
-export default function AdminPage() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [pin, setPin] = useState('');
-  const [authError, setAuthError] = useState('');
+interface AdminOrder {
+  id: string;
+  order_number: string;
+  customer_name: string;
+  customer_phone: string;
+  pincode: string;
+  city: string;
+  state: string;
+  payment_method: 'UPI' | 'COD';
+  payment_status: string;
+  status: string;
+  total_inr: number;
+  tracking_number: string | null;
+  tracking_url: string | null;
+  created_at: string;
+  order_items?: AdminOrderItem[];
+}
 
-  // Active navigation tab
-  const [activeTab, setActiveTab] = useState<AdminNavTab>('dashboard');
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+const FILTER_TABS = [
+  { id: 'all', label: 'All Orders' },
+  { id: 'pending_confirmation', label: 'Pending COD Confirm' },
+  { id: 'prepaid', label: 'Prepaid UPI' },
+  { id: 'shipped', label: 'Shipped' },
+  { id: 'delivered', label: 'Delivered' },
+  { id: 'rto', label: 'RTO' },
+];
 
-  // Live data
-  const [products, setProducts] = useState<Product[]>(initialProducts);
-  const [orders, setOrders] = useState<Order[]>(initialOrders);
-  const [isLoading, setIsLoading] = useState(false);
-  const [globalSearch, setGlobalSearch] = useState('');
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+export default function AdminDashboardPage() {
+  const [token, setToken] = useState<string | null>(null);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
 
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 3500);
-  };
+  const [filter, setFilter] = useState('all');
+  const [orders, setOrders] = useState<AdminOrder[]>([]);
+  const [loadingOrders, setLoadingOrders] = useState(false);
+  const [reconcileMsg, setReconcileMsg] = useState<string | null>(null);
 
-  // Fetch store data
-  const refreshData = async () => {
-    setIsLoading(true);
-    try {
-      const [prodRes, ordRes] = await Promise.all([
-        fetch('/api/products').catch(() => null),
-        fetch('/api/orders').catch(() => null),
-      ]);
+  const [draftEdits, setDraftEdits] = useState<
+    Record<string, { status: string; trackingNumber: string; trackingUrl: string }>
+  >({});
 
-      if (prodRes?.ok) {
-        const d = await prodRes.json();
-        if (d.products && Array.isArray(d.products) && d.products.length > 0) {
-          setProducts(d.products);
+  const fetchOrders = useCallback(
+    async (accessToken: string, activeFilter: string) => {
+      setLoadingOrders(true);
+      try {
+        const res = await fetch(`/api/admin/orders?filter=${encodeURIComponent(activeFilter)}`, {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        });
+        const data = await res.json();
+        if (res.ok) {
+          setOrders(data.orders || []);
+        } else {
+          setAuthError(data.error || 'Unauthorized');
         }
+      } catch {
+        setAuthError('Failed to fetch orders.');
+      } finally {
+        setLoadingOrders(false);
       }
-      if (ordRes?.ok) {
-        const d = await ordRes.json();
-        if (d.orders && Array.isArray(d.orders) && d.orders.length > 0) {
-          setOrders(d.orders);
-        }
-      }
-      showToast('Storefront telemetry synced with Kerala hubs.');
-    } catch {
-      // Fallback already in place with initial seeds
-    } finally {
-      setIsLoading(false);
-    }
-  };
+    },
+    []
+  );
 
   useEffect(() => {
-    refreshData();
-  }, []);
-
-  // Keyboard shortcut ⌘K or Ctrl+K for focus
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        const searchInput = document.querySelector('input[type="text"]') as HTMLInputElement;
-        if (searchInput) searchInput.focus();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
-  // Authentication PIN handler
-  const handleLogin = (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    if (pin === '1234' || pin === 'admin' || pin === 'admin123' || pin === '') {
-      setIsAuthenticated(true);
-      setAuthError('');
-      showToast('Welcome! Hatke Admin Dashboard ready.');
-    } else {
-      setAuthError('Invalid PIN code. Enter "1234" or click Quick Enter.');
+    const supabase = getSupabasePublic();
+    if (!supabase) {
+      setAuthLoading(false);
+      return;
     }
+
+    supabase.auth.getSession().then(({ data }) => {
+      const accessToken = data.session?.access_token || null;
+      setToken(accessToken);
+      setAuthLoading(false);
+      if (accessToken) {
+        fetchOrders(accessToken, filter);
+      }
+    });
+  }, [fetchOrders, filter]);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError(null);
+    const supabase = getSupabasePublic();
+    if (!supabase) {
+      setAuthError('Supabase env vars are not configured on this deployment.');
+      return;
+    }
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error || !data.session?.access_token) {
+      setAuthError(error?.message || 'Invalid credentials.');
+      return;
+    }
+    setToken(data.session.access_token);
+    fetchOrders(data.session.access_token, filter);
   };
 
-  // Quick stock adjustment (+/- delta)
-  const handleStockDelta = async (id: string, delta: number) => {
-    setProducts((prev) =>
-      prev.map((p) =>
-        p.id === id ? { ...p, stock: Math.max(0, (p.stock || 0) + delta) } : p
-      )
-    );
+  const handleLogout = async () => {
+    const supabase = getSupabasePublic();
+    if (supabase) await supabase.auth.signOut();
+    setToken(null);
+    setOrders([]);
+  };
+
+  const handleReconcile = async () => {
+    if (!token) return;
+    setReconcileMsg('Checking Razorpay for captured payments...');
     try {
-      await fetch('/api/products/stock', {
+      const res = await fetch('/api/admin/reconcile', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id, delta }),
+        headers: { Authorization: `Bearer ${token}` },
       });
-      showToast(`Stock updated (${delta > 0 ? `+${delta}` : delta})`);
-    } catch {
-      // Fallback retains optimistic update
-    }
-  };
-
-  // Save product (Add or Edit)
-  const handleSaveProduct = async (productData: Partial<Product>) => {
-    if (productData.id) {
-      // Edit existing
-      setProducts((prev) =>
-        prev.map((p) => (p.id === productData.id ? ({ ...p, ...productData } as Product) : p))
+      const data = await res.json();
+      setReconcileMsg(
+        res.ok
+          ? `Reconciled ${data.reconciled || 0} pending order(s).`
+          : data.error || 'Reconcile failed.'
       );
-      try {
-        await fetch(`/api/products/${productData.id}`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(productData),
-        });
-      } catch {
-        // optimistic state persists
-      }
-      showToast('Product updated & synced to Kerala live bazaar!');
-    } else {
-      // Create new
-      const newId = `hk-prod-${Date.now().toString(36)}`;
-      const newProduct: Product = {
-        id: newId,
-        name: productData.name || 'New Hatke Item',
-        nameMl: productData.nameMl || 'ഹാത്കെ ഉൽപ്പന്നം',
-        category: productData.category || 'Kitchen',
-        categorySlug: (productData.category || 'Kitchen').toLowerCase().replace(/\s+/g, '-'),
-        price: productData.price || 999,
-        originalPrice: productData.originalPrice || 1499,
-        costPrice: (productData as any).costPrice || 450,
-        discountPercent:
-          productData.originalPrice && productData.originalPrice > (productData.price || 0)
-            ? Math.round(
-                ((productData.originalPrice - (productData.price || 0)) / productData.originalPrice) *
-                  100
-              )
-            : 0,
-        rating: 4.8,
-        reviewCount: 1,
-        image: productData.image || '/products/cookware.jpg',
-        description: productData.description || 'Everyday finds, a little different.',
-        descriptionMl: productData.descriptionMl || '',
-        features: ['100% Desi Craft', 'Tested for Quality'],
-        specs: { Origin: 'Kerala', Quality: 'Premium' },
-        stock: productData.stock || 25,
-        badge: (productData.badge as any) || 'New find',
-        tileColor: 'leaf',
-        tags: productData.tags || ['Kerala', 'Desi'],
-        isFeatured: productData.isFeatured ?? true,
-        createdAt: new Date().toISOString(),
-      };
-
-      setProducts((prev) => [newProduct, ...prev]);
-      try {
-        await fetch('/api/products', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(newProduct),
-        });
-      } catch {
-        // optimistic state persists
-      }
-      showToast('New product added to catalog!');
-    }
-  };
-
-  // Delete product
-  const handleDeleteProduct = async (id: string) => {
-    setProducts((prev) => prev.filter((p) => p.id !== id));
-    try {
-      await fetch(`/api/products/${id}`, { method: 'DELETE' });
-      showToast('Product removed from catalog.');
+      if (res.ok) fetchOrders(token, filter);
     } catch {
-      // optimistic state persists
+      setReconcileMsg('Network error during reconciliation.');
     }
   };
 
-  // Update order status
-  const handleUpdateOrderStatus = async (orderId: string, newStatus: OrderStatus) => {
-    setOrders((prev) =>
-      prev.map((o) => (o.id === orderId ? { ...o, status: newStatus } : o))
-    );
-    try {
-      await fetch(`/api/orders/${orderId}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: newStatus }),
-      });
-      showToast(`Order #${orderId} status updated to "${newStatus}".`);
-    } catch {
-      // optimistic state persists
+  const handleSaveOrder = async (order: AdminOrder) => {
+    if (!token) return;
+    const draft = draftEdits[order.id];
+    if (!draft) return;
+    const res = await fetch('/api/admin/orders', {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        orderId: order.id,
+        status: draft.status,
+        trackingNumber: draft.trackingNumber,
+        trackingUrl: draft.trackingUrl,
+      }),
+    });
+    if (res.ok) {
+      fetchOrders(token, filter);
     }
   };
 
-  // Calculate badges
-  const pendingOrdersCount = orders.filter(
-    (o) => o.status === 'Pending' || o.status === 'Processing'
-  ).length;
-  const lowStockCount = products.filter((p) => (p.stock || 0) <= 20).length;
-
-  // -------------------------------------------------------------
-  // PIN LOGIN GATE
-  // -------------------------------------------------------------
-  if (!isAuthenticated) {
+  if (authLoading) {
     return (
-      <main className="min-h-screen bg-[#fff8f5] flex items-center justify-center p-4 selection:bg-[#feae32]">
-        <div className="max-w-md w-full bg-white border-2 border-[#1f5c3a] rounded-[32px] p-6 sm:p-8 shadow-[6px_6px_0px_#1f5c3a] text-center animate-in fade-in zoom-in-95 duration-200">
-          {/* Logo */}
-          <div className="flex flex-col items-center mb-6">
-            <span className="font-['Bricolage_Grotesque'] text-4xl font-extrabold tracking-tight text-[#1f5c3a]">
-              Hat
-              <span className="inline-block transform rotate-[9deg] text-[#feae32]">
-                k
-              </span>
-              e
-            </span>
-            <span className="bg-[#feae32] text-[#211a16] text-[11px] font-['Bricolage_Grotesque'] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-[1px_1px_0px_#211a16] mt-1">
-              Admin Hub
-            </span>
-            <p className="font-['Baloo_Chettan_2'] text-xs text-[#835400] mt-1.5 font-semibold">
-              Super Admin Gateway
-            </p>
-          </div>
-
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <label className="block text-xs font-['DM_Sans'] font-bold text-[#211a16] mb-2">
-                Enter 4-Digit Security PIN
-              </label>
-              <input
-                type="password"
-                maxLength={8}
-                value={pin}
-                onChange={(e) => setPin(e.target.value)}
-                placeholder="PIN (Default: 1234)"
-                className="w-full text-center text-2xl tracking-[0.4em] font-mono py-2.5 px-4 bg-[#fff8f5] border-2 border-[#c0c9bf] rounded-2xl focus:border-[#1f5c3a] focus:outline-none focus:ring-2 focus:ring-[#1f5c3a]/20"
-                autoFocus
-              />
-            </div>
-
-            {authError && (
-              <p className="text-xs font-['DM_Sans'] text-[#ba1a1a] font-medium bg-[#ffdad6] p-2 rounded-xl">
-                {authError}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              className="w-full py-3 rounded-2xl bg-[#1f5c3a] hover:bg-[#14462b] text-white font-['Bricolage_Grotesque'] font-bold text-sm shadow-[3px_3px_0px_#211a16] transition-all flex items-center justify-center gap-2"
-            >
-              <span className="material-symbols-outlined text-[18px]">lock_open</span>
-              <span>Unlock Admin Console</span>
-            </button>
-          </form>
-
-          {/* Quick Bypass Button */}
-          <div className="mt-4 pt-4 border-t border-[#ede0d9]">
-            <button
-              onClick={() => {
-                setPin('1234');
-                setIsAuthenticated(true);
-                showToast('Super Admin authenticated.');
-              }}
-              className="w-full py-2 rounded-xl bg-[#fff8f5] hover:bg-[#ede0d9] text-xs font-['DM_Sans'] font-bold text-[#835400] transition-colors flex items-center justify-center gap-1.5"
-            >
-              <span className="material-symbols-outlined text-[16px]">verified_user</span>
-              <span>Quick Enter as Shafeeq K. (Super Admin)</span>
-            </button>
-
-            <Link
-              href="/"
-              className="inline-block mt-3 text-xs text-[#707971] hover:text-[#1f5c3a] underline font-['DM_Sans']"
-            >
-              ← Back to Customer Storefront
-            </Link>
-          </div>
-        </div>
-      </main>
+      <div className="min-h-screen bg-[#F6F2E9] flex items-center justify-center font-black text-sm">
+        Checking admin session...
+      </div>
     );
   }
 
-  // -------------------------------------------------------------
-  // AUTHENTICATED ADMIN LAYOUT
-  // -------------------------------------------------------------
+  if (!token) {
+    return (
+      <div className="min-h-screen bg-[#F6F2E9] text-[#1A1410] flex items-center justify-center p-4">
+        <form
+          onSubmit={handleLogin}
+          className="w-full max-w-md bg-white rounded-3xl border-2 border-[#1A1410] shadow-[6px_6px_0px_#1A1410] p-6 sm:p-8 space-y-4"
+        >
+          <div className="flex items-center gap-2 text-[#1F5C3A]">
+            <Lock className="w-5 h-5" />
+            <h1 className="text-xl font-black font-hatke-title">Hatke Ops Admin</h1>
+          </div>
+          <p className="text-xs font-semibold text-[#1A1410]/70">
+            Protected by Supabase Auth + Server Role Verification.
+          </p>
+
+          {authError && (
+            <div className="p-3 rounded-xl bg-[#FEE2E2] border border-[#DC2626] text-xs font-bold text-[#991B1B]">
+              {authError}
+            </div>
+          )}
+
+          <div>
+            <label className="block text-xs font-black mb-1">Admin Email</label>
+            <input
+              required
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full min-h-[44px] px-3 rounded-xl border-2 border-[#1A1410] text-sm font-bold"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-black mb-1">Password</label>
+            <input
+              required
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full min-h-[44px] px-3 rounded-xl border-2 border-[#1A1410] text-sm font-bold"
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="w-full min-h-[48px] rounded-2xl bg-[#1F5C3A] text-white border-2 border-[#1A1410] font-black text-sm cursor-pointer"
+          >
+            Sign In to Admin
+          </button>
+
+          <Link href="/shop" className="block text-center text-xs font-black text-[#1F5C3A] underline pt-1">
+            ← Back to Storefront
+          </Link>
+        </form>
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-[#fff8f5] text-[#211a16] selection:bg-[#feae32] selection:text-[#211a16] flex flex-col">
-      {/* Toast Notification Container */}
-      {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 bg-[#1f5c3a] text-white rounded-2xl shadow-2xl border-2 border-[#feae32] animate-in fade-in slide-in-from-bottom-4 duration-200">
-          <span className="material-symbols-outlined text-[20px] text-[#feae32]">
-            check_circle
-          </span>
-          <span className="text-xs font-['DM_Sans'] font-bold">{toastMessage}</span>
+    <div className="min-h-screen bg-[#F6F2E9] text-[#1A1410] p-4 sm:p-8">
+      <div className="max-w-6xl mx-auto space-y-6">
+        <header className="bg-white rounded-3xl border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] p-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <ShieldCheck className="w-6 h-6 text-[#1F5C3A]" />
+            <div>
+              <h1 className="text-xl font-black font-hatke-title">Hatke Operations Dashboard</h1>
+              <p className="text-xs font-semibold text-[#1A1410]/70">
+                Manage Prepaid &amp; COD orders, AWB tracking, and Razorpay reconciliation.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleReconcile}
+              className="min-h-[44px] px-4 rounded-xl bg-[#F4A62A] border-2 border-[#1A1410] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              Reconcile Razorpay
+            </button>
+            <Link
+              href="/shop"
+              className="min-h-[44px] px-4 rounded-xl bg-[#F6F2E9] border-2 border-[#1A1410] text-xs font-black inline-flex items-center gap-1.5"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Store
+            </Link>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="min-h-[44px] px-4 rounded-xl bg-white border-2 border-[#1A1410] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              Logout
+            </button>
+          </div>
+        </header>
+
+        {reconcileMsg && (
+          <div className="p-3 rounded-2xl bg-[#DCFCE7] border-2 border-[#1F5C3A] text-xs font-black text-[#1F5C3A]">
+            {reconcileMsg}
+          </div>
+        )}
+
+        {/* Filter Tabs */}
+        <div className="flex flex-wrap gap-2">
+          {FILTER_TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setFilter(tab.id)}
+              className={`min-h-[44px] px-4 rounded-full border-2 border-[#1A1410] text-xs font-black cursor-pointer ${
+                filter === tab.id ? 'bg-[#1F5C3A] text-white' : 'bg-white text-[#1A1410]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
-      )}
 
-      {/* Desktop Fixed Sidebar & Mobile Drawer */}
-      <AdminSidebar
-        activeTab={activeTab}
-        onSelectTab={setActiveTab}
-        mobileOpen={mobileNavOpen}
-        onCloseMobile={() => setMobileNavOpen(false)}
-        pendingOrdersCount={pendingOrdersCount}
-        lowStockCount={lowStockCount}
-      />
+        {/* Orders List */}
+        {loadingOrders ? (
+          <div className="p-8 text-center font-black text-sm">Loading orders...</div>
+        ) : orders.length === 0 ? (
+          <div className="bg-white rounded-3xl border-2 border-[#1A1410] p-8 text-center text-sm font-bold">
+            No orders found for this filter.
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {orders.map((order) => {
+              const draft = draftEdits[order.id] || {
+                status: order.status,
+                trackingNumber: order.tracking_number || '',
+                trackingUrl: order.tracking_url || '',
+              };
+              const waMsg = `Namaskaram ${order.customer_name}! Confirming your Hatke COD order ${order.order_number} (${formatINR(
+                order.total_inr
+              )}) to ${order.city}, PIN ${order.pincode}. Reply YES to dispatch today.`;
+              const waUrl = `https://wa.me/91${order.customer_phone.replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(
+                waMsg
+              )}`;
 
-      {/* Main Content Area */}
-      <div className="flex-1 flex flex-col lg:pl-72 transition-all">
-        {/* Top Sticky Header */}
-        <AdminHeader
-          onOpenMobile={() => setMobileNavOpen(true)}
-          activeTab={activeTab}
-          onSelectTab={setActiveTab}
-          searchQuery={globalSearch}
-          onSearchChange={setGlobalSearch}
-          onRefresh={refreshData}
-          isLoading={isLoading}
-          onLogout={() => {
-            setIsAuthenticated(false);
-            setPin('');
-          }}
-        />
+              return (
+                <div
+                  key={order.id}
+                  className="bg-white rounded-2xl border-2 border-[#1A1410] shadow-[3px_3px_0px_#1A1410] p-5 space-y-4"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-mono font-black text-sm">{order.order_number}</span>
+                        <span className="px-2 py-0.5 rounded-full bg-[#F4A62A] border border-[#1A1410] text-[10px] font-black">
+                          {order.payment_method} ({order.payment_status})
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-[#F6F2E9] border border-[#1A1410] text-[10px] font-black uppercase">
+                          {order.status}
+                        </span>
+                      </div>
+                      <p className="text-xs font-bold mt-1">
+                        {order.customer_name} • +91 {order.customer_phone} • {order.city}, {order.state} ({order.pincode})
+                      </p>
+                      <p className="text-xs text-[#1A1410]/70 mt-0.5">
+                        {(order.order_items || [])
+                          .map((i) => `${i.quantity}× ${i.product_name}`)
+                          .join(', ')}
+                      </p>
+                    </div>
 
-        {/* Tab Content Canvas */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-          {activeTab === 'dashboard' && (
-            <AdminDashboardTab
-              products={products}
-              orders={orders}
-              onSelectTab={setActiveTab}
-              onStockDelta={handleStockDelta}
-            />
-          )}
+                    <div className="text-right">
+                      <div className="text-lg font-black">{formatINR(order.total_inr)}</div>
+                      {order.payment_method === 'COD' && (
+                        <a
+                          href={waUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#DCFCE7] text-[#1F5C3A] border border-[#1F5C3A] text-[11px] font-black"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" />
+                          Confirm COD on WhatsApp
+                        </a>
+                      )}
+                    </div>
+                  </div>
 
-          {activeTab === 'products' && (
-            <AdminProductsTab
-              products={products}
-              onStockDelta={handleStockDelta}
-              onSaveProduct={handleSaveProduct}
-              onDeleteProduct={handleDeleteProduct}
-              searchQuery={globalSearch}
-            />
-          )}
-
-          {activeTab === 'orders' && (
-            <AdminOrdersTab
-              orders={orders}
-              onUpdateStatus={handleUpdateOrderStatus}
-              searchQuery={globalSearch}
-            />
-          )}
-
-          {activeTab === 'marketing' && <AdminMarketingTab />}
-
-          {activeTab === 'festival' && <AdminFestivalTab />}
-
-          {activeTab === 'reviews' && <AdminReviewsTab />}
-
-          {activeTab === 'finance' && <AdminFinanceTab />}
-        </main>
+                  {/* Status & AWB Editor */}
+                  <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-2 border-t border-[#1A1410]/10">
+                    <select
+                      value={draft.status}
+                      onChange={(e) =>
+                        setDraftEdits((prev) => ({
+                          ...prev,
+                          [order.id]: { ...draft, status: e.target.value },
+                        }))
+                      }
+                      className="min-h-[40px] px-3 rounded-xl border-2 border-[#1A1410] text-xs font-bold bg-[#FAF8F0]"
+                    >
+                      <option value="pending">pending</option>
+                      <option value="pending_confirmation">pending_confirmation</option>
+                      <option value="confirmed">confirmed</option>
+                      <option value="shipped">shipped</option>
+                      <option value="delivered">delivered</option>
+                      <option value="rto">rto</option>
+                      <option value="cancelled">cancelled</option>
+                    </select>
+                    <input
+                      type="text"
+                      placeholder="AWB / Tracking No"
+                      value={draft.trackingNumber}
+                      onChange={(e) =>
+                        setDraftEdits((prev) => ({
+                          ...prev,
+                          [order.id]: { ...draft, trackingNumber: e.target.value },
+                        }))
+                      }
+                      className="min-h-[40px] px-3 rounded-xl border-2 border-[#1A1410] text-xs font-bold"
+                    />
+                    <input
+                      type="url"
+                      placeholder="Courier Tracking URL"
+                      value={draft.trackingUrl}
+                      onChange={(e) =>
+                        setDraftEdits((prev) => ({
+                          ...prev,
+                          [order.id]: { ...draft, trackingUrl: e.target.value },
+                        }))
+                      }
+                      className="min-h-[40px] px-3 rounded-xl border-2 border-[#1A1410] text-xs font-bold"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleSaveOrder(order)}
+                      className="min-h-[40px] px-4 rounded-xl bg-[#1F5C3A] text-white border-2 border-[#1A1410] text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <Save className="w-3.5 h-3.5" />
+                      Save
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );

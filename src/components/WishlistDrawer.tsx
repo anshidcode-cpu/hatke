@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Product } from '@/lib/types';
 import { X, Heart, ShoppingBag, Trash2, ArrowRight, Sparkles } from 'lucide-react';
 
@@ -25,6 +25,39 @@ export default function WishlistDrawer({
   onSelectProduct,
   lang,
 }: WishlistDrawerProps) {
+  const pushedHistoryRef = useRef(false);
+
+  useEffect(() => {
+    if (!isOpen) {
+      pushedHistoryRef.current = false;
+      return;
+    }
+
+    if (!pushedHistoryRef.current && typeof window !== 'undefined') {
+      window.history.pushState({ hatkeOverlay: 'wishlist' }, '');
+      pushedHistoryRef.current = true;
+    }
+
+    const handlePopState = () => {
+      if (pushedHistoryRef.current) {
+        pushedHistoryRef.current = false;
+        onClose();
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [isOpen, onClose]);
+
+  const handleClose = () => {
+    if (pushedHistoryRef.current && typeof window !== 'undefined') {
+      pushedHistoryRef.current = false;
+      window.history.back();
+    } else {
+      onClose();
+    }
+  };
+
   if (!isOpen) return null;
 
   const savedProducts = products.filter((p) => wishlist.includes(p.id));
@@ -33,7 +66,7 @@ export default function WishlistDrawer({
     <div className="fixed inset-0 z-50 overflow-hidden select-none animate-fadeIn font-hatke-body">
       {/* Backdrop */}
       <div
-        onClick={onClose}
+        onClick={handleClose}
         className="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
       />
 

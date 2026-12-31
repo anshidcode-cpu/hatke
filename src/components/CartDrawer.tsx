@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CartItem } from '@/lib/types';
+import { formatINR } from '@/lib/pricing';
 import { X, Trash2, ArrowRight, ShoppingBag, ShieldCheck, Tag } from 'lucide-react';
 
 interface CartDrawerProps {
@@ -29,6 +30,38 @@ export default function CartDrawer({
 }: CartDrawerProps) {
   const [promoCode, setPromoCode] = useState('');
   const [promoMessage, setPromoMessage] = useState<{ text: string; success: boolean } | null>(null);
+  const pushedHistoryRef = useRef(false);
+
+  useEffect(() => {
+    if (!isOpen) {
+      pushedHistoryRef.current = false;
+      return;
+    }
+
+    if (!pushedHistoryRef.current && typeof window !== 'undefined') {
+      window.history.pushState({ hatkeOverlay: 'cart' }, '');
+      pushedHistoryRef.current = true;
+    }
+
+    const handlePopState = () => {
+      if (pushedHistoryRef.current) {
+        pushedHistoryRef.current = false;
+        onClose();
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [isOpen, onClose]);
+
+  const handleClose = () => {
+    if (pushedHistoryRef.current && typeof window !== 'undefined') {
+      pushedHistoryRef.current = false;
+      window.history.back();
+    } else {
+      onClose();
+    }
+  };
 
   if (!isOpen) return null;
 
@@ -37,13 +70,14 @@ export default function CartDrawer({
   const shippingFee = subtotal >= freeShippingThreshold || subtotal === 0 ? 0 : 99;
   const discountAmount = Math.round(subtotal * (appliedDiscount / 100));
   const finalTotal = Math.max(0, subtotal - discountAmount + shippingFee);
+  const shippingProgress = Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100));
 
   const handleApply = (e: React.FormEvent) => {
     e.preventDefault();
     if (!promoCode.trim()) return;
     const success = onApplyPromo(promoCode.trim());
     if (success) {
-      setPromoMessage({ text: '15% Thoda Sale discount applied!', success: true });
+      setPromoMessage({ text: 'Discount applied!', success: true });
     } else {
       setPromoMessage({ text: 'Invalid code. Use HATKE15 for 15% off.', success: false });
     }
@@ -53,7 +87,7 @@ export default function CartDrawer({
     <div className="fixed inset-0 z-50 overflow-hidden select-none font-hatke-body">
       {/* Backdrop */}
       <div
-        onClick={onClose}
+        onClick={handleClose}
         className="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-fadeIn"
       />
 
@@ -69,30 +103,40 @@ export default function CartDrawer({
                 <h3 className="text-base font-black font-hatke-title tracking-tight text-[#FFFFFF]">
                   {lang === 'ml' ? 'നിങ്ങളുടെ സഞ്ചി' : 'Your Desi Potli'}
                 </h3>
-                <span className="text-[10px] text-[#FACC15] font-bold block">
-                  {cart.length} {lang === 'ml' ? 'ഇനങ്ങൾ തിരഞ്ഞെടുത്തു' : 'Unique finds'}
+                <span className="text-[11px] text-[#FACC15] font-bold block">
+                  {cart.length} {cart.length === 1 ? 'Unique find' : 'Unique finds'}
                 </span>
               </div>
             </div>
 
             <button
-              onClick={onClose}
-              className="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-[#FACC15] text-[#111827] border-2 border-[#111827] shadow-[1.5px_1.5px_0px_#111827] flex items-center justify-center transition-all cursor-pointer"
+              type="button"
+              onClick={handleClose}
+              aria-label="Close Cart"
+              className="w-11 h-11 rounded-full bg-[#FFFFFF] hover:bg-[#FACC15] text-[#111827] border-2 border-[#111827] shadow-[1.5px_1.5px_0px_#111827] flex items-center justify-center transition-all cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Free Shipping Alert Bar */}
-          <div className="bg-[#FEF08A] px-4 py-2 text-[11px] font-black text-[#111827] border-b-2 border-[#111827] flex items-center justify-between">
-            <span>
-              {subtotal >= freeShippingThreshold
-                ? '🎉 100% സൗജന്യ ഡെലിവറി ലഭ്യമാണ്!'
-                : `₹${freeShippingThreshold - subtotal} കൂടുതൽ വാങ്ങിയാൽ സൗജന്യ ഡെലിവറി`}
-            </span>
-            <span className="font-mono text-[10px] bg-[#111827] text-[#FACC15] px-2 py-0.5 rounded-full">
-              ₹999 Free
-            </span>
+          <div className="bg-[#FEF08A] px-4 py-2.5 text-[11px] font-black text-[#111827] border-b-2 border-[#111827] space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span>
+                {subtotal >= freeShippingThreshold
+                  ? '100% FREE delivery unlocked!'
+                  : `Add ${formatINR(freeShippingThreshold - subtotal)} more for FREE delivery`}
+              </span>
+              <span className="font-mono text-[10px] bg-[#111827] text-[#FACC15] px-2 py-0.5 rounded-full shrink-0">
+                ₹999 Free
+              </span>
+            </div>
+            <div className="w-full h-1.5 rounded-full bg-white border border-[#111827]/30 overflow-hidden">
+              <div
+                className="h-full bg-[#1F5C3A] transition-all duration-300"
+                style={{ width: `${shippingProgress}%` }}
+              />
+            </div>
           </div>
 
           {/* Cart Items List */}

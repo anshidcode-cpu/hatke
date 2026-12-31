@@ -165,10 +165,9 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
     >
       {/* Main Bar */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-2 lg:gap-3 pointer-events-auto">
-        {/* Left: Official Edition 03 Horizontal Brand Lockup (PDF p.12) */}
-        <a
-          href="#top"
-          onClick={scrollToTop}
+        {/* Left: Official Edition 03 Horizontal Brand Lockup (Points straight to store, never splash) */}
+        <Link
+          href="/shop"
           className="flex items-center gap-2 sm:gap-2.5 group cursor-pointer shrink-0 min-w-0"
         >
           <img
@@ -189,7 +188,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
               {lang === 'ml' ? 'ഓരോന്നും, ഇത്തിരി ഹട്കെ.' : 'Har cheez, thoda hatke.'}
             </span>
           </div>
-        </a>
+        </Link>
 
         {/* Center: BIG SEARCH BAR */}
         <div
@@ -367,12 +366,12 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           {/* Cart Button (Desktop/Tablet) */}
           <button
             onClick={onOpenCart}
-            className="hidden md:flex items-center justify-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] transition-all cursor-pointer relative group active:translate-x-[1px] active:translate-y-[1px] shrink-0"
+            className="hidden md:flex items-center justify-center gap-3 px-3 py-1.5 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] transition-all cursor-pointer relative group active:translate-x-[1px] active:translate-y-[1px] shrink-0"
             title={lang === 'ml' ? 'ഷോപ്പിംഗ് കാർട്ട്' : 'Shopping Cart'}
           >
-            <div className="relative w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-[#111827] shrink-0">
-              <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2]" />
-              <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-[#1F5C3A] text-white text-[9px] font-black flex items-center justify-center border border-[#111827] shadow-xs">
+            <div className="relative w-7 h-7 flex items-center justify-center text-[#111827] shrink-0">
+              <ShoppingBag className="w-5 h-5 stroke-[2]" />
+              <span className="absolute -top-2 -right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-[#1F5C3A] text-white text-[9px] font-black flex items-center justify-center border border-[#111827] shadow-xs">
                 {totalCartCount}
               </span>
             </div>
