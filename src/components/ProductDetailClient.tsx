@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Navbar from '@/components/Navbar';
@@ -46,6 +46,9 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
   const [selectedVariant, setSelectedVariant] = useState<PackVariant>(product.variants[0]);
   const [pincode, setPincode] = useState('682016');
   const [now, setNow] = useState<Date | undefined>(undefined);
+  const [istCutoff, setIstCutoff] = useState('Same-day Kochi dispatch before 4:00 PM IST');
+  const [showStickyAtc, setShowStickyAtc] = useState(false);
+  const inlineAtcRef = useRef<HTMLDivElement>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [addedFeedback, setAddedFeedback] = useState(false);
 
@@ -65,7 +68,25 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
   const upiTotalPreview = Math.max(1, unitEffectivePrice + shippingPreview - UPI_PREPAID_DISCOUNT_INR);
 
   useEffect(() => {
-    setNow(new Date());
+    const d = new Date();
+    setNow(d);
+    try {
+      const istString = d.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' });
+      const istDate = new Date(istString);
+      const minsNow = istDate.getHours() * 60 + istDate.getMinutes();
+      const cutoffMins = 16 * 60; // 4:00 PM IST
+      if (minsNow < cutoffMins) {
+        const diff = cutoffMins - minsNow;
+        const hrs = Math.floor(diff / 60);
+        const mins = diff % 60;
+        setIstCutoff(`Order within ${hrs}h ${mins}m for today's Kochi dispatch`);
+      } else {
+        setIstCutoff('Ships tomorrow morning from Kochi (IST)');
+      }
+    } catch {
+      // ignore
+    }
+
     try {
       sessionStorage.setItem('hatke_entered', '1');
       document.cookie = 'hatke_entered=1; max-age=604800; path=/';
@@ -73,6 +94,16 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
       if (saved) setCart(JSON.parse(saved));
     } catch {
       // ignore storage errors
+    }
+
+    const el = inlineAtcRef.current;
+    let obs: IntersectionObserver | null = null;
+    if (el && typeof IntersectionObserver !== 'undefined') {
+      obs = new IntersectionObserver(
+        ([entry]) => setShowStickyAtc(!entry.isIntersecting),
+        { threshold: 0.1 }
+      );
+      obs.observe(el);
     }
 
     trackCommerceEvent({
@@ -83,6 +114,10 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
       contentName: product.name,
       numItems: 1,
     });
+
+    return () => {
+      if (obs) obs.disconnect();
+    };
   }, [product.id, product.name, product.price]);
 
   const syncCart = (next: CartItem[]) => {
@@ -180,7 +215,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
         UPI &amp; COD Available • Free Delivery ₹999+ (₹99 under ₹999) • 7-Day Easy Returns
       </div>
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-16">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-16">
         {/* Breadcrumb */}
         <div className="flex items-center justify-between gap-3 mb-5 text-xs font-bold text-[#1A1410]/70">
           <div className="flex items-center gap-2 flex-wrap">
@@ -204,10 +239,10 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
           )}
         </div>
 
-        {/* Hero Product Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Gallery */}
-          <div className="lg:col-span-6 space-y-3">
+        {/* 12-Column Sticky Split on Desktop */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left 7 Cols: Sticky Gallery */}
+          <div className="lg:col-span-7 lg:sticky lg:top-24 space-y-3">
             <div className="relative aspect-square w-full rounded-3xl bg-white border-2 border-[#1A1410] shadow-[6px_6px_0px_#1A1410] overflow-hidden">
               <img
                 src={gallery[selectedImageIdx]}
@@ -229,13 +264,13 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
               )}
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-4 gap-3">
               {gallery.slice(0, 4).map((imgUrl, idx) => (
                 <button
                   key={`${imgUrl}-${idx}`}
                   type="button"
                   onClick={() => setSelectedImageIdx(idx)}
-                  className={`aspect-square rounded-2xl border-2 overflow-hidden bg-white transition-all min-h-[44px] ${
+                  className={`aspect-square rounded-2xl border-2 overflow-hidden bg-white transition-all min-h-[44px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A] ${
                     selectedImageIdx === idx
                       ? 'border-[#1F5C3A] ring-2 ring-[#F4A62A] shadow-[3px_3px_0px_#1A1410]'
                       : 'border-[#1A1410]/40 hover:border-[#1A1410]'
@@ -253,8 +288,8 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
             </div>
           </div>
 
-          {/* Right: Buy Box */}
-          <div className="lg:col-span-6 bg-white rounded-3xl border-2 border-[#1A1410] shadow-[6px_6px_0px_#1A1410] p-5 sm:p-7 space-y-5">
+          {/* Right 5 Cols: Buy Box */}
+          <div className="lg:col-span-5 bg-white rounded-3xl border-2 border-[#1A1410] shadow-[6px_6px_0px_#1A1410] p-5 sm:p-7 space-y-5">
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F6F2E9] border border-[#1A1410]/30 text-[11px] font-black uppercase tracking-wider text-[#1F5C3A]">
@@ -371,25 +406,25 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
               </div>
               <p className="text-xs font-semibold text-[#1A1410]/75">
                 {deliveryEstimate.serviceable
-                  ? `${deliveryEstimate.region} • Dispatched from Kochi within 24 hrs`
+                  ? `${deliveryEstimate.region} • ${istCutoff}`
                   : deliveryEstimate.error}
               </p>
             </div>
 
             {/* Primary CTAs */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div ref={inlineAtcRef} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => handleAddToCart(true)}
-                className="min-h-[52px] px-5 py-3 rounded-2xl bg-[#F4A62A] text-[#1A1410] border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] font-black text-base flex items-center justify-center gap-2 hover:bg-[#eab308] active:translate-y-[2px]"
+                className="min-h-[52px] px-5 py-3 rounded-2xl bg-[#1F5C3A] text-white border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] font-black text-base flex items-center justify-center gap-2 hover:bg-[#14462B] active:translate-y-[2px] cursor-pointer"
               >
                 <ShoppingBag className="w-5 h-5" />
-                {addedFeedback ? 'Added to Potli!' : 'Add to Potli'}
+                {addedFeedback ? 'Added to Potli!' : 'ADD TO CART'}
               </button>
               <button
                 type="button"
                 onClick={handleBuyNow}
-                className="min-h-[52px] px-5 py-3 rounded-2xl bg-[#1F5C3A] text-white border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] font-black text-base flex items-center justify-center gap-2 hover:bg-[#14462B] active:translate-y-[2px]"
+                className="min-h-[52px] px-5 py-3 rounded-2xl bg-[#F4A62A] text-[#1A1410] border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] font-black text-base flex items-center justify-center gap-2 hover:bg-[#eab308] active:translate-y-[2px] cursor-pointer"
               >
                 Buy Now (UPI / COD) →
               </button>
@@ -406,19 +441,19 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
               Order or Ask on WhatsApp
             </a>
 
-            {/* Trust badges */}
-            <div className="grid grid-cols-3 gap-2 pt-1 text-center text-[11px] font-bold text-[#1A1410]/80">
-              <div className="flex flex-col items-center gap-1 p-2 rounded-xl bg-[#F6F2E9]">
-                <ShieldCheck className="w-4 h-4 text-[#1F5C3A]" />
-                <span>Razorpay Verified</span>
+            {/* 3-Line Risk Reversal Block */}
+            <div className="space-y-2 pt-2 border-t border-[#1A1410]/15 text-xs font-bold text-[#1A1410]/85">
+              <div className="flex items-center gap-2.5">
+                <ShieldCheck className="w-4 h-4 text-[#1F5C3A] shrink-0" />
+                <span>100% Secure Razorpay UPI &amp; Cards (₹50 Instant Prepaid Off)</span>
               </div>
-              <div className="flex flex-col items-center gap-1 p-2 rounded-xl bg-[#F6F2E9]">
-                <Truck className="w-4 h-4 text-[#1F5C3A]" />
-                <span>Tracked Courier</span>
+              <div className="flex items-center gap-2.5">
+                <Truck className="w-4 h-4 text-[#1F5C3A] shrink-0" />
+                <span>Tracked India Post / Shiprocket Dispatch from Kochi, Kerala</span>
               </div>
-              <div className="flex flex-col items-center gap-1 p-2 rounded-xl bg-[#F6F2E9]">
-                <RotateCcw className="w-4 h-4 text-[#1F5C3A]" />
-                <span>7-Day Returns</span>
+              <div className="flex items-center gap-2.5">
+                <RotateCcw className="w-4 h-4 text-[#1F5C3A] shrink-0" />
+                <span>7-Day Easy Replacement or Refund on Damaged / Wrong Items</span>
               </div>
             </div>
           </div>
@@ -551,24 +586,26 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
         )}
       </main>
 
-      {/* Smart Sticky Mobile Add-to-Cart Bar */}
-      <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[#FFFFFF] border-t-2 border-[#1A1410] px-4 py-2.5 flex items-center justify-between gap-3 shadow-[0_-4px_12px_rgba(0,0,0,0.1)]">
-        <div className="min-w-0">
-          <div className="text-xs font-black truncate">{product.name}</div>
-          <div className="text-sm font-black text-[#1F5C3A]">
-            {formatINR(selectedVariant.price)}{' '}
-            <span className="text-[10px] font-bold text-[#1A1410]/60">({selectedVariant.label})</span>
+      {/* Smart Sticky Mobile Add-to-Cart Bar (visible once scrolled past inline ATC, hidden on lg+) */}
+      {showStickyAtc && (
+        <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-[#FFFFFF] border-t-2 border-[#1A1410] px-4 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-3 shadow-[0_-4px_12px_rgba(0,0,0,0.1)]">
+          <div className="min-w-0">
+            <div className="text-xs font-black truncate">{product.name}</div>
+            <div className="text-sm font-black text-[#1F5C3A]">
+              {formatINR(selectedVariant.price)}{' '}
+              <span className="text-[10px] font-bold text-[#1A1410]/60">({selectedVariant.label})</span>
+            </div>
           </div>
+          <button
+            type="button"
+            onClick={() => handleAddToCart(true)}
+            className="shrink-0 min-h-[44px] px-4 py-2 rounded-xl bg-[#1F5C3A] text-white border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] font-black text-xs flex items-center gap-1.5"
+          >
+            <ShoppingBag className="w-4 h-4" />
+            ADD TO CART
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => handleAddToCart(true)}
-          className="shrink-0 min-h-[44px] px-4 py-2 rounded-xl bg-[#F4A62A] text-[#1A1410] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] font-black text-xs flex items-center gap-1.5"
-        >
-          <ShoppingBag className="w-4 h-4" />
-          Add to Potli
-        </button>
-      </div>
+      )}
 
       <CartDrawer
         isOpen={isCartOpen}

@@ -52,6 +52,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
   const [searchValue, setSearchValue] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const bottomNavRef = useRef<HTMLElement>(null);
@@ -164,7 +165,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
       }}
     >
       {/* Main Bar */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-2 lg:gap-3 pointer-events-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[56px] md:h-[68px] flex items-center justify-between gap-2 lg:gap-4 pointer-events-auto">
         {/* Left: Official Edition 03 Horizontal Brand Lockup (Points straight to store, never splash) */}
         <Link
           href="/shop"
@@ -314,18 +315,41 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           )}
         </div>
 
-        {/* Right Side Buttons: Desktop shows Account, Wishlist, Cart; Mobile shows Wishlist & Menu (Cart & Account are in Bottom Nav) */}
-        <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0 font-hatke-body bg-transparent">
+        {/* Right Side Buttons: Mobile shows Search trigger + Cart icon/badge + Menu; Desktop shows Account, Wishlist, Cart */}
+        <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-3.5 shrink-0 font-hatke-body bg-transparent">
+          {/* Mobile Search Trigger */}
+          <button
+            type="button"
+            onClick={() => setMobileSearchOpen((prev) => !prev)}
+            aria-label="Toggle Search"
+            className="md:hidden w-10 h-10 rounded-xl bg-[#F6F2E9] hover:bg-[#FCE3B0] border-2 border-[#111827] flex items-center justify-center text-[#111827] cursor-pointer shrink-0"
+          >
+            <Search className="w-4 h-4 stroke-[2.2]" />
+          </button>
+
+          {/* Mobile Header Cart Button */}
+          <button
+            type="button"
+            onClick={onOpenCart}
+            aria-label="Open Cart"
+            className="md:hidden relative w-10 h-10 rounded-xl bg-[#FACC15] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] flex items-center justify-center text-[#111827] cursor-pointer shrink-0"
+          >
+            <ShoppingBag className="w-4 h-4 stroke-[2.2]" />
+            <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#1F5C3A] text-white text-[9px] font-black flex items-center justify-center border border-[#111827]">
+              {totalCartCount}
+            </span>
+          </button>
+
           {/* Account Button (Desktop/Tablet) */}
           <Link
             href="/login"
-            className="hidden md:flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#FACC15]/20 border border-transparent hover:border-[#111827] transition-all cursor-pointer group"
+            className="hidden md:flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#FACC15]/20 border border-transparent hover:border-[#111827] transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A]"
             title={lang === 'ml' ? 'അക്കൗണ്ട് / ലോഗിൻ' : 'Account / Sign In'}
           >
             <div className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-[#111827] shrink-0">
               <User className="w-5 h-5 sm:w-6 sm:h-6 stroke-[1.8]" />
             </div>
-            <div className="hidden sm:flex flex-col text-left leading-tight">
+            <div className="hidden lg:flex flex-col text-left leading-tight">
               <span className="text-[10px] text-[#111827]/70 font-semibold font-mono">
                 {lang === 'ml' ? 'ഹലോ, സൈൻ ഇൻ' : 'Hello, Sign in'}
               </span>
@@ -335,10 +359,11 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
             </div>
           </Link>
 
-          {/* Wishlist Button */}
+          {/* Wishlist Button (Desktop/Tablet) */}
           <button
+            type="button"
             onClick={onOpenWishlist}
-            className="flex items-center gap-1.5 sm:gap-2 px-1.5 sm:px-2.5 py-1.5 rounded-xl hover:bg-[#FACC15]/20 border border-transparent hover:border-[#111827] transition-all cursor-pointer group relative"
+            className="hidden md:flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#FACC15]/20 border border-transparent hover:border-[#111827] transition-all cursor-pointer group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A]"
             title={lang === 'ml' ? 'സേവ് ചെയ്ത വിഷ് ലിസ്റ്റ്' : 'Saved Wishlist'}
           >
             <div className="relative w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center text-[#111827] shrink-0">
@@ -353,7 +378,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
                 </span>
               )}
             </div>
-            <div className="hidden sm:flex flex-col text-left leading-tight">
+            <div className="hidden lg:flex flex-col text-left leading-tight">
               <span className="text-[10px] text-[#111827]/70 font-semibold font-mono">
                 {lang === 'ml' ? 'സേവ് ചെയ്തത്' : 'Saved'}
               </span>
@@ -365,8 +390,9 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
 
           {/* Cart Button (Desktop/Tablet) */}
           <button
+            type="button"
             onClick={onOpenCart}
-            className="hidden md:flex items-center justify-center gap-3 px-3 py-1.5 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] transition-all cursor-pointer relative group active:translate-x-[1px] active:translate-y-[1px] shrink-0"
+            className="hidden md:flex items-center justify-center gap-3 px-3 py-1.5 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] transition-all cursor-pointer relative group active:translate-x-[1px] active:translate-y-[1px] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A]"
             title={lang === 'ml' ? 'ഷോപ്പിംഗ് കാർട്ട്' : 'Shopping Cart'}
           >
             <div className="relative w-7 h-7 flex items-center justify-center text-[#111827] shrink-0">
@@ -388,56 +414,51 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
 
           {/* Mobile Menu Toggle Button */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Menu"
-            className="md:hidden w-9 h-9 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] flex items-center justify-center text-[#111827] cursor-pointer shrink-0 active:translate-x-[1px] active:translate-y-[1px] transition-all"
+            className="md:hidden w-10 h-10 rounded-xl bg-[#FFFFFF] hover:bg-[#FACC15] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] flex items-center justify-center text-[#111827] cursor-pointer shrink-0 active:translate-x-[1px] active:translate-y-[1px] transition-all"
           >
             {mobileMenuOpen ? <X className="w-5 h-5 stroke-[2.5]" /> : <Menu className="w-5 h-5 stroke-[2.5]" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Search Bar + Wallet Button (Only shown on small screens) */}
-      <div className="md:hidden px-3 pb-2 bg-transparent pointer-events-auto flex items-center gap-2">
-        <form
-          onSubmit={handleSearchSubmit}
-          className="relative flex-1 flex items-center bg-[#FFFFFF] border-2 border-[#111827] rounded-full shadow-[2px_2px_0px_#111827] px-3.5 py-1.5 min-w-0"
-        >
-          <Search className="w-4 h-4 text-[#1F5C3A] mr-2 shrink-0" />
-          <input
-            type="text"
-            placeholder={
-              lang === 'ml'
-                ? 'തിരയുക...'
-                : 'Search spices, craft stamps...'
-            }
-            value={searchValue}
-            onChange={handleSearchChange}
-            className="bg-transparent border-none text-xs text-[#111827] font-bold focus:outline-none w-full"
-          />
-          {searchValue && (
-            <button
-              type="button"
-              onClick={() => {
-                setSearchValue('');
-                onSearch('');
-              }}
-              className="text-[#111827]/50 p-1"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </form>
-
-        <Link
-          href="/login"
-          aria-label="Wallet"
-          className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[2px_2px_0px_#111827] text-[#111827] text-xs font-black active:translate-x-[1px] active:translate-y-[1px] transition-all"
-        >
-          <Wallet className="w-4 h-4 stroke-[2.2] text-[#1F5C3A]" />
-          <span>₹0</span>
-        </Link>
-      </div>
+      {/* Expandable Mobile Search Bar */}
+      {mobileSearchOpen && (
+        <div className="md:hidden px-4 pb-2.5 bg-[#FFFFFF]/95 border-t border-[#111827]/10 pointer-events-auto flex items-center gap-2">
+          <form
+            onSubmit={handleSearchSubmit}
+            className="relative flex-1 flex items-center bg-[#FFFFFF] border-2 border-[#111827] rounded-full shadow-[2px_2px_0px_#111827] px-3.5 py-1.5 min-w-0"
+          >
+            <Search className="w-4 h-4 text-[#1F5C3A] mr-2 shrink-0" />
+            <input
+              type="text"
+              autoFocus
+              placeholder={
+                lang === 'ml'
+                  ? 'തിരയുക...'
+                  : 'Search spices, craft stamps...'
+              }
+              value={searchValue}
+              onChange={handleSearchChange}
+              className="bg-transparent border-none text-xs text-[#111827] font-bold focus:outline-none w-full"
+            />
+            {searchValue && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchValue('');
+                  onSearch('');
+                }}
+                className="text-[#111827]/50 p-1"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </form>
+        </div>
+      )}
 
       {/* Mobile Drawer Menu (Floating card when opened) */}
       {mobileMenuOpen && (

@@ -62,6 +62,8 @@ export default function CheckoutPage() {
   const [city, setCity] = useState('Kochi');
   const [state, setState] = useState('Kerala');
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'COD'>('UPI');
+  const [paymentOption, setPaymentOption] = useState<'upi-intent' | 'upi-qr' | 'card' | 'cod'>('upi-intent');
+  const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
 
   const [showCoupon, setShowCoupon] = useState(false);
   const [couponInput, setCouponInput] = useState('');
@@ -296,7 +298,7 @@ export default function CheckoutPage() {
         initialVisible={true}
       />
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {confirmedOrder ? (
           <div className="max-w-xl mx-auto bg-white rounded-3xl border-2 border-[#1A1410] shadow-[6px_6px_0px_#1A1410] p-6 sm:p-8 text-center space-y-5">
             <div className="w-14 h-14 mx-auto rounded-2xl bg-[#DCFCE7] border-2 border-[#1A1410] flex items-center justify-center text-[#1F5C3A]">
@@ -368,12 +370,42 @@ export default function CheckoutPage() {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left: Guest Phone-First Checkout Form (7 fields) */}
-            <form
-              onSubmit={handleSubmit}
-              className="lg:col-span-7 bg-white rounded-3xl border-2 border-[#1A1410] shadow-[5px_5px_0px_#1A1410] p-5 sm:p-7 space-y-5"
-            >
+          <div className="space-y-4">
+            {/* Mobile Collapsible Order Summary at Top */}
+            <div className="lg:hidden bg-white rounded-2xl border-2 border-[#1A1410] shadow-[3px_3px_0px_#1A1410] overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setMobileSummaryOpen((prev) => !prev)}
+                className="w-full min-h-[48px] px-4 py-3 flex items-center justify-between text-xs font-black bg-[#FAF8F0]"
+              >
+                <span className="inline-flex items-center gap-1.5 text-[#1F5C3A]">
+                  {mobileSummaryOpen ? 'Hide Order Summary' : `Show Order Summary (${cart.length} items)`}
+                  {mobileSummaryOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                </span>
+                <span className="text-sm font-black text-[#1A1410]">{formatINR(pricing.total)}</span>
+              </button>
+              {mobileSummaryOpen && (
+                <div className="p-4 border-t border-[#1A1410]/15 space-y-2 text-xs">
+                  {cart.map((item) => (
+                    <div key={item.product.id} className="flex justify-between gap-2 font-bold">
+                      <span className="truncate">{item.quantity}× {item.product.name}</span>
+                      <span className="shrink-0">{formatINR(item.product.price * item.quantity)}</span>
+                    </div>
+                  ))}
+                  <div className="pt-2 border-t border-[#1A1410]/15 flex justify-between font-black text-[#1F5C3A]">
+                    <span>ETA: {eta.serviceable ? eta.etaText : 'Enter PIN'}</span>
+                    <span>Total: {formatINR(pricing.total)}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Left 7 Cols: Guest Phone-First Checkout Form */}
+              <form
+                onSubmit={handleSubmit}
+                className="lg:col-span-7 bg-white rounded-3xl border-2 border-[#1A1410] shadow-[5px_5px_0px_#1A1410] p-5 sm:p-7 space-y-5"
+              >
               <div className="flex items-center justify-between">
                 <h1 className="text-2xl font-black font-hatke-title">Express Checkout</h1>
                 <Link href="/shop" className="text-xs font-black text-[#1F5C3A] inline-flex items-center gap-1 min-h-[44px]">
@@ -417,35 +449,16 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-black mb-1">6-Digit PIN Code *</label>
-                  <input
-                    required
-                    type="text"
-                    inputMode="numeric"
-                    autoComplete="postal-code"
-                    maxLength={6}
-                    value={pincode}
-                    onChange={(e) => setPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                    placeholder="682016"
-                    className="w-full min-h-[44px] px-3.5 rounded-xl border-2 border-[#1A1410] bg-[#FAF8F0] text-sm font-bold"
-                  />
-                  <span className="text-[11px] font-bold text-[#1F5C3A] mt-1 block">
-                    {eta.serviceable ? `Delivery ETA: ${eta.etaText} (${eta.region})` : eta.error}
-                  </span>
-                </div>
-                <div>
-                  <label className="block text-xs font-black mb-1">Email (Optional — for invoice)</label>
-                  <input
-                    type="email"
-                    autoComplete="email"
-                    value={customerEmail}
-                    onChange={(e) => setCustomerEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className="w-full min-h-[44px] px-3.5 rounded-xl border-2 border-[#1A1410] bg-[#FAF8F0] text-sm font-bold"
-                  />
-                </div>
+              <div>
+                <label className="block text-xs font-black mb-1">Email (Optional — for invoice)</label>
+                <input
+                  type="email"
+                  autoComplete="email"
+                  value={customerEmail}
+                  onChange={(e) => setCustomerEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full min-h-[44px] px-3.5 rounded-xl border-2 border-[#1A1410] bg-[#FAF8F0] text-sm font-bold"
+                />
               </div>
 
               <div>
@@ -461,7 +474,8 @@ export default function CheckoutPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* Stacked on Mobile, Aligned 3-Col City / State / PIN Row on Desktop */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-black mb-1">City / Town *</label>
                   <input
@@ -488,63 +502,91 @@ export default function CheckoutPage() {
                     ))}
                   </select>
                 </div>
+                <div>
+                  <label className="block text-xs font-black mb-1">6-Digit PIN Code *</label>
+                  <input
+                    required
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="postal-code"
+                    maxLength={6}
+                    value={pincode}
+                    onChange={(e) => setPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    placeholder="682016"
+                    className="w-full min-h-[44px] px-3.5 rounded-xl border-2 border-[#1A1410] bg-[#FAF8F0] text-sm font-bold"
+                  />
+                  <span className="text-[11px] font-bold text-[#1F5C3A] mt-1 block">
+                    {eta.serviceable ? `ETA: ${eta.etaText} (${eta.region})` : eta.error}
+                  </span>
+                </div>
               </div>
 
-              {/* Payment Method: UPI Pre-Selected + COD */}
+              {/* 2x2 Touch Payment Grid (UPI Intent / UPI QR / Card / COD) */}
               <div className="space-y-2.5 pt-2">
                 <div className="text-xs font-black uppercase tracking-wider text-[#1A1410]/70">
                   Select Payment Method
                 </div>
-                <label
-                  className={`flex items-center justify-between gap-3 p-4 rounded-2xl border-2 cursor-pointer transition-all ${
-                    paymentMethod === 'UPI'
-                      ? 'bg-[#DCFCE7] border-[#1F5C3A] shadow-[3px_3px_0px_#1A1410]'
-                      : 'bg-[#FAF8F0] border-[#1A1410]/30'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <input
-                      type="radio"
-                      name="paymentMethod"
-                      checked={paymentMethod === 'UPI'}
-                      onChange={() => setPaymentMethod('UPI')}
-                      className="w-4 h-4 accent-[#1F5C3A]"
-                    />
-                    <div>
-                      <div className="text-sm font-black">Prepaid UPI / GPay / PhonePe / Cards</div>
-                      <div className="text-xs font-semibold text-[#1F5C3A]">
-                        Instant {formatINR(UPI_PREPAID_DISCOUNT_INR)} OFF + Priority Dispatch
-                      </div>
-                    </div>
-                  </div>
-                  <span className="px-2 py-0.5 rounded-full bg-[#1F5C3A] text-white text-[10px] font-black">
-                    BEST
-                  </span>
-                </label>
-
-                <label
-                  className={`flex items-center justify-between gap-3 p-4 rounded-2xl border-2 cursor-pointer transition-all ${
-                    paymentMethod === 'COD'
-                      ? 'bg-[#FEF08A] border-[#1A1410] shadow-[3px_3px_0px_#1A1410]'
-                      : 'bg-[#FAF8F0] border-[#1A1410]/30'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <input
-                      type="radio"
-                      name="paymentMethod"
-                      checked={paymentMethod === 'COD'}
-                      onChange={() => setPaymentMethod('COD')}
-                      className="w-4 h-4 accent-[#1A1410]"
-                    />
-                    <div>
-                      <div className="text-sm font-black">Cash on Delivery (COD)</div>
-                      <div className="text-xs font-semibold text-[#1A1410]/75">
-                        +{formatINR(COD_HANDLING_FEE_INR)} COD handling fee • WhatsApp confirmation required
-                      </div>
-                    </div>
-                  </div>
-                </label>
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    {
+                      id: 'upi-intent' as const,
+                      method: 'UPI' as const,
+                      title: 'UPI Apps',
+                      sub: `GPay / PhonePe • ${formatINR(UPI_PREPAID_DISCOUNT_INR)} OFF`,
+                      badge: 'FASTEST',
+                    },
+                    {
+                      id: 'upi-qr' as const,
+                      method: 'UPI' as const,
+                      title: 'UPI QR Scan',
+                      sub: `Desktop QR • ${formatINR(UPI_PREPAID_DISCOUNT_INR)} OFF`,
+                      badge: 'INSTANT',
+                    },
+                    {
+                      id: 'card' as const,
+                      method: 'UPI' as const,
+                      title: 'Card / NetBank',
+                      sub: `Prepaid • ${formatINR(UPI_PREPAID_DISCOUNT_INR)} OFF`,
+                      badge: null,
+                    },
+                    {
+                      id: 'cod' as const,
+                      method: 'COD' as const,
+                      title: 'Cash on Delivery',
+                      sub: `+${formatINR(COD_HANDLING_FEE_INR)} COD fee`,
+                      badge: null,
+                    },
+                  ].map((opt) => {
+                    const active = paymentOption === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => {
+                          setPaymentOption(opt.id);
+                          setPaymentMethod(opt.method);
+                        }}
+                        className={`min-h-[76px] p-3 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between ${
+                          active
+                            ? opt.method === 'COD'
+                              ? 'bg-[#FEF08A] border-[#1A1410] shadow-[3px_3px_0px_#1A1410]'
+                              : 'bg-[#DCFCE7] border-[#1F5C3A] shadow-[3px_3px_0px_#1A1410]'
+                            : 'bg-[#FAF8F0] border-[#1A1410]/30 hover:border-[#1A1410]'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="text-xs sm:text-sm font-black">{opt.title}</span>
+                          {opt.badge && (
+                            <span className="px-1.5 py-0.5 rounded-full bg-[#1F5C3A] text-white text-[9px] font-black">
+                              {opt.badge}
+                            </span>
+                          )}
+                        </div>
+                        <span className="text-[11px] font-bold text-[#1A1410]/75 mt-1">{opt.sub}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <button
@@ -556,7 +598,7 @@ export default function CheckoutPage() {
                 {submitting
                   ? 'Processing Order...'
                   : paymentMethod === 'UPI'
-                  ? `Pay ${formatINR(pricing.total)} via UPI / Card`
+                  ? `Pay ${formatINR(pricing.total)} via ${paymentOption === 'upi-qr' ? 'UPI QR' : paymentOption === 'card' ? 'Card' : 'UPI'}`
                   : `Place COD Order (${formatINR(pricing.total)})`}
               </button>
 
@@ -566,8 +608,8 @@ export default function CheckoutPage() {
               </p>
             </form>
 
-            {/* Right: Itemized Order Summary */}
-            <aside className="lg:col-span-5 bg-white rounded-3xl border-2 border-[#1A1410] shadow-[5px_5px_0px_#1A1410] p-5 sm:p-6 space-y-4">
+            {/* Right 5 Cols: Sticky Always-Visible Itemized Order Summary */}
+            <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-white rounded-3xl border-2 border-[#1A1410] shadow-[5px_5px_0px_#1A1410] p-5 sm:p-6 space-y-4">
               <h2 className="text-lg font-black font-hatke-title">Order Summary</h2>
 
               <div className="divide-y divide-[#1A1410]/10 max-h-64 overflow-y-auto pr-1">
@@ -665,6 +707,7 @@ export default function CheckoutPage() {
                 </span>
               </div>
             </aside>
+          </div>
           </div>
         )}
       </main>

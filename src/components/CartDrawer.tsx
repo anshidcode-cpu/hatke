@@ -50,8 +50,18 @@ export default function CartDrawer({
       }
     };
 
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        handleClose();
+      }
+    };
+
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen, onClose]);
 
   const handleClose = () => {
@@ -91,8 +101,8 @@ export default function CartDrawer({
         className="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-fadeIn"
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-[#FFFFFF] border-l-3 border-[#111827] shadow-[8px_0px_0px_#111827] flex flex-col">
+      <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
+        <div className="w-screen sm:max-w-[440px] bg-[#FFFFFF] sm:border-l-3 border-[#111827] shadow-[8px_0px_0px_#111827] flex flex-col">
           {/* Header in Vazhayila Green */}
           <div className="p-5 border-b-2 border-[#111827] bg-[#1F5C3A] text-white flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -291,13 +301,16 @@ export default function CartDrawer({
               </div>
 
               {/* Checkout Button in Bright Yellow #FACC15 with Deep Black text */}
-              <button
-                onClick={onProceedToCheckout}
-                className="w-full py-3.5 rounded-full font-black text-xs uppercase tracking-wider bg-[#FACC15] border-2 border-[#111827] text-[#111827] shadow-[3px_3px_0px_#111827] hover:bg-[#EAB308] active:translate-x-[1px] active:translate-y-[1px] transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
-              >
-                <span>{lang === 'ml' ? 'ഓർഡർ പൂർത്തിയാക്കുക' : 'Proceed To Secure Checkout'}</span>
-                <ArrowRight className="w-4 h-4 text-[#111827]" />
-              </button>
+              <div className="pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+                <button
+                  type="button"
+                  onClick={onProceedToCheckout}
+                  className="w-full min-h-[48px] py-3.5 rounded-full font-black text-xs uppercase tracking-wider bg-[#FACC15] border-2 border-[#111827] text-[#111827] shadow-[3px_3px_0px_#111827] hover:bg-[#EAB308] active:translate-x-[1px] active:translate-y-[1px] transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
+                >
+                  <span>{lang === 'ml' ? 'ഓർഡർ പൂർത്തിയാക്കുക' : 'Proceed To Secure Checkout'}</span>
+                  <ArrowRight className="w-4 h-4 text-[#111827]" />
+                </button>
+              </div>
             </div>
           )}
         </div>
