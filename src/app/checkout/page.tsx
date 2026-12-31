@@ -444,17 +444,22 @@ export default function CheckoutPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-black mb-1">10-Digit Mobile (WhatsApp / SMS) *</label>
-                  <input
-                    required
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    maxLength={13}
-                    value={customerPhone}
-                    onChange={(e) => setCustomerPhone(e.target.value)}
-                    placeholder="9876543210"
-                    className="w-full min-h-[44px] px-3.5 rounded-xl border-2 border-[#1A1410] bg-[#FAF8F0] text-sm font-bold"
-                  />
+                  <div className="flex items-center rounded-xl border-2 border-[#1A1410] bg-[#FAF8F0] overflow-hidden focus-within:ring-2 focus-within:ring-[#1F5C3A]">
+                    <span className="px-3 min-h-[44px] flex items-center bg-[#F6F2E9] border-r-2 border-[#1A1410] text-sm font-black text-[#1A1410] select-none shrink-0">
+                      +91
+                    </span>
+                    <input
+                      required
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      maxLength={10}
+                      value={customerPhone}
+                      onChange={(e) => setCustomerPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                      placeholder="9876543210"
+                      className="w-full min-h-[44px] px-3 bg-transparent text-sm font-bold focus:outline-none"
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -534,7 +539,7 @@ export default function CheckoutPage() {
               <div className="space-y-3 pt-3 border-t border-[#1A1410]/15">
                 <div className="flex items-center gap-2">
                   <span className="w-6 h-6 rounded-full bg-[#1F5C3A] text-white text-xs font-black flex items-center justify-center">
-                    3
+                    2
                   </span>
                   <h2 className="text-sm font-black uppercase tracking-wider text-[#1A1410]">
                     Payment Options
@@ -624,12 +629,9 @@ export default function CheckoutPage() {
 
             {/* Right 5 Cols: Sticky Always-Visible Itemized Order Summary */}
             <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-white rounded-3xl border-2 border-[#1A1410] shadow-[5px_5px_0px_#1A1410] p-5 sm:p-6 space-y-4">
-              <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-[#1F5C3A] text-white text-xs font-black flex items-center justify-center">
-                  2
-                </span>
-                <h2 className="text-lg font-black font-hatke-title">Order Summary &amp; Price Details</h2>
-              </div>
+              <h2 className="text-lg font-black font-hatke-title border-b border-[#1A1410]/15 pb-3">
+                Order Summary &amp; Price Details
+              </h2>
 
               <div className="divide-y divide-[#1A1410]/10 max-h-64 overflow-y-auto pr-1">
                 {cart.map((item) => (

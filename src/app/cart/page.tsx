@@ -332,7 +332,14 @@ export default function CartPage() {
 
               <div className="space-y-2.5 text-xs sm:text-sm font-bold tabular-nums">
                 <div className="flex justify-between">
-                  <span>Price ({cart.reduce((s, i) => s + i.quantity, 0)} items)</span>
+                  {(() => {
+                    const totalQty = cart.reduce((s, i) => s + i.quantity, 0);
+                    return (
+                      <span>
+                        Price ({totalQty} {totalQty === 1 ? 'item' : 'items'})
+                      </span>
+                    );
+                  })()}
                   <span>{formatINR(mrpTotal)}</span>
                 </div>
                 <div className="flex justify-between text-[#1F5C3A]">

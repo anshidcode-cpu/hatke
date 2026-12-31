@@ -15,6 +15,15 @@ interface ProductCardProps {
   lang?: 'en' | 'ml';
 }
 
+function getBadgeStyle(product: Product): { label: string; isMango: boolean } {
+  const raw = (product.badge || '').toUpperCase();
+  if (raw.includes('HOT')) return { label: 'HOT', isMango: true };
+  if (raw.includes('NEW')) return { label: 'NEW', isMango: true };
+  if (raw.includes('POPULAR') || product.isFeatured) return { label: 'POPULAR', isMango: false };
+  if ((product.discountPercent || 0) >= 30) return { label: 'HOT', isMango: true };
+  return { label: 'POPULAR', isMango: false };
+}
+
 export default function ProductCard({ product }: ProductCardProps) {
   const [wishlisted, setWishlisted] = useState(false);
 
@@ -37,73 +46,91 @@ export default function ProductCard({ product }: ProductCardProps) {
       ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
       : product.discountPercent || 0;
 
+  const badge = getBadgeStyle(product);
+
   return (
     <Link
       href={`/product/${getProductSlug(product)}`}
-      className="group relative rounded-2xl bg-[#FFFFFF] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] hover:shadow-[5px_5px_0px_#111827] hover:-translate-y-0.5 transition-all duration-200 flex flex-col overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A]"
+      className="group rounded-2xl bg-[#FFFFFF] border-2 border-[#1A1410] p-2.5 sm:p-3 flex flex-col transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A]"
     >
-      {/* Top: Clean Image Container + Wishlist Heart Top-Right */}
-      <div className="relative aspect-[4/3] w-full bg-[#FAF8F0] border-b-2 border-[#111827] overflow-hidden">
+      {/* Inner Photo Frame: 2px black border + 4px 4px 0 #1A1410 hard offset drop shadow */}
+      <div className="relative aspect-[4/3] w-full rounded-xl bg-[#FAF8F0] border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] overflow-hidden">
         <img
           src={product.image}
           alt={product.name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           loading="lazy"
         />
+
+        {/* Top-Left CSS Pill Badge (POPULAR / HOT / NEW — zero % OFF duplication) */}
+        <span
+          className={`absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-black tracking-wide border border-[#1A1410] leading-tight ${
+            badge.isMango
+              ? 'bg-[#F4A62A] text-[#1A1410]'
+              : 'bg-[#1F5C3A] text-[#F6F2E9]'
+          }`}
+        >
+          {badge.label}
+        </span>
+
+        {/* Top-Right Circular White Wishlist Heart */}
         <button
           type="button"
           onClick={handleToggleWishlist}
           aria-label={wishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
-          className="absolute top-2 right-2 w-9 h-9 rounded-full bg-[#FFFFFF]/95 border border-[#111827] shadow-[1.5px_1.5px_0px_#111827] flex items-center justify-center text-[#111827] hover:bg-[#F4A62A] transition-colors cursor-pointer"
+          className="absolute top-2 right-2 w-8 h-8 rounded-full bg-[#FFFFFF] border-[1.5px] border-[#1A1410] flex items-center justify-center text-[#1A1410] hover:bg-[#F4A62A] transition-colors cursor-pointer"
         >
           <Heart
             className={`w-4 h-4 ${
-              wishlisted ? 'fill-[#1F5C3A] text-[#1F5C3A]' : 'text-[#111827]'
+              wishlisted ? 'fill-[#1F5C3A] text-[#1F5C3A]' : 'text-[#1A1410]'
             }`}
           />
         </button>
       </div>
 
-      {/* Details */}
-      <div className="p-2.5 sm:p-3.5 flex-1 flex flex-col justify-between gap-1.5 font-hatke-body bg-[#FFFFFF]">
-        {/* Row 1: Concise 2-line max clamped title */}
-        <h3 className="text-xs sm:text-sm font-black text-[#111827] group-hover:text-[#1F5C3A] transition-colors line-clamp-2 leading-snug font-hatke-title min-h-[2.25rem]">
+      {/* Below Photo Frame (left-aligned, 8px spacing rhythm) */}
+      <div className="mt-3 space-y-2 font-hatke-body">
+        {/* Row 1: Bold 1-line title */}
+        <h3 className="text-sm sm:text-base font-black text-[#1A1410] group-hover:text-[#1F5C3A] transition-colors line-clamp-1 font-hatke-title leading-snug">
           {product.name}
         </h3>
 
-        {/* Row 2: Compact Green rating pill + muted review count */}
-        <div className="flex items-center gap-1.5">
-          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#1F5C3A] text-[#FFFFFF] text-[10px] font-black leading-none tabular-nums">
-            <span>{product.rating.toFixed(1)}</span>
-            <Star className="w-2.5 h-2.5 fill-[#F4A62A] text-[#F4A62A]" />
-          </span>
-          <span className="text-[11px] font-semibold text-[#111827]/60 tabular-nums">
-            ({product.reviewCount})
-          </span>
-        </div>
-
-        {/* Row 3: Price Anchor (Bold price + strikethrough MRP + green discount) */}
-        <div className="flex items-baseline gap-1.5 flex-wrap tabular-nums pt-0.5">
-          <span className="text-sm sm:text-base font-black text-[#111827] font-hatke-title">
+        {/* Row 2: Price + MRP + % OFF */}
+        <div className="flex items-baseline gap-1.5 flex-wrap tabular-nums leading-none">
+          <span className="text-sm sm:text-base font-black text-[#1A1410]">
             {formatINR(product.price)}
           </span>
           {product.originalPrice && product.originalPrice > product.price && (
-            <span className="text-[11px] text-[#111827]/50 line-through font-medium">
+            <span className="text-[11px] sm:text-xs line-through text-[#1A1410]/50 font-semibold">
               {formatINR(product.originalPrice)}
             </span>
           )}
           {discountPct > 0 && (
-            <span className="text-[11px] font-black text-[#1F5C3A]">
-              {discountPct}% off
+            <span className="text-[11px] sm:text-xs font-black text-[#1F5C3A]">
+              {discountPct}% OFF
             </span>
           )}
         </div>
 
-        {/* Row 4: Clean single-line delivery microcopy */}
-        <div className="text-[11px] font-bold text-[#1A1410]/70 truncate">
-          {product.price >= FREE_SHIPPING_THRESHOLD_INR
-            ? 'Free delivery'
-            : 'Fast Kerala dispatch'}
+        {/* Row 3: Rating pill + count + delivery cue */}
+        <div className="flex items-center gap-1.5 text-[11px] leading-none whitespace-nowrap overflow-hidden">
+          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#1F5C3A] text-[#FFFFFF] text-[10px] font-black tabular-nums shrink-0">
+            <span>{product.rating.toFixed(1)}</span>
+            <Star className="w-2.5 h-2.5 fill-[#F4A62A] text-[#F4A62A]" />
+          </span>
+          <span className="font-semibold text-[#1A1410]/60 tabular-nums shrink-0">
+            ({product.reviewCount})
+          </span>
+          <span className="font-bold text-[#1A1410]/80 truncate">
+            {product.price >= FREE_SHIPPING_THRESHOLD_INR ? (
+              'Free delivery'
+            ) : (
+              <>
+                <span className="sm:hidden">Fast ship</span>
+                <span className="hidden sm:inline">Kerala dispatch</span>
+              </>
+            )}
+          </span>
         </div>
       </div>
     </Link>

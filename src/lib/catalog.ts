@@ -61,9 +61,10 @@ export function getPackVariants(product: Product): PackVariant[] {
 export function enrichProduct(product: Product): ProductEnriched {
   const slug = getProductSlug(product);
   const netQty =
-    product.specs?.['Capacity'] ||
-    product.specs?.['Pieces'] ||
     product.specs?.['Set'] ||
+    product.specs?.['Pieces'] ||
+    product.specs?.['Quantity'] ||
+    product.specs?.['Capacity'] ||
     '1 Unit';
 
   return {

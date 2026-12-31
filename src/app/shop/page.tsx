@@ -24,8 +24,8 @@ export default function ShopPage() {
       .catch(() => {});
   }, []);
 
-  const comboProducts = products.slice(0, 4);
-  const trendingProducts = products.slice(4);
+  const popularProducts = products.slice(0, 4);
+  const trendingProducts = products.slice(4, 8);
 
   return (
     <div className="min-h-screen bg-[#F6F2E9] text-[#1A1410] pb-20 md:pb-0">
@@ -88,14 +88,14 @@ export default function ShopPage() {
           UPI &amp; COD • Free Delivery ₹999+ • 7-Day Returns
         </div>
 
-        {/* Section 1: Best-Selling Combos */}
+        {/* Section 1: Most Popular Finds */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-lg sm:text-2xl font-black font-hatke-title text-[#1A1410]">
-              Best-Selling Combos
+              Most Popular Finds
             </h2>
             <Link
-              href="/category/combos"
+              href="/category/kitchen"
               className="min-h-[44px] inline-flex items-center gap-1 text-xs font-black text-[#1F5C3A] hover:underline"
             >
               View All
@@ -103,7 +103,7 @@ export default function ShopPage() {
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4 lg:gap-5">
-            {comboProducts.map((product) => (
+            {popularProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
@@ -123,7 +123,7 @@ export default function ShopPage() {
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4 lg:gap-5">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4 lg:gap-5">
             {trendingProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
