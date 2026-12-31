@@ -1602,8 +1602,8 @@ renderer.domElement.style.display = 'block';
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.shadowMap.autoUpdate = false;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
+renderer.toneMapping = THREE.AgXToneMapping;
+renderer.toneMappingExposure = 1.08;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 container.appendChild(renderer.domElement);
 
@@ -2039,11 +2039,57 @@ function applyLanternSSS(mat, scatterHex = 0xffaa44, sssStrength = 0.55) {
   mat.needsUpdate = true;
 }
 
-const pmrem = new THREE.PMREMGenerator(renderer);
-const envScene = new RoomEnvironment();
-scene.environment = pmrem.fromScene(envScene, 0.04).texture;
-scene.environmentIntensity = 0.28;
-pmrem.dispose();
+const skyPmrem = new THREE.PMREMGenerator(renderer);
+skyPmrem.compileEquirectangularShader();
+const skyEnvScene = new THREE.Scene();
+const skyEnvDome = new THREE.Mesh(
+  new THREE.SphereGeometry(40, 32, 20),
+  new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    uniforms: skyUniforms,
+    vertexShader: skyDome.material.vertexShader,
+    fragmentShader: `
+      precision highp float;
+      varying vec3 vDir;
+      uniform vec3 uTopColor;
+      uniform vec3 uOzoneColor;
+      uniform vec3 uMidColor;
+      uniform vec3 uHorizonColor;
+      uniform vec3 uSunDir;
+      uniform vec3 uSunColor;
+      uniform float uNightMix;
+      uniform float uDuskMix;
+      void main() {
+        vec3 d = normalize(vDir);
+        float y = d.y;
+        vec3 sky = mix(uHorizonColor, uMidColor, smoothstep(0.0, 0.24, max(y, 0.0)));
+        sky = mix(sky, uOzoneColor, smoothstep(0.18, 0.52, max(y, 0.0)));
+        sky = mix(sky, uTopColor, smoothstep(0.45, 0.92, max(y, 0.0)));
+        // Warm terracotta/cobble ground bounce below horizon for realistic lower-hemisphere reflections
+        vec3 groundCol = mix(uHorizonColor * 0.42, vec3(0.28, 0.20, 0.14), 0.55) * (1.0 - 0.72 * uNightMix);
+        vec3 col = mix(groundCol, sky, smoothstep(-0.18, 0.04, y));
+        float sunCos = max(dot(d, normalize(uSunDir)), 0.0);
+        col += uSunColor * (pow(sunCos, 18.0) * 0.55 + pow(sunCos, 160.0) * 2.2) * (1.0 - 0.85 * uNightMix);
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `
+  })
+);
+skyEnvScene.add(skyEnvDome);
+
+let lastIblHours = -999;
+let activeEnvRT = null;
+function updateDynamicSkyIBL(hours, force = false) {
+  if (!force && Math.abs(hours - lastIblHours) < 0.28) return;
+  lastIblHours = hours;
+  const nextRT = skyPmrem.fromScene(skyEnvScene, 0.02);
+  scene.environment = nextRT.texture;
+  if (activeEnvRT && activeEnvRT !== nextRT) activeEnvRT.dispose();
+  activeEnvRT = nextRT;
+}
+updateDynamicSkyIBL(17.65, true);
+scene.environmentIntensity = 0.62;
 
 // =========================================================================
 // 2. SHARED PROCEDURAL PBR TEXTURES & HELPERS (Cached, Proper ColorSpace)
@@ -2648,87 +2694,87 @@ const hatkeSignTex = createHatkeSignTex();
 
 const matLimestone = new THREE.MeshPhysicalMaterial({
   color: 0xebe1cc, map: limestonePBR.map, normalMap: limestonePBR.normalMap,
-  aoMap: limestonePBR.aoMap, aoMapIntensity: 0.72,
-  normalScale: new THREE.Vector2(0.55, 0.55), roughness: 0.90, envMapIntensity: 0.24
+  aoMap: limestonePBR.aoMap, aoMapIntensity: 0.78,
+  normalScale: new THREE.Vector2(0.68, 0.68), roughness: 0.88, envMapIntensity: 0.44
 });
-applyArchShader(matLimestone, { cornerAO: 0.22, fresnelStrength: 0.14 });
+applyArchShader(matLimestone, { cornerAO: 0.26, fresnelStrength: 0.14 });
 const matTrimStone = new THREE.MeshPhysicalMaterial({
   color: 0xdfd3b9, map: limestonePBR.map, normalMap: limestonePBR.normalMap,
-  aoMap: limestonePBR.aoMap, aoMapIntensity: 0.65,
-  normalScale: new THREE.Vector2(0.45, 0.45), roughness: 0.84, envMapIntensity: 0.26
+  aoMap: limestonePBR.aoMap, aoMapIntensity: 0.72,
+  normalScale: new THREE.Vector2(0.58, 0.58), roughness: 0.80, envMapIntensity: 0.46
 });
-applyArchShader(matTrimStone, { cornerAO: 0.20, fresnelStrength: 0.16 });
+applyArchShader(matTrimStone, { cornerAO: 0.24, fresnelStrength: 0.16 });
 const matInteriorPlaster = new THREE.MeshPhysicalMaterial({
   color: 0xf0e8d8, map: limestonePBR.map, normalMap: limestonePBR.normalMap,
-  aoMap: limestonePBR.aoMap, aoMapIntensity: 0.55,
-  normalScale: new THREE.Vector2(0.3, 0.3), roughness: 0.88, envMapIntensity: 0.22
+  aoMap: limestonePBR.aoMap, aoMapIntensity: 0.62,
+  normalScale: new THREE.Vector2(0.38, 0.38), roughness: 0.86, envMapIntensity: 0.40
 });
-applyArchShader(matInteriorPlaster, { isPlaster: true, stainStrength: 0.06, cornerAO: 0.20, fresnelStrength: 0.08 });
+applyArchShader(matInteriorPlaster, { isPlaster: true, stainStrength: 0.06, cornerAO: 0.24, fresnelStrength: 0.08 });
 const matForestGreen = new THREE.MeshPhysicalMaterial({
-  color: 0x154d30, roughness: 0.44, clearcoat: 0.24, clearcoatRoughness: 0.28, envMapIntensity: 0.32
+  color: 0x154d30, roughness: 0.36, clearcoat: 0.42, clearcoatRoughness: 0.22, envMapIntensity: 0.72
 });
-applyArchShader(matForestGreen, { cornerAO: 0.14, fresnelStrength: 0.20 });
+applyArchShader(matForestGreen, { cornerAO: 0.16, fresnelStrength: 0.22 });
 const matCreamWood = new THREE.MeshPhysicalMaterial({
-  color: 0xeee5d2, roughness: 0.48, clearcoat: 0.22
+  color: 0xeee5d2, roughness: 0.42, clearcoat: 0.34, clearcoatRoughness: 0.26, envMapIntensity: 0.58
 });
-applyArchShader(matCreamWood, { cornerAO: 0.14, fresnelStrength: 0.16 });
+applyArchShader(matCreamWood, { cornerAO: 0.16, fresnelStrength: 0.18 });
 const matOak = new THREE.MeshPhysicalMaterial({
-  map: oakPBR.map, normalMap: oakPBR.normalMap, normalScale: new THREE.Vector2(0.45, 0.45),
-  roughness: 0.56, clearcoat: 0.20, clearcoatRoughness: 0.32
+  map: oakPBR.map, normalMap: oakPBR.normalMap, normalScale: new THREE.Vector2(0.55, 0.55),
+  roughness: 0.48, clearcoat: 0.32, clearcoatRoughness: 0.26, envMapIntensity: 0.60
 });
-applyArchShader(matOak, { cornerAO: 0.16, fresnelStrength: 0.16 });
+applyArchShader(matOak, { cornerAO: 0.20, fresnelStrength: 0.16 });
 const matBeamOak = new THREE.MeshPhysicalMaterial({
-  map: beamOakPBR.map, normalMap: beamOakPBR.normalMap, normalScale: new THREE.Vector2(0.6, 0.6),
-  roughness: 0.72
+  map: beamOakPBR.map, normalMap: beamOakPBR.normalMap, normalScale: new THREE.Vector2(0.7, 0.7),
+  roughness: 0.66, envMapIntensity: 0.42
 });
-applyArchShader(matBeamOak, { cornerAO: 0.22, fresnelStrength: 0.12 });
+applyArchShader(matBeamOak, { cornerAO: 0.26, fresnelStrength: 0.12 });
 const matRattan = new THREE.MeshStandardMaterial({
-  map: rattanPBR.map, normalMap: rattanPBR.normalMap, normalScale: new THREE.Vector2(0.9, 0.9),
-  roughness: 0.88
+  map: rattanPBR.map, normalMap: rattanPBR.normalMap, normalScale: new THREE.Vector2(1.0, 1.0),
+  roughness: 0.86, envMapIntensity: 0.38
 });
 const matTileFrieze = new THREE.MeshPhysicalMaterial({
-  map: tileFriezeTex, roughness: 0.22, clearcoat: 0.65, clearcoatRoughness: 0.14
+  map: tileFriezeTex, roughness: 0.18, clearcoat: 0.82, clearcoatRoughness: 0.10, envMapIntensity: 0.85
 });
-const matCrateWood = new THREE.MeshStandardMaterial({ color: 0x9b6b3a, roughness: 0.82 });
-const matZinc = new THREE.MeshPhysicalMaterial({ color: 0x5c6366, roughness: 0.42, metalness: 0.65 });
-const matIron = new THREE.MeshStandardMaterial({ color: 0x1e2022, roughness: 0.42, metalness: 0.78 });
-const matBrass = new THREE.MeshStandardMaterial({ color: 0xd4a43b, roughness: 0.22, metalness: 0.90 });
-const matAntiqueBrass = new THREE.MeshStandardMaterial({ color: 0xb08a38, roughness: 0.32, metalness: 0.86 });
-const matChrome = new THREE.MeshStandardMaterial({ color: 0xdce0e4, roughness: 0.14, metalness: 0.95 });
-const matTerracotta = new THREE.MeshPhysicalMaterial({ color: 0xa24025, roughness: 0.78, clearcoat: 0.06, envMapIntensity: 0.25 });
-const matRoofDeck = new THREE.MeshStandardMaterial({ color: 0x4d1d10, roughness: 0.94 });
+const matCrateWood = new THREE.MeshStandardMaterial({ color: 0x9b6b3a, roughness: 0.80, envMapIntensity: 0.35 });
+const matZinc = new THREE.MeshPhysicalMaterial({ color: 0x5c6366, roughness: 0.36, metalness: 0.72, envMapIntensity: 0.85 });
+const matIron = new THREE.MeshStandardMaterial({ color: 0x1e2022, roughness: 0.36, metalness: 0.82, envMapIntensity: 0.80 });
+const matBrass = new THREE.MeshStandardMaterial({ color: 0xd4a43b, roughness: 0.18, metalness: 0.92, envMapIntensity: 1.08 });
+const matAntiqueBrass = new THREE.MeshStandardMaterial({ color: 0xb08a38, roughness: 0.28, metalness: 0.88, envMapIntensity: 0.95 });
+const matChrome = new THREE.MeshStandardMaterial({ color: 0xdce0e4, roughness: 0.10, metalness: 0.96, envMapIntensity: 1.15 });
+const matTerracotta = new THREE.MeshPhysicalMaterial({ color: 0xa24025, roughness: 0.74, clearcoat: 0.10, sheen: 0.22, envMapIntensity: 0.38 });
+const matRoofDeck = new THREE.MeshStandardMaterial({ color: 0x4d1d10, roughness: 0.92 });
 const matGlass = new THREE.MeshPhysicalMaterial({
-  color: 0xffffff, roughness: 0.05, metalness: 0.08,
-  transparent: true, opacity: 0.14, clearcoat: 1.0, depthWrite: false, envMapIntensity: 0.45
+  color: 0xffffff, roughness: 0.04, metalness: 0.10,
+  transparent: true, opacity: 0.16, clearcoat: 1.0, clearcoatRoughness: 0.04, depthWrite: false, envMapIntensity: 1.25
 });
 const neonSignMats = [];
 const matWarmGlow = new THREE.MeshStandardMaterial({
-  color: 0xffecc4, emissive: 0xffb347, emissiveIntensity: 1.85, roughness: 0.35
+  color: 0xffecc4, emissive: 0xffb347, emissiveIntensity: 1.95, roughness: 0.32
 });
-applyLanternSSS(matWarmGlow, 0xffb347, 0.45);
+applyLanternSSS(matWarmGlow, 0xffb347, 0.50);
 const matBulb = new THREE.MeshStandardMaterial({
-  color: 0xffffff, emissive: 0xffcf70, emissiveIntensity: 3.2, roughness: 0.15
+  color: 0xffffff, emissive: 0xffcf70, emissiveIntensity: 3.4, roughness: 0.14
 });
 const matUpperInterior = new THREE.MeshStandardMaterial({
-  color: 0xffdfaa, emissive: 0xe6942e, emissiveIntensity: 0.85, roughness: 0.90
+  color: 0xffdfaa, emissive: 0xe6942e, emissiveIntensity: 0.92, roughness: 0.88
 });
 const matWinAwning = new THREE.MeshPhysicalMaterial({
-  map: createAwningTex(10), roughness: 0.88, sheen: 0.26, sheenColor: new THREE.Color(0xf6f0e4), side: THREE.DoubleSide, envMapIntensity: 0.24
+  map: createAwningTex(10), roughness: 0.86, sheen: 0.42, sheenColor: new THREE.Color(0xf6f0e4), side: THREE.DoubleSide, envMapIntensity: 0.38
 });
 const matBrickWall = new THREE.MeshStandardMaterial({
   map: brickPBR.map, normalMap: brickPBR.normalMap,
-  aoMap: brickPBR.aoMap, aoMapIntensity: 0.72,
-  normalScale: new THREE.Vector2(0.8, 0.8),
-  roughness: 0.88, envMapIntensity: 0.28
+  aoMap: brickPBR.aoMap, aoMapIntensity: 0.78,
+  normalScale: new THREE.Vector2(0.88, 0.88),
+  roughness: 0.86, envMapIntensity: 0.42
 });
-applyArchShader(matBrickWall, { cornerAO: 0.24, fresnelStrength: 0.14 });
+applyArchShader(matBrickWall, { cornerAO: 0.28, fresnelStrength: 0.14 });
 const matPlasterWall = new THREE.MeshStandardMaterial({
   map: plasterPBR.map, normalMap: plasterPBR.normalMap,
-  aoMap: plasterPBR.aoMap, aoMapIntensity: 0.68,
-  normalScale: new THREE.Vector2(0.55, 0.55),
-  roughness: 0.92, envMapIntensity: 0.25
+  aoMap: plasterPBR.aoMap, aoMapIntensity: 0.74,
+  normalScale: new THREE.Vector2(0.65, 0.65),
+  roughness: 0.90, envMapIntensity: 0.40
 });
-applyArchShader(matPlasterWall, { isPlaster: true, stainStrength: 0.22, cornerAO: 0.24, fresnelStrength: 0.14 });
+applyArchShader(matPlasterWall, { isPlaster: true, stainStrength: 0.22, cornerAO: 0.28, fresnelStrength: 0.14 });
 
 const haloTex = cachedCanvasTex('halo', 64, 64, g => {
   const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -12128,20 +12174,20 @@ let lanternSwayGroup = null;
 const hemi = new THREE.HemisphereLight(0xffddb8, 0x5c4838, 0.56);
 scene.add(hemi);
 
-const sunKey = new THREE.DirectionalLight(0xffbe73, 2.85);
+const sunKey = new THREE.DirectionalLight(0xffbe73, 3.05);
 sunKey.position.set(14, 13, -22);
 sunKey.castShadow = true;
-const shadowSz = Math.min(window.innerWidth < 768 ? 1024 : (IS_EMBED_MODE ? 1536 : 2048), renderer.capabilities.maxTextureSize || 1024);
+const shadowSz = Math.min(window.innerWidth < 768 ? 1536 : 2048, renderer.capabilities.maxTextureSize || 2048);
 sunKey.shadow.mapSize.set(shadowSz, shadowSz);
-sunKey.shadow.radius = 4;
-sunKey.shadow.camera.left = -32;
-sunKey.shadow.camera.right = 32;
-sunKey.shadow.camera.top = 38;
-sunKey.shadow.camera.bottom = -38;
-sunKey.shadow.camera.near = 1.0;
-sunKey.shadow.camera.far = 135;
-sunKey.shadow.bias = -0.00035;
-sunKey.shadow.normalBias = 0.035;
+sunKey.shadow.radius = 2.6;
+sunKey.shadow.camera.left = -24;
+sunKey.shadow.camera.right = 24;
+sunKey.shadow.camera.top = 26;
+sunKey.shadow.camera.bottom = -26;
+sunKey.shadow.camera.near = 2.0;
+sunKey.shadow.camera.far = 115;
+sunKey.shadow.bias = -0.00028;
+sunKey.shadow.normalBias = 0.025;
 scene.add(sunKey);
 scene.add(sunKey.target);
 sunKey.target.position.set(0, 0.5, 1.5);
@@ -12158,13 +12204,13 @@ intLightBack.position.set(0, 1.98, -0.95);
 bldg.add(intLightFront, intLightBack);
 
 const TIME_STOPS = [
-  { h: 5.5,  top: '#0c1836', ozone: '#483b68', mid: '#9e5c6e', hor: '#e89570', fog: '#7c6266', fogD: 0.0072, sunC: '#ff9b62', sunI: 0.75, hemiS: '#9ab0d6', hemiG: '#382a24', hemiI: 0.42, rimC: '#5d7ab0', rimI: 0.28, rimFx: '#ffb88e', night: 0.62, dusk: 0.85, intI: 3.00, latI: 3.8, envI: 0.20, glow: 2.3, bulb: 3.4, rayStr: 0.16 },
-  { h: 6.8,  top: '#154292', ozone: '#4e7cc8', mid: '#d69fb6', hor: '#fce0be', fog: '#d8beaa', fogD: 0.0056, sunC: '#ffc98a', sunI: 2.25, hemiS: '#ffe5c4', hemiG: '#614d3b', hemiI: 0.58, rimC: '#b7cde8', rimI: 0.36, rimFx: '#ffd8a8', night: 0.04, dusk: 0.22, intI: 2.25, latI: 1.8, envI: 0.30, glow: 1.5, bulb: 2.2, rayStr: 0.28 },
-  { h: 12.5, top: '#1d62be', ozone: '#428cd8', mid: '#8ec4ef', hor: '#e6f3fc', fog: '#d5e4ef', fogD: 0.0032, sunC: '#fff6e6', sunI: 2.75, hemiS: '#eef6ff', hemiG: '#786752', hemiI: 0.78, rimC: '#cfe3f8', rimI: 0.48, rimFx: '#ffeecf', night: 0.00, dusk: 0.00, intI: 2.10, latI: 0.8, envI: 0.36, glow: 1.1, bulb: 1.8, rayStr: 0.16 },
-  { h: 16.2, top: '#2b5ea8', ozone: '#6d88b8', mid: '#cfa48e', hor: '#fad8a4', fog: '#dfc49c', fogD: 0.0052, sunC: '#ffcf8a', sunI: 2.85, hemiS: '#ffe6c4', hemiG: '#644e3c', hemiI: 0.56, rimC: '#9cb5dc', rimI: 0.32, rimFx: '#ffcf98', night: 0.00, dusk: 0.05, intI: 2.30, latI: 1.7, envI: 0.30, glow: 1.4, bulb: 2.3, rayStr: 0.30 },
-  { h: 17.65,top: '#3b528c', ozone: '#9b7b96', mid: '#e89b72', hor: '#ffc272', fog: '#e3b284', fogD: 0.0064, sunC: '#ffba6e', sunI: 3.05, hemiS: '#ffddb8', hemiG: '#5c4838', hemiI: 0.48, rimC: '#8ea8d4', rimI: 0.28, rimFx: '#ffbe7c', night: 0.04, dusk: 0.28, intI: 2.40, latI: 2.5, envI: 0.28, glow: 1.55, bulb: 2.5, rayStr: 0.34 },
-  { h: 18.6, top: '#181842', ozone: '#694484', mid: '#d67894', hor: '#f59e72', fog: '#6e5064', fogD: 0.0078, sunC: '#ff8e5a', sunI: 1.15, hemiS: '#7878a8', hemiG: '#2e2420', hemiI: 0.40, rimC: '#646ea4', rimI: 0.26, rimFx: '#df9476', night: 0.46, dusk: 1.00, intI: 3.25, latI: 4.0, envI: 0.19, glow: 2.3, bulb: 3.6, rayStr: 0.12 },
-  { h: 20.5, top: '#020510', ozone: '#060d20', mid: '#0c1630', hor: '#15203a', fog: '#0d1424', fogD: 0.0082, sunC: '#7898cc', sunI: 0.56, hemiS: '#394c70', hemiG: '#1d1815', hemiI: 0.36, rimC: '#4a628f', rimI: 0.26, rimFx: '#7090c8', night: 1.00, dusk: 0.00, intI: 3.85, latI: 5.0, envI: 0.14, glow: 2.9, bulb: 4.3, rayStr: 0.00 }
+  { h: 5.5,  top: '#0c1836', ozone: '#483b68', mid: '#9e5c6e', hor: '#e89570', fog: '#7c6266', fogD: 0.0068, sunC: '#ff9b62', sunI: 1.15, hemiS: '#9ab0d6', hemiG: '#382a24', hemiI: 0.34, rimC: '#5d7ab0', rimI: 0.18, rimFx: '#ffb88e', night: 0.62, dusk: 0.85, intI: 3.15, latI: 4.0, envI: 0.24, glow: 2.4, bulb: 3.6, rayStr: 0.18 },
+  { h: 6.8,  top: '#154292', ozone: '#4e7cc8', mid: '#d69fb6', hor: '#fce0be', fog: '#d8beaa', fogD: 0.0052, sunC: '#ffc98a', sunI: 3.35, hemiS: '#ffe5c4', hemiG: '#614d3b', hemiI: 0.42, rimC: '#b7cde8', rimI: 0.22, rimFx: '#ffd8a8', night: 0.04, dusk: 0.22, intI: 2.25, latI: 1.8, envI: 0.34, glow: 1.5, bulb: 2.3, rayStr: 0.30 },
+  { h: 12.5, top: '#1d62be', ozone: '#428cd8', mid: '#8ec4ef', hor: '#e6f3fc', fog: '#d5e4ef', fogD: 0.0028, sunC: '#fff6e6', sunI: 3.95, hemiS: '#eef6ff', hemiG: '#786752', hemiI: 0.54, rimC: '#cfe3f8', rimI: 0.26, rimFx: '#ffeecf', night: 0.00, dusk: 0.00, intI: 2.10, latI: 0.8, envI: 0.42, glow: 1.1, bulb: 1.8, rayStr: 0.16 },
+  { h: 16.2, top: '#2b5ea8', ozone: '#6d88b8', mid: '#cfa48e', hor: '#fad8a4', fog: '#dfc49c', fogD: 0.0046, sunC: '#ffcf8a', sunI: 4.05, hemiS: '#ffe6c4', hemiG: '#644e3c', hemiI: 0.40, rimC: '#9cb5dc', rimI: 0.20, rimFx: '#ffcf98', night: 0.00, dusk: 0.05, intI: 2.35, latI: 1.8, envI: 0.36, glow: 1.5, bulb: 2.4, rayStr: 0.32 },
+  { h: 17.65,top: '#3b528c', ozone: '#9b7b96', mid: '#e89b72', hor: '#ffc272', fog: '#e3b284', fogD: 0.0056, sunC: '#ffba6e', sunI: 4.25, hemiS: '#ffddb8', hemiG: '#5c4838', hemiI: 0.36, rimC: '#8ea8d4', rimI: 0.18, rimFx: '#ffbe7c', night: 0.04, dusk: 0.28, intI: 2.50, latI: 2.7, envI: 0.34, glow: 1.65, bulb: 2.6, rayStr: 0.36 },
+  { h: 18.6, top: '#181842', ozone: '#694484', mid: '#d67894', hor: '#f59e72', fog: '#6e5064', fogD: 0.0072, sunC: '#ff8e5a', sunI: 1.55, hemiS: '#7878a8', hemiG: '#2e2420', hemiI: 0.30, rimC: '#646ea4', rimI: 0.16, rimFx: '#df9476', night: 0.46, dusk: 1.00, intI: 3.35, latI: 4.2, envI: 0.22, glow: 2.4, bulb: 3.8, rayStr: 0.14 },
+  { h: 20.5, top: '#020510', ozone: '#060d20', mid: '#0c1630', hor: '#15203a', fog: '#0d1424', fogD: 0.0076, sunC: '#7898cc', sunI: 0.72, hemiS: '#394c70', hemiG: '#1d1815', hemiI: 0.26, rimC: '#4a628f', rimI: 0.16, rimFx: '#7090c8', night: 1.00, dusk: 0.00, intI: 3.95, latI: 5.2, envI: 0.16, glow: 3.0, bulb: 4.4, rayStr: 0.00 }
 ];
 
 const _cA = new THREE.Color(), _cB = new THREE.Color();
@@ -12218,15 +12264,16 @@ function setSunTime(hours) {
   sunKey.intensity = lerpNum(s0.sunI, s1.sunI);
   hemi.intensity = lerpNum(s0.hemiI, s1.hemiI);
   rimFill.intensity = lerpNum(s0.rimI, s1.rimI);
-  scene.environmentIntensity = lerpNum(s0.envI, s1.envI);
+  scene.environmentIntensity = lerpNum(s0.envI, s1.envI) * 1.45;
+  renderer.toneMappingExposure = 1.06 + 0.08 * lerpNum(s0.dusk, s1.dusk) + 0.10 * nightMix;
 
   const baseFog = lerpNum(s0.fogD, s1.fogD);
   scene.fog.density = fogDensityOverride !== null ? fogDensityOverride : baseFog * fogDensityScale;
 
-  // Solar arc over the bazaar alley: east morning (-X,-Z) -> high noon -> golden above Hatke right roof (+X,-Z)
+  // True Blender-accurate solar arc across the bazaar: East morning (-X) -> High Noon -> West golden hour (+X)
   const dayFrac = (h - 6.0) / 12.6;
   const elev = Math.sin(Math.max(-0.18, Math.min(1.18, dayFrac)) * Math.PI) * 1.18;
-  const az = -0.82 + Math.max(0, Math.min(1.2, dayFrac)) * 1.10; // at 17.65h -> az ≈ +0.20 rad, elev ≈ 0.278 rad
+  const az = -1.25 + Math.max(0, Math.min(1.2, dayFrac)) * 2.40;
   const cosE = Math.cos(elev);
   const sunDir = new THREE.Vector3(Math.sin(az) * cosE, Math.sin(elev), -Math.cos(az) * cosE).normalize();
 
@@ -12234,12 +12281,13 @@ function setSunTime(hours) {
   fxUniforms.uSunDir.value.copy(sunDir);
 
   if (nightMix < 0.85) {
-    // Keep shadow caster well outside 38m x 60m terraced slopes
-    const shadowY = Math.max(22.0, sunDir.y * 58.0);
-    sunKey.position.set(sunDir.x * 58.0, shadowY, sunDir.z * 58.0);
+    // Allow low morning/evening sun angles so long shadows sweep visibly across the cobblestone street
+    const shadowY = Math.max(6.8, sunDir.y * 54.0);
+    sunKey.position.set(sunDir.x * 54.0, shadowY, sunDir.z * 54.0);
   } else {
-    sunKey.position.set(-22, 34, 24);
+    sunKey.position.set(-20, 30, 22);
   }
+  if (typeof updateDynamicSkyIBL === 'function') updateDynamicSkyIBL(h);
 
   const intI = lerpNum(s0.intI, s1.intI);
   intLightFront.intensity = intI;
@@ -12373,9 +12421,9 @@ renderPass.render = (r, wb, rb, delta, maskActive) => {
 const sunRaysPass = new ShaderPass(SunRaysShader);
 const bloomPass = new UnrealBloomPass(
   new THREE.Vector2(Math.max(1, Math.floor(vpInit.w * 0.5)), Math.max(1, Math.floor(vpInit.h * 0.5))),
-  0.22,
-  0.55,
-  0.90
+  0.24,
+  0.50,
+  0.84
 );
 const outputPass = new OutputPass();
 
