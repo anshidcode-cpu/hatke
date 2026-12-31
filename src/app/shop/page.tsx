@@ -128,34 +128,58 @@ export default function ShopPage() {
         }}
       />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        {/* Compact Hero + Optional 3D Bazaar Banner */}
-        <div className="rounded-3xl bg-[#FFFFFF] border-2 border-[#1A1410] shadow-[5px_5px_0px_#1A1410] p-5 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="space-y-1.5">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+        {/* Balanced 2-Column Split Hero (Desktop) / Stacked (Mobile) */}
+        <div className="rounded-3xl bg-[#FFFFFF] border-2 border-[#1A1410] shadow-[5px_5px_0px_#1A1410] p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-7 space-y-3">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4A62A] border border-[#1A1410] text-[11px] font-black uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
               Kerala-First Desi Bazaar
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black font-hatke-title text-[#1A1410]">
+            <h1 className="text-2xl sm:text-4xl font-black font-hatke-title text-[#1A1410] leading-tight">
               Everyday Indian Finds, Built to Last
             </h1>
-            <p className="text-xs sm:text-sm font-medium text-[#1A1410]/75 max-w-xl">
+            <p className="text-xs sm:text-sm font-medium text-[#1A1410]/75 max-w-prose">
               Save an instant ₹50 on every Prepaid UPI order. Transparent pincode delivery dates shown before you pay.
             </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                href="#products"
+                className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#1F5C3A] text-white border-2 border-[#1A1410] shadow-[3px_3px_0px_#1A1410] text-xs sm:text-sm font-black inline-flex items-center gap-2 hover:bg-[#14462B]"
+              >
+                Shop Bestsellers
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/?replay3d=1"
+                onClick={() => {
+                  try {
+                    sessionStorage.removeItem('hatke_entered');
+                  } catch {}
+                }}
+                className="min-h-[44px] px-4 py-2.5 rounded-2xl bg-[#F6F2E9] text-[#1A1410] border-2 border-[#1A1410] shadow-[2px_2px_0px_#1A1410] text-xs sm:text-sm font-black inline-flex items-center gap-2 hover:bg-[#FCE3B0]"
+              >
+                <Eye className="w-4 h-4 text-[#1F5C3A]" />
+                Step Inside 3D Bazaar
+              </Link>
+            </div>
           </div>
-          <Link
-            href="/?replay3d=1"
-            onClick={() => {
-              try {
-                sessionStorage.removeItem('hatke_entered');
-              } catch {}
-            }}
-            className="shrink-0 min-h-[44px] px-4 py-2.5 rounded-2xl bg-[#1F5C3A] text-white border-2 border-[#1A1410] shadow-[3px_3px_0px_#1A1410] text-xs sm:text-sm font-black inline-flex items-center gap-2 hover:bg-[#14462B]"
-          >
-            <Eye className="w-4 h-4 text-[#F4A62A]" />
-            Step Inside Hatke Bazaar 3D
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+            {products.slice(0, 2).map((feat) => (
+              <Link
+                key={feat.id}
+                href={`/product/${getProductSlug(feat)}`}
+                className="group rounded-2xl bg-[#FAF8F0] border-2 border-[#1A1410] shadow-[3px_3px_0px_#1A1410] p-2.5 hover:-translate-y-0.5 transition-transform"
+              >
+                <div className="aspect-[4/3] rounded-xl overflow-hidden border border-[#1A1410] bg-white mb-2">
+                  <img src={feat.image} alt={feat.name} className="w-full h-full object-cover" />
+                </div>
+                <div className="text-xs font-black truncate">{feat.name}</div>
+                <div className="text-xs font-black text-[#1F5C3A]">₹{feat.price.toLocaleString('en-IN')}</div>
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* Product Grid */}
@@ -182,7 +206,7 @@ export default function ShopPage() {
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-6">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}

@@ -79,17 +79,17 @@ export default function ProductCard({ product, onSelect, onAddToCart, lang }: Pr
       </div>
 
       {/* Details Container */}
-      <div className="p-4 flex-1 flex flex-col justify-between font-hatke-body bg-[#FFFFFF]">
+      <div className="p-2.5 sm:p-4 flex-1 flex flex-col justify-between font-hatke-body bg-[#FFFFFF]">
         <div>
           {/* Category & Rating */}
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[10px] uppercase font-black tracking-wider text-[#1F5C3A]">
+          <div className="flex items-center justify-between gap-1 mb-1">
+            <span className="text-[9px] sm:text-[10px] uppercase font-black tracking-wider text-[#1F5C3A] truncate">
               {product.category}
             </span>
-            <div className="flex items-center gap-1 text-[#FACC15] text-xs font-black">
-              <Star className="w-3.5 h-3.5 fill-[#FACC15] text-[#111827]" />
+            <div className="flex items-center gap-0.5 sm:gap-1 text-[#FACC15] text-[10px] sm:text-xs font-black shrink-0">
+              <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-[#FACC15] text-[#111827]" />
               <span className="text-[#111827] font-bold">{product.rating}</span>
-              <span className="text-[#111827]/50 font-mono font-normal">({product.reviewCount})</span>
+              <span className="hidden sm:inline text-[#111827]/50 font-mono font-normal">({product.reviewCount})</span>
             </div>
           </div>
 
@@ -97,32 +97,32 @@ export default function ProductCard({ product, onSelect, onAddToCart, lang }: Pr
           <Link
             href={`/product/${getProductSlug(product)}`}
             onClick={(e) => e.stopPropagation()}
-            className="block"
+            className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A] rounded"
           >
-            <h3 className="text-base font-black text-[#111827] group-hover:text-[#1F5C3A] transition-colors line-clamp-1 mb-1 font-hatke-title">
+            <h3 className="text-xs sm:text-base font-black text-[#111827] group-hover:text-[#1F5C3A] transition-colors line-clamp-1 mb-1 font-hatke-title">
               {lang === 'ml' && product.nameMl ? product.nameMl : product.name}
             </h3>
           </Link>
 
-          <p className="text-xs text-[#111827]/75 line-clamp-2 leading-relaxed font-medium">
+          <p className="hidden sm:line-clamp-2 text-xs text-[#111827]/75 leading-relaxed font-medium">
             {lang === 'ml' && product.descriptionMl ? product.descriptionMl : product.description}
           </p>
         </div>
 
         {/* Pricing & Add to Cart */}
-        <div className="mt-4 pt-3 border-t border-[#111827]/15 flex items-center justify-between gap-2">
-          <div>
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-lg font-black text-[#111827] font-hatke-title">
+        <div className="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-[#111827]/15 flex items-center justify-between gap-1.5 sm:gap-2">
+          <div className="min-w-0">
+            <div className="flex items-baseline gap-1 flex-wrap">
+              <span className="text-sm sm:text-lg font-black text-[#111827] font-hatke-title">
                 {formatINR(product.price)}
               </span>
               {product.originalPrice && (
-                <span className="text-xs text-[#111827]/50 line-through font-mono">
+                <span className="text-[10px] sm:text-xs text-[#111827]/50 line-through font-mono">
                   {formatINR(product.originalPrice)}
                 </span>
               )}
             </div>
-            <span className="text-[10px] text-[#1F5C3A] font-bold block">
+            <span className="hidden sm:block text-[10px] text-[#1F5C3A] font-bold">
               ETA at checkout
             </span>
           </div>
@@ -130,22 +130,23 @@ export default function ProductCard({ product, onSelect, onAddToCart, lang }: Pr
           <button
             type="button"
             onClick={handleAdd}
-            className={`min-h-[44px] px-3.5 py-2 rounded-full font-black text-xs border-2 border-[#111827] transition-all flex items-center gap-1.5 cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap min-h-[38px] sm:min-h-[44px] px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full font-black text-[11px] sm:text-xs border-2 border-[#111827] transition-all flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A] ${
               added
                 ? 'bg-[#1F5C3A] text-white shadow-[1px_1px_0px_#111827]'
-                : 'bg-[#FACC15] text-[#111827] shadow-[2.5px_2.5px_0px_#111827] hover:bg-[#EAB308] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[0.5px_0.5px_0px_#111827]'
+                : 'bg-[#FACC15] text-[#111827] shadow-[2px_2px_0px_#111827] hover:bg-[#EAB308] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[0.5px_0.5px_0px_#111827]'
             }`}
             title="Add to Cart"
           >
             {added ? (
               <>
-                <Check className="w-3.5 h-3.5 stroke-[3]" />
+                <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]" />
                 <span>{lang === 'ml' ? 'ചേർത്തു' : 'Added'}</span>
               </>
             ) : (
               <>
-                <Plus className="w-3.5 h-3.5 stroke-[3]" />
-                <span>{lang === 'ml' ? 'സഞ്ചിയിൽ' : 'Add to cart'}</span>
+                <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]" />
+                <span className="sm:hidden">{lang === 'ml' ? 'ചേർക്കുക' : 'Add'}</span>
+                <span className="hidden sm:inline">{lang === 'ml' ? 'സഞ്ചിയിൽ' : 'Add to cart'}</span>
               </>
             )}
           </button>

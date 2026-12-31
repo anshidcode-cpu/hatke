@@ -393,7 +393,7 @@ export default function HomePage() {
 
             {/* Products Grid */}
             {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-6">
                 {filteredProducts.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -437,7 +437,7 @@ export default function HomePage() {
                     ? 'വ്യത്യസ്തത നമ്മുടെ ദേശിയിലാണ്.'
                     : 'Different is in our desi.'}
                 </h2>
-                <p className="text-sm sm:text-base text-[#111827]/85 font-medium leading-relaxed mb-6 font-hatke-body">
+                <p className="text-sm sm:text-base text-[#111827]/85 font-medium leading-relaxed mb-6 font-hatke-body max-w-prose">
                   {lang === 'ml'
                     ? 'നമ്മുടെ ലക്ഷ്യം ഓൺലൈനിലെ ഏറ്റവും വിശ്വസ്തവും സൗഹൃദപരവുമായ ദേശി സ്റ്റോർ ആവുക എന്നതാണ്: കൃത്യമായ വിലകൾ, വാങ്ങുന്നതിന് മുൻപേ കാണിക്കുന്ന ഡെലിവറി തീയതികൾ, ആളുകളെ "അരേ, കൊള്ളാമല്ലോ!" എന്ന് പറയിപ്പിക്കുന്ന കണ്ടെത്തലുകൾ.'
                     : 'Our vision is to be the friendliest desi store online: honest prices, real delivery dates, and finds that make people say "arre, nice!". Made for every Indian home. Launching first in Kerala.'}
