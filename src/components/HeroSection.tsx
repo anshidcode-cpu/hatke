@@ -284,28 +284,6 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
         progressBarRef.current.style.opacity = sceneHidden ? '0' : '1';
       }
 
-      const zone = p < 0.22 ? 0 : p < 0.48 ? 1 : p < 0.68 ? 2 : 3;
-      if (zone !== lastZoneRef.current && hudLocationTextRef.current) {
-        lastZoneRef.current = zone;
-        const isMl = langRef.current === 'ml';
-        hudLocationTextRef.current.textContent =
-          zone === 0
-            ? isMl
-              ? '🌄 ഹട്കെ താഴ്‌വര'
-              : '🌄 Hatke Valley'
-            : zone === 1
-              ? isMl
-                ? '🏮 വിളക്കുകളുടെ നിര'
-                : '🏮 Lantern Row & Bazaar'
-              : zone === 2
-                ? isMl
-                  ? '🌴 ഹട്കെ സ്റ്റോർ മുൻവശം'
-                  : '🌴 Hatke Storefront'
-                : isMl
-                  ? '✨ ഹട്കെയ്ക്കുള്ളിൽ'
-                  : '✨ Inside Hatke Store';
-      }
-
       setEmbedPaused(sceneHidden);
     };
 
@@ -494,49 +472,19 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
           </button>
         </div>
 
-        {/* Persistent Desi HUD */}
+        {/* Clean Non-Overlapping Skip to Store Pill (Bottom-Right during mid-scroll) */}
         <div
           ref={hudWrapperRef}
-          className="absolute top-4 left-4 right-4 flex items-center justify-between z-20 font-hatke-body transition-opacity duration-200"
+          className="absolute bottom-5 right-4 z-20 font-hatke-body transition-opacity duration-200"
           style={{ opacity: 0, pointerEvents: 'none' }}
         >
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F6F2E9] border-2 border-[#111827] text-[#1A1410] text-xs font-bold shadow-[2px_2px_0px_#111827]">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#1F5C3A] animate-pulse" />
-            <span ref={hudLocationTextRef}>
-              {lang === 'ml' ? '🌄 ഹട്കെ താഴ്‌വര' : '🌄 Hatke Valley'}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={cycleMood}
-              aria-label="Cycle bazaar time of day lighting"
-              className="p-2.5 rounded-full bg-[#F6F2E9] border-2 border-[#111827] text-[#1A1410] hover:bg-[#F4A62A] shadow-[2px_2px_0px_#111827] active:translate-x-[1px] active:translate-y-[1px] transition-colors cursor-pointer"
-              title={
-                mood === 'golden'
-                  ? 'Sunset Mode (Click for Daylight)'
-                  : mood === 'studio'
-                    ? 'Daylight Mode (Click for Night)'
-                    : 'Night Mode (Click for Sunset)'
-              }
-            >
-              {mood === 'golden' ? (
-                <Sunset className="w-4 h-4 text-[#1F5C3A]" />
-              ) : mood === 'studio' ? (
-                <Sun className="w-4 h-4 text-[#D97706]" />
-              ) : (
-                <Moon className="w-4 h-4 text-[#1A1410]" />
-              )}
-            </button>
-
-            <button
-              onClick={handleSkipToStore}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F4A62A] border-2 border-[#111827] text-[#1A1410] text-xs font-black tracking-wide shadow-[2.5px_2.5px_0px_#111827] hover:bg-[#E09214] active:translate-x-[1px] active:translate-y-[1px] transition-colors cursor-pointer font-hatke-body"
-            >
-              <ShoppingBag className="w-3.5 h-3.5" />
-              <span>{lang === 'ml' ? 'ഷോപ്പിലേക്ക്' : 'Skip to Store'}</span>
-            </button>
-          </div>
+          <button
+            onClick={handleSkipToStore}
+            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F4A62A] border-2 border-[#111827] text-[#1A1410] text-xs font-black tracking-wide shadow-[2.5px_2.5px_0px_#111827] hover:bg-[#E09214] active:translate-x-[1px] active:translate-y-[1px] transition-colors cursor-pointer font-hatke-body"
+          >
+            <ShoppingBag className="w-3.5 h-3.5" />
+            <span>{lang === 'ml' ? 'ഷോപ്പിലേക്ക്' : 'Skip to Store'}</span>
+          </button>
         </div>
 
         {/* Bottom Progress Line in Mango (GPU scaleX transform) */}
