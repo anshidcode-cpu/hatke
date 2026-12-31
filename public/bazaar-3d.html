@@ -13360,8 +13360,26 @@ window.__BAZAAR_QA__ = {
   })
 };
 
-// Initial atmosphere, sun & camera snap so first frame is immediately crisp
-setSunTime(17.65);
+// Initial atmosphere, sun & camera snap locked to the user's real local clock
+function getLocalSunHours() {
+  const d = new Date();
+  return d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600;
+}
+let manualTimeOverride = false;
+if (typeof sunSliderEl !== 'undefined' && sunSliderEl) {
+  sunSliderEl.addEventListener('input', () => { manualTimeOverride = true; }, { passive: true });
+}
+const origSetMood = setMood;
+setMood = function(mood) {
+  manualTimeOverride = true;
+  return origSetMood(mood);
+};
+setSunTime(getLocalSunHours());
+setInterval(() => {
+  if (!manualTimeOverride && !document.hidden) {
+    setSunTime(getLocalSunHours());
+  }
+}, 60000);
 setCamPreset('street');
 syncCamNow();
 renderer.shadowMap.needsUpdate = true;
