@@ -6,7 +6,6 @@ import HeroSection, { HeroProgressInfo } from '@/components/HeroSection';
 import FolderCategoryNav from '@/components/FolderCategoryNav';
 import CategoryStrip from '@/components/CategoryStrip';
 import CommerceFeed from '@/components/CommerceFeed';
-import Interactive3DShowcase from '@/components/Interactive3DShowcase';
 import ProductCard from '@/components/ProductCard';
 import ProductDetailModal from '@/components/ProductDetailModal';
 import CartDrawer from '@/components/CartDrawer';
@@ -262,15 +261,6 @@ export default function HomePage() {
               const el = document.getElementById('products');
               if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
-            lang={lang}
-          />
-
-          {/* 3. 3D Interactive Turntable */}
-          <Interactive3DShowcase
-            products={products}
-            onAddToCart={(p) => handleAddToCart(p, 1)}
-            onInstantBuy={(p) => handleBuyNow(p, 1)}
-            onSelectProduct={(p) => setSelectedProduct(p)}
             lang={lang}
           />
 

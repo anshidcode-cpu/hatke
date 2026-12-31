@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { CategoryFolder, Product } from '@/lib/types';
+import AthangudiTileBanner from '@/components/AthangudiTileBanner';
 import { ChevronLeft, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
 
 interface FolderCategoryNavProps {
@@ -127,15 +128,9 @@ export default function FolderCategoryNav({
       id="categories"
       className="relative py-10 sm:py-16 bg-[#FAF8F0] text-[#111827] border-b-2 border-[#111827] scroll-mt-24 select-none"
     >
-      {/* Official Edition 03 Leaf & Coconut Scalloped Awning (PDF p.32 & Storefront Mockup) */}
-      <div className="w-full h-5 sm:h-6 flex overflow-hidden border-b-2 border-[#111827] bg-[#F6F2E9]">
-        {Array.from({ length: 48 }).map((_, i) => (
-          <div
-            key={i}
-            className="flex-1 min-w-[22px] h-full rounded-b-full border-x border-[#111827]/15"
-            style={{ backgroundColor: i % 2 === 0 ? '#1F5C3A' : '#F6F2E9' }}
-          />
-        ))}
+      {/* Moving Athangudi Indian Heritage Pattern Ribbon across top */}
+      <div className="absolute top-0 left-0 right-0 z-10">
+        <AthangudiTileBanner height={24} />
       </div>
 
       <div className="max-w-4xl mx-auto px-3 sm:px-6 pt-5 font-hatke-body">

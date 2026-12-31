@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { Product } from '@/lib/types';
-import { X, Star, Eye, ShoppingBag, Check, Sparkles, ShieldCheck, Truck, RotateCcw, MapPin, Heart } from 'lucide-react';
+import { X, Star, Eye, ShoppingBag, Check, Sparkles, ShieldCheck, Truck, RotateCcw, MapPin, Heart, Box, ArrowRight } from 'lucide-react';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -126,12 +127,13 @@ export default function ProductDetailModal({
                   className="w-full h-full object-contain drop-shadow-sm"
                 />
 
-                {product.is3dAvailable && (
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#1F5C3A] text-white border-2 border-[#111827] text-xs font-black tracking-wider flex items-center gap-1.5 shadow-[1.5px_1.5px_0px_#111827]">
-                    <Eye className="w-3.5 h-3.5 text-[#F4A62A]" />
-                    <span>360° WORKSHOP READY</span>
-                  </div>
-                )}
+                <Link
+                  href={`/inspect/${product.id}`}
+                  className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#1F5C3A] hover:bg-[#17482D] text-white border-2 border-[#111827] text-xs font-black tracking-wider flex items-center gap-1.5 shadow-[1.5px_1.5px_0px_#111827] transition-colors"
+                >
+                  <Eye className="w-3.5 h-3.5 text-[#F4A62A]" />
+                  <span>{product.is3dAvailable ? '3D INSPECT READY' : '3D PARTS VIEW'}</span>
+                </Link>
 
                 {product.traditionalArtTag && (
                   <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#F4A62A] text-[#1A1410] border-2 border-[#111827] text-xs font-black shadow-[1.5px_1.5px_0px_#111827] flex items-center gap-1.5">
@@ -140,6 +142,29 @@ export default function ProductDetailModal({
                   </div>
                 )}
               </div>
+
+              {/* Dedicated 3D Inspection & Parts Breakdown Trigger */}
+              <Link
+                href={`/inspect/${product.id}`}
+                className="w-full py-3 px-4 rounded-xl bg-[#1F5C3A] hover:bg-[#17482D] text-[#FFFFFF] border-2 border-[#111827] shadow-[3px_3px_0px_#111827] active:translate-x-[1px] active:translate-y-[1px] transition-all flex items-center justify-between gap-3 cursor-pointer"
+              >
+                <span className="flex items-center gap-2.5">
+                  <span className="w-8 h-8 rounded-lg bg-[#F4A62A] text-[#1A1410] border border-[#111827] flex items-center justify-center shrink-0">
+                    <Box className="w-4 h-4 stroke-[2.5]" />
+                  </span>
+                  <span className="text-left">
+                    <span className="block text-xs font-black tracking-wide uppercase">
+                      {lang === 'ml' ? '3D മോഡലും എല്ലാ ഭാഗങ്ങളും കാണുക' : 'Inspect 3D Model & Parts'}
+                    </span>
+                    <span className="block text-[10px] font-medium text-[#FCE3B0]">
+                      {lang === 'ml'
+                        ? '360° തിരിക്കുക • ഭാഗങ്ങൾ പൊളിച്ചു പരിശോധിക്കുക'
+                        : 'Rotate 3D model, explode assembly & tap parts to inspect'}
+                    </span>
+                  </span>
+                </span>
+                <ArrowRight className="w-4 h-4 text-[#F4A62A] shrink-0 stroke-[2.5]" />
+              </Link>
 
               {/* Trust Badges */}
               <div className="grid grid-cols-3 gap-2 text-center font-hatke-body">
