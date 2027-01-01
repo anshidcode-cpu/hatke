@@ -39,7 +39,7 @@ export default function ShopPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-8 items-center">
           <div className="lg:col-span-7 flex flex-col items-start">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4A62A] border-2 border-[#1A1410] text-xs font-hatke-label font-bold uppercase tracking-wider text-[#1A1410] mb-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4A62A] border border-[#1A1410] text-xs font-hatke-label font-bold uppercase tracking-wider text-[#1A1410] mb-2">
               <Sparkles className="w-3.5 h-3.5" />
               HAR CHEEZ, THODA SHOKH
             </span>
@@ -52,13 +52,16 @@ export default function ShopPage() {
             <div className="mt-4 w-full lg:w-auto">
               <Link
                 href="/?replay=1"
-                style={{ WebkitTapHighlightColor: 'transparent' }}
-                className="w-full lg:w-auto inline-flex flex-col items-center justify-center gap-1 rounded-2xl bg-[#F4A62A] text-[#1A1410] border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] px-8 py-3.5 min-h-[54px] hover:bg-[#f7b74c] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#1A1410] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A]"
+                style={{
+                  WebkitTapHighlightColor: 'transparent',
+                  boxShadow: '3px 3px 0px #F3C878, 4px 4px 0px #1A1410',
+                }}
+                className="w-full lg:w-auto inline-flex flex-col items-center justify-center gap-1 rounded-3xl bg-[#F4A62A] text-[#1F5C3A] border border-[#1A1410] px-8 py-3.5 min-h-[56px] hover:bg-[#f7b74c] active:translate-x-[2px] active:translate-y-[2px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A]"
               >
-                <span className="text-[24px] sm:text-[26px] font-hatke-utsav-shadow font-normal leading-none text-[#1F5C3A]">
+                <span className="text-[25px] sm:text-[27px] font-hatke-utsav-fill font-normal leading-none text-[#1F5C3A]">
                   Unfold the story
                 </span>
-                <span className="text-xs font-hatke-label font-bold uppercase tracking-wider text-[#1A1410]/85 leading-none">
+                <span className="text-xs font-hatke-label font-bold uppercase tracking-wider text-[#1A1410] leading-none">
                   INTERACTIVE 3D
                 </span>
               </Link>
