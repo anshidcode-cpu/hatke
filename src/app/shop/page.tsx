@@ -74,7 +74,7 @@ export default function ShopPage() {
       </section>
 
       {/* Full-Width Real Kasavu Pattern Divider */}
-      <AthangudiTileBanner height={32} className="my-4 sm:my-6" />
+      <AthangudiTileBanner height={28} className="my-4 sm:my-6" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 space-y-6">
         {/* Mobile Hero Product Row (pure Coconut background, no wrapper tray) */}
