@@ -211,21 +211,23 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
           <div className="flex md:hidden items-center gap-2 shrink-0">
             <Link
               href="/account"
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F6F2E9] border border-[#111827] text-[10px] font-black text-[#111827]"
+              className="inline-flex items-center gap-1 px-3 min-h-[44px] rounded-full bg-[#F6F2E9] border-2 border-[#1A1410] text-xs font-black text-[#1A1410]"
+              style={{ WebkitTapHighlightColor: 'transparent' }}
             >
-              <MapPin className="w-3 h-3 text-[#1F5C3A]" />
+              <MapPin className="w-3.5 h-3.5 text-[#1F5C3A]" />
               <span>Kochi</span>
             </Link>
             <Link
               href="/wishlist"
               aria-label="Wishlist"
-              className="relative w-10 h-10 rounded-xl bg-[#F6F2E9] border-2 border-[#111827] flex items-center justify-center text-[#111827]"
+              className="relative w-11 h-11 rounded-xl bg-[#F6F2E9] border-2 border-[#1A1410] flex items-center justify-center text-[#1A1410]"
+              style={{ WebkitTapHighlightColor: 'transparent' }}
             >
               <Heart
                 className={`w-4 h-4 ${syncedWishlistCount > 0 ? 'fill-[#1F5C3A] text-[#1F5C3A]' : ''}`}
               />
               {syncedWishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#F4A62A] text-[#111827] border border-[#111827] text-[9px] font-black flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#F4A62A] text-[#1A1410] border-2 border-[#1A1410] text-[10px] font-black flex items-center justify-center">
                   {syncedWishlistCount}
                 </span>
               )}
