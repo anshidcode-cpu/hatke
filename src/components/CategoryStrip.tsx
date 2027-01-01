@@ -29,8 +29,8 @@ const CATEGORIES = [
 export default function CategoryStrip({ activeSlug }: CategoryStripProps) {
   return (
     <div className="w-full bg-[#FFFFFF] border-b-2 border-[#1A1410] select-none font-hatke-body">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
-        <div className="flex items-start justify-between sm:justify-around gap-3 overflow-x-auto scrollbar-none">
+      <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-2">
+        <div className="grid grid-cols-5 gap-1 sm:flex sm:items-start sm:justify-around sm:gap-3">
           {CATEGORIES.map((cat) => {
             const Icon = cat.icon;
             const isActive = activeSlug === cat.slug;
@@ -38,10 +38,10 @@ export default function CategoryStrip({ activeSlug }: CategoryStripProps) {
               <Link
                 key={cat.slug}
                 href={`/category/${cat.slug}`}
-                className="group shrink-0 flex flex-col items-center justify-center gap-1.5 min-w-[68px] min-h-[44px] py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A] rounded-xl"
+                className="group flex flex-col items-center justify-center gap-1 min-w-0 min-h-[44px] py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A] rounded-xl"
               >
                 <div
-                  className={`w-12 h-12 rounded-2xl border-2 flex items-center justify-center transition-transform group-hover:-translate-y-0.5 ${
+                  className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl border-2 flex items-center justify-center transition-transform group-hover:-translate-y-0.5 ${
                     isActive
                       ? 'border-[#1F5C3A] ring-2 ring-[#F4A62A] shadow-[2px_2px_0px_#1A1410]'
                       : 'border-[#1A1410] shadow-[2px_2px_0px_#1A1410]'
@@ -51,7 +51,7 @@ export default function CategoryStrip({ activeSlug }: CategoryStripProps) {
                   <Icon className="w-5 h-5 text-[#1A1410] stroke-[2]" />
                 </div>
                 <span
-                  className={`text-xs text-center leading-tight whitespace-nowrap ${
+                  className={`text-[10.5px] sm:text-xs text-center leading-tight whitespace-nowrap tracking-tight ${
                     isActive ? 'font-black text-[#1F5C3A]' : 'font-bold text-[#1A1410]'
                   }`}
                 >

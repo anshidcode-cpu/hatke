@@ -49,11 +49,11 @@ export default function ShopPage() {
             <p className="mt-3 text-sm sm:text-[15px] font-medium text-[#1A1410]/85 leading-[1.5] max-w-[42ch]">
               Save an instant ₹50 on every Prepaid UPI order. Live pincode delivery dates shown before you pay.
             </p>
-            <div className="mt-4">
+            <div className="mt-4 w-full lg:w-auto">
               <Link
                 href="/?replay=1"
                 style={{ WebkitTapHighlightColor: 'transparent' }}
-                className="inline-flex flex-col items-center justify-center gap-1 rounded-full bg-[#F4A62A] text-[#1A1410] border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] px-8 py-3.5 min-h-[54px] hover:bg-[#f7b74c] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#1A1410] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A]"
+                className="w-full lg:w-auto inline-flex flex-col items-center justify-center gap-1 rounded-2xl bg-[#F4A62A] text-[#1A1410] border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] px-8 py-3.5 min-h-[54px] hover:bg-[#f7b74c] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#1A1410] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A]"
               >
                 <span className="text-[20px] sm:text-[22px] font-black leading-none text-[#1A1410]">
                   Unfold the story
