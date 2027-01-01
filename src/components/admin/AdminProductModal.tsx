@@ -115,11 +115,11 @@ export default function AdminProductModal({
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#1f5c3a]" />
               <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold text-[#211a16]">
-                {editingProduct ? 'Edit Hatke Product' : 'Add New Hatke Product'}
+                {editingProduct ? 'Edit Shokh Product' : 'Add New Shokh Product'}
               </h3>
             </div>
             <p className="text-xs text-[#707971] mt-0.5">
-              List a new product to your Hatke catalog
+              List a new product to your Shokh catalog
             </p>
           </div>
           <button
@@ -179,7 +179,7 @@ export default function AdminProductModal({
                 className="w-full bg-[#fff8f5] border border-[#c0c9bf] rounded-xl px-3 py-2 text-xs font-semibold focus:border-[#1f5c3a] focus:outline-none"
               >
                 <option value="New find">New find</option>
-                <option value="Only at Hatke">Only at Hatke</option>
+                <option value="Only at Shokh">Only at Shokh</option>
                 <option value="Viral on reels">Viral on reels</option>
                 <option value="Kerala Special">Kerala Special</option>
                 <option value="Vishu Special">Vishu Special</option>

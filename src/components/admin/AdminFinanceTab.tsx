@@ -75,7 +75,7 @@ export default function AdminFinanceTab() {
       const dummyContent =
         type === 'csv'
           ? 'Cluster,Units,Revenue,COGS,Ads,Margin,GST\nMalabar Spice,1420,482000,192800,42000,51.2%,Verified'
-          : 'Hatke Store - Chartered Accountant Audit Signed by Menon & Associates, Ernakulam.';
+          : 'Shokh Store - Chartered Accountant Audit Signed by Menon & Associates, Ernakulam.';
       const blob = new Blob([dummyContent], {
         type: type === 'csv' ? 'text/csv' : 'application/pdf',
       });

@@ -2,20 +2,20 @@ import React from 'react';
 import LegalPageLayout from '@/components/LegalPageLayout';
 
 export const metadata = {
-  title: 'Terms & Conditions | Hatke',
-  description: 'Terms governing purchases, pricing, COD verification, and Indian consumer jurisdiction on Hatke.',
+  title: 'Terms & Conditions | Shokh',
+  description: 'Terms governing purchases, pricing, COD verification, and Indian consumer jurisdiction on Shokh.',
 };
 
 export default function TermsPage() {
   return (
     <LegalPageLayout
       title="Terms & Conditions"
-      subtitle="Clear, fair terms for shopping on Hatke Bazaar Crafts."
+      subtitle="Clear, fair terms for shopping on Shokh Bazaar Crafts."
     >
       <section className="space-y-2">
         <h2 className="text-base font-black text-[#111827]">1. Orders &amp; Pricing</h2>
         <p>
-          All prices listed on Hatke are in Indian Rupees (INR) and are inclusive of applicable GST. Orders above ₹999 qualify for free shipping; orders below ₹999 carry a flat ₹99 shipping charge.
+          All prices listed on Shokh are in Indian Rupees (INR) and are inclusive of applicable GST. Orders above ₹999 qualify for free shipping; orders below ₹999 carry a flat ₹99 shipping charge.
         </p>
       </section>
       <section className="space-y-2">

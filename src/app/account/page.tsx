@@ -48,7 +48,7 @@ export default function AccountHubPage() {
             </div>
             <div>
               <h1 className="text-lg sm:text-xl font-black font-hatke-title">
-                Namaskaram, Hatke Shopper!
+                Namaskaram, Shokh Shopper!
               </h1>
               <p className="text-xs font-semibold text-[#1A1410]/70">
                 Express Guest Checkout &amp; Order Tracking

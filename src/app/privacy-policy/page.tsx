@@ -2,8 +2,8 @@ import React from 'react';
 import LegalPageLayout from '@/components/LegalPageLayout';
 
 export const metadata = {
-  title: 'Privacy Policy | Hatke',
-  description: 'How Hatke collects, uses, and protects your order, phone, and payment information.',
+  title: 'Privacy Policy | Shokh',
+  description: 'How Shokh collects, uses, and protects your order, phone, and payment information.',
 };
 
 export default function PrivacyPolicyPage() {
@@ -16,13 +16,13 @@ export default function PrivacyPolicyPage() {
       <section className="space-y-2">
         <h2 className="text-base font-black text-[#111827]">1. Information We Collect</h2>
         <p>
-          When you place an order or check delivery availability on Hatke, we collect only what is needed to fulfill your parcel: your Name, 10-digit Mobile Number, Delivery Address, PIN Code, and optional Email address.
+          When you place an order or check delivery availability on Shokh, we collect only what is needed to fulfill your parcel: your Name, 10-digit Mobile Number, Delivery Address, PIN Code, and optional Email address.
         </p>
       </section>
       <section className="space-y-2">
         <h2 className="text-base font-black text-[#111827]">2. Payment Security</h2>
         <p>
-          All online UPI, Card, and NetBanking payments are processed via PCI-DSS compliant Indian payment gateways (Razorpay). Hatke never stores your UPI PIN, card numbers, or banking credentials on our servers.
+          All online UPI, Card, and NetBanking payments are processed via PCI-DSS compliant Indian payment gateways (Razorpay). Shokh never stores your UPI PIN, card numbers, or banking credentials on our servers.
         </p>
       </section>
       <section className="space-y-2">

@@ -16,10 +16,10 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const { slug } = await params;
   const product = findProductBySlug(slug);
   if (!product) {
-    return { title: 'Product Not Found • Hatke' };
+    return { title: 'Product Not Found • Shokh' };
   }
 
-  const title = `${product.name} — ₹${product.price.toLocaleString('en-IN')} | Hatke`;
+  const title = `${product.name} — ₹${product.price.toLocaleString('en-IN')} | Shokh`;
   const description = `${product.benefitHeadline} UPI & COD available across India. Free delivery on ₹999+.`;
 
   return {
@@ -60,7 +60,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     sku: product.id,
     brand: {
       '@type': 'Brand',
-      name: 'Hatke',
+      name: 'Shokh',
     },
     offers: {
       '@type': 'Offer',

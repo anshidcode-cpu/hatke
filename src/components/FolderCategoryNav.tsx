@@ -336,7 +336,7 @@ export default function FolderCategoryNav({
             <div className="-mb-5 mr-1 sm:mr-3 z-20 rotate-6">
               <img
                 src="/brand/hatke-seal-mango.png"
-                alt="Har cheez, thoda hatke"
+                alt="Har cheez, thoda shokh"
                 className="w-14 h-14 sm:w-16 sm:h-16 object-contain drop-shadow-sm"
               />
             </div>

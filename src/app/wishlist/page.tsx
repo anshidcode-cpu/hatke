@@ -58,7 +58,7 @@ export default function WishlistPage() {
               href="/shop"
               className="inline-flex min-h-[44px] items-center px-6 rounded-2xl bg-[#1F5C3A] text-white border-2 border-[#111827] text-xs font-black"
             >
-              Explore Hatke Finds →
+              Explore Shokh Finds →
             </Link>
           </div>
         ) : (

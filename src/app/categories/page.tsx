@@ -27,7 +27,7 @@ const CATEGORY_LIST = [
   { slug: 'combos', label: 'Combos', desc: 'Curated value bundles & gift sets', icon: Layers, tint: '#F4A62A' },
   { slug: 'under-499', label: 'Under ₹499', desc: 'Pocket-friendly everyday picks', icon: Tag, tint: '#DCFCE7' },
   { slug: '3d-ready', label: '360° Ready', desc: 'Inspect in interactive 3D', icon: Eye, tint: '#FEF08A' },
-  { slug: 'all', label: 'All Finds', desc: 'Browse the complete Hatke catalog', icon: Layers, tint: '#F6F2E9' },
+  { slug: 'all', label: 'All Finds', desc: 'Browse the complete Shokh catalog', icon: Layers, tint: '#F6F2E9' },
 ];
 
 function filterBySlug(slug: string) {

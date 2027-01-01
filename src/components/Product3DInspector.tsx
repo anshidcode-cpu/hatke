@@ -166,7 +166,7 @@ export default function Product3DInspector({ productId }: Product3DInspectorProp
     controls.update();
     controlsRef.current = controls;
 
-    // Warm Hatke Studio Lighting + Ground Contact Shadow
+    // Warm Shokh Studio Lighting + Ground Contact Shadow
     const hemi = new THREE.HemisphereLight(0xfff9ee, 0xd8cdb8, 0.7);
     scene.add(hemi);
 
@@ -358,8 +358,8 @@ export default function Product3DInspector({ productId }: Product3DInspectorProp
             </Link>
 
             <Link href="/" className="hidden sm:flex items-center gap-2 shrink-0">
-              <img src="/brand/k-symbol-mango.png" alt="Hatke" className="w-8 h-8 rounded-lg object-contain" />
-              <img src="/brand/wordmark-leaf.png" alt="Hatke" className="h-6 w-auto object-contain" />
+              <img src="/brand/k-symbol-mango.png" alt="Shokh" className="w-8 h-8 rounded-lg object-contain" />
+              <span className="font-hatke-title font-extrabold text-2xl leading-none tracking-[-0.02em] text-[#1F5C3A]">Shokh</span>
             </Link>
           </div>
 

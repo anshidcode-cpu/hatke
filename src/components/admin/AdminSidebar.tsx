@@ -114,25 +114,21 @@ export default function AdminSidebar({
             <Link
               href="/"
               className="flex flex-col group cursor-pointer"
-              title="Return to Hatke Storefront"
+              title="Return to Shokh Storefront"
             >
               <div className="flex items-center gap-2">
                 <img
                   src="/brand/k-symbol-mango.png"
-                  alt="Hatke"
+                  alt="Shokh"
                   className="w-7 h-7 object-contain"
                 />
-                <img
-                  src="/brand/wordmark-white.png"
-                  alt="Hatke"
-                  className="h-6 w-auto object-contain"
-                />
+                <span className="font-hatke-title font-extrabold text-2xl leading-none tracking-[-0.02em] text-white">Shokh</span>
                 <span className="bg-[#F4A62A] text-[#1A1410] text-[10px] font-['Bricolage_Grotesque'] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-[1px_1px_0px_#1A1410]">
                   Admin
                 </span>
               </div>
               <p className="font-['DM_Sans'] text-xs text-[#94d2a7] mt-1 leading-snug">
-                Har cheez, thoda hatke.
+                Har cheez, thoda shokh.
               </p>
             </Link>
 
