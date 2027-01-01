@@ -51,8 +51,8 @@ export default function CategoryStrip({ activeSlug }: CategoryStripProps) {
                   <Icon className="w-5 h-5 text-[#1A1410] stroke-[2]" />
                 </div>
                 <span
-                  className={`text-[10.5px] sm:text-xs text-center leading-tight whitespace-nowrap tracking-tight ${
-                    isActive ? 'font-black text-[#1F5C3A]' : 'font-bold text-[#1A1410]'
+                  className={`font-hatke-label text-[10.5px] sm:text-xs text-center leading-tight whitespace-nowrap tracking-tight ${
+                    isActive ? 'font-bold text-[#1F5C3A]' : 'font-semibold text-[#1A1410]'
                   }`}
                 >
                   {cat.label}
