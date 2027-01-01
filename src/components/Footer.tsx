@@ -51,21 +51,19 @@ export default function Footer({ lang, onSelectCategory }: FooterProps) {
           {/* Brand Column: Official Wordmark & Seal */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-4">
-              <img
-                src="/brand/wordmark-mango.png"
-                alt="Hatke"
-                className="h-11 sm:h-12 w-auto object-contain"
-              />
+              <span className="font-hatke-title font-extrabold text-3xl sm:text-4xl leading-none tracking-[-0.02em] text-[#F4A62A]">
+                Shokh
+              </span>
               <img
                 src="/brand/hatke-seal-mango.png"
-                alt="Har cheez, thoda hatke"
+                alt="Har cheez, thoda shokh"
                 className="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0"
               />
             </div>
             <p className="text-sm font-bold text-[#FCE3B0] max-w-prose">
               {lang === 'ml'
-                ? 'ഓരോന്നും, ഇത്തിരി ഹട്കെ.'
-                : 'Har cheez, thoda hatke. Useful everyday Indian finds, picked with a smile.'}
+                ? 'ഓരോന്നും, ഇത്തിരി ഷോഖ്.'
+                : 'Har cheez, thoda shokh. Useful everyday Indian finds, picked with a smile.'}
             </p>
           </div>
 
@@ -135,7 +133,7 @@ export default function Footer({ lang, onSelectCategory }: FooterProps) {
               </button>
             </div>
             <p className="text-[11px] text-[#F6F2E9]/80 lg:text-right">
-              © 2026 Hatke Bazaar Crafts • Kochi, Kerala.
+              © 2026 Shokh Bazaar Crafts • Kochi, Kerala.
             </p>
           </div>
         </div>

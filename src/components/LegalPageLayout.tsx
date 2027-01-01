@@ -19,8 +19,8 @@ export default function LegalPageLayout({
       <header className="sticky top-0 z-30 bg-[#FFFFFF] border-b-2 border-[#111827] px-4 sm:px-6 py-3">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
           <Link href="/shop" className="flex items-center gap-2 group">
-            <img src="/brand/k-symbol-mango.png" alt="Hatke" className="w-8 h-8 object-contain" />
-            <img src="/brand/wordmark-leaf.png" alt="Hatke" className="h-6 w-auto object-contain" />
+            <img src="/brand/k-symbol-mango.png" alt="Shokh" className="w-8 h-8 object-contain" />
+            <span className="font-hatke-title font-extrabold text-2xl leading-none tracking-[-0.02em] text-[#1F5C3A]">Shokh</span>
           </Link>
           <Link
             href="/shop"
@@ -36,7 +36,7 @@ export default function LegalPageLayout({
         <div className="rounded-3xl bg-[#FFFFFF] border-2 border-[#111827] shadow-[5px_5px_0px_#111827] p-6 sm:p-10">
           <div className="mb-6 pb-5 border-b-2 border-[#111827]/15">
             <span className="inline-block px-3 py-1 rounded-full bg-[#1F5C3A] text-[#FFFFFF] text-[11px] font-black uppercase tracking-wider mb-2">
-              Hatke Official Policy
+              Shokh Official Policy
             </span>
             <h1 className="text-2xl sm:text-4xl font-black font-hatke-title text-[#111827]">{title}</h1>
             <p className="text-sm text-[#111827]/75 font-medium mt-1">{subtitle}</p>

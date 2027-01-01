@@ -120,24 +120,22 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
       >
         {/* Mobile Row 1 (52px) & Desktop Single Row (68px) */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[52px] md:h-[68px] flex items-center justify-between gap-3 lg:gap-6">
-          {/* Left: Official Hatke Logo -> /shop */}
+          {/* Left: Official Shokh Logo -> /shop */}
           <Link
             href="/shop"
             className="flex items-center gap-2 group cursor-pointer shrink-0 min-w-0"
           >
             <img
               src="/brand/k-symbol-mango.png"
-              alt="Hatke"
+              alt="Shokh"
               className="w-8 h-8 md:w-10 md:h-10 object-contain shrink-0 transition-transform group-hover:scale-105"
             />
             <div className="flex flex-col min-w-0">
-              <img
-                src="/brand/wordmark-leaf.png"
-                alt="Hatke"
-                className="h-5 md:h-7 w-auto object-contain"
-              />
+              <span className="font-hatke-title font-extrabold text-[22px] md:text-[26px] leading-none tracking-[-0.02em] text-[#1F5C3A]">
+                Shokh
+              </span>
               <span className="hidden md:block text-[10px] text-[#1A1410]/75 font-bold tracking-tight truncate">
-                {lang === 'ml' ? 'ഓരോന്നും, ഇത്തിരി ഹട്കെ.' : 'Har cheez, thoda hatke.'}
+                {lang === 'ml' ? 'ഓരോന്നും, ഇത്തിരി ഷോഖ്.' : 'Har cheez, thoda shokh.'}
               </span>
             </div>
           </Link>

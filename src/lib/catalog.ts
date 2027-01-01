@@ -80,7 +80,7 @@ export function enrichProduct(product: Product): ProductEnriched {
         ],
     netQuantity: netQty,
     countryOfOrigin: 'India',
-    manufacturerDetails: 'Hatke Bazaar Crafts, MG Road, Kochi, Kerala 682016',
+    manufacturerDetails: 'Shokh Bazaar Crafts, MG Road, Kochi, Kerala 682016',
     variants: getPackVariants(product),
     faqs: [
       {

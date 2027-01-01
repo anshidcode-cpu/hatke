@@ -321,7 +321,7 @@ export default function HomePage() {
                   <span>{lang === 'ml' ? 'സമ്പൂർണ്ണ കാറ്റലോഗ്' : 'CURATED DESI BAZAAR'}</span>
                 </div>
                 <h2 className="text-3xl sm:text-5xl font-black text-[#111827] font-hatke-title">
-                  {lang === 'ml' ? 'അല്പം ഹട്കെ, തികച്ചും ഉപകാരം' : 'Thoda hatke, poora useful.'}
+                  {lang === 'ml' ? 'അല്പം ഷോഖ്, തികച്ചും ഉപകാരം' : 'thoda shokh, poora useful.'}
                 </h2>
               </div>
 
@@ -356,7 +356,7 @@ export default function HomePage() {
                   onChange={(e) => setSortBy(e.target.value as any)}
                   className="bg-[#FFFFFF] border-2 border-[#111827] rounded-full px-4 py-2 text-xs font-black text-[#111827] shadow-[2px_2px_0px_#111827] focus:outline-none cursor-pointer"
                 >
-                  <option value="featured">Featured / Hatke Pick</option>
+                  <option value="featured">Featured / Shokh Pick</option>
                   <option value="price-asc">Price: Low to High</option>
                   <option value="price-desc">Price: High to Low</option>
                   <option value="rating">Highest Rated</option>
@@ -461,7 +461,7 @@ export default function HomePage() {
 
               </div>
 
-              {/* Decorative Giant Hatke Watermark Wordmark */}
+              {/* Decorative Giant Shokh Watermark Wordmark */}
               <div className="absolute -right-4 -bottom-4 opacity-10 pointer-events-none hidden md:block select-none">
                 <img
                   src="/brand/wordmark-leaf.png"

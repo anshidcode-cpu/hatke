@@ -2,7 +2,7 @@ import React from 'react';
 import LegalPageLayout from '@/components/LegalPageLayout';
 
 export const metadata = {
-  title: 'Shipping Policy | Hatke',
+  title: 'Shipping Policy | Shokh',
   description: 'Dispatch timelines, ₹99 shipping below ₹999, free delivery on ₹999+, and Kerala/India delivery ETAs.',
 };
 

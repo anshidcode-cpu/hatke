@@ -72,13 +72,13 @@ const THEME_PROFILES: Record<FestivalKey, ThemeProfile> = {
     primaryColor: '#1f5c3a',
   },
   standard: {
-    title: 'Hatke Standard Bazaar',
+    title: 'Shokh Standard Bazaar',
     titleMl: 'ഹാത്കെ ഡെയ്‌ലി ബസാർ',
     desc: 'Signature Vazhayila green and mango gold minimal bazaar aesthetic.',
     ribbonText: '🛍️ DAILY BAZAAR: Free express shipping above ₹499 across Kerala',
     ribbonBg: 'bg-[#211a16]',
     ribbonTextCol: 'text-white',
-    tag: 'Hatke Standard',
+    tag: 'Shokh Standard',
     heroTag: 'DAILY ESSENTIALS',
     heroHeading: 'Authentic Kerala Groceries & Everyday Finds',
     badgeRotate: 'rotate-[9deg]',
@@ -309,8 +309,8 @@ export default function AdminFestivalTab() {
               {/* Mini Mock Navbar */}
               <div className="px-4 py-2.5 border-b border-[#ede0d9] flex items-center justify-between bg-white">
                 <div className="flex items-center gap-1.5">
-                  <img src="/brand/k-symbol-mango.png" alt="Hatke" className="w-5 h-5 object-contain" />
-                  <img src="/brand/wordmark-leaf.png" alt="Hatke" className="h-4 w-auto object-contain" />
+                  <img src="/brand/k-symbol-mango.png" alt="Shokh" className="w-5 h-5 object-contain" />
+                  <span className="font-hatke-title font-extrabold text-base leading-none tracking-[-0.02em] text-[#1F5C3A]">Shokh</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs">
                   <span className="font-['Baloo_Chettan_2'] text-[#1f5c3a] font-bold">മലയാളം</span>

@@ -78,19 +78,19 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
     const label =
       p < 0.22
         ? lang === 'ml'
-          ? '🌄 ഹട്കെ താഴ്‌വര'
-          : '🌄 Hatke Valley'
+          ? '🌄 ഷോഖ് താഴ്‌വര'
+          : '🌄 Shokh Valley'
         : p < 0.48
           ? lang === 'ml'
             ? '🏮 വിളക്കുകളുടെ നിര'
             : '🏮 Lantern Row & Bazaar'
           : p < 0.68
             ? lang === 'ml'
-              ? '🌴 ഹട്കെ സ്റ്റോർ മുൻവശം'
-              : '🌴 Hatke Storefront'
+              ? '🌴 ഷോഖ് സ്റ്റോർ മുൻവശം'
+              : '🌴 Shokh Storefront'
             : lang === 'ml'
-              ? '✨ ഹട്കെയ്ക്കുള്ളിൽ'
-              : '✨ Inside Hatke Store';
+              ? '✨ ഷോഖ്യ്ക്കുള്ളിൽ'
+              : '✨ Inside Shokh Store';
     if (hudLocationTextRef.current) {
       hudLocationTextRef.current.textContent = label;
     }
@@ -247,7 +247,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
     let lastNow = performance.now();
 
     const applyVisuals = (p: number) => {
-      // Smooth dissolve curve from 3D bazaar -> Hatke Ivory (#FAF9F6) + Brand Quote
+      // Smooth dissolve curve from 3D bazaar -> Shokh Ivory (#FAF9F6) + Brand Quote
       const rawExit = p > 0.72 ? Math.min(1, (p - 0.72) / 0.18) : 0;
       const exitFade = rawExit * rawExit * (3 - 2 * rawExit);
       const quoteT = p > 0.77 ? Math.min(1, (p - 0.77) / 0.14) : 0;
@@ -342,7 +342,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
         }
       }
 
-      // Map 0..0.78 page scroll -> full 0..1.00 3D flight + bazaar alley walk + Hatke counter interior
+      // Map 0..0.78 page scroll -> full 0..1.00 3D flight + bazaar alley walk + Shokh counter interior
       const sceneT = Math.max(0, Math.min(1, p / 0.78));
       if (Math.abs(sceneT - lastSceneTRef.current) > 0.0001) {
         lastSceneTRef.current = sceneT;
@@ -422,7 +422,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
           <iframe
             ref={iframeRef}
             src="/bazaar-3d.html?embed=1"
-            title="Hatke Bazaar Interactive 3D Walkthrough"
+            title="Shokh Bazaar Interactive 3D Walkthrough"
             className={`relative z-0 w-full h-full border-0 pointer-events-none transition-opacity duration-300 ${
               isSceneReady ? 'opacity-100' : 'opacity-0'
             }`}
@@ -441,7 +441,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
           <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-black/50 via-black/15 to-transparent pointer-events-none z-10" />
         </div>
 
-        {/* Fullscreen Intro Overlay: Official Hatke Lockup (Fades out quickly on scroll, no logo zoom) */}
+        {/* Fullscreen Intro Overlay: Official Shokh Lockup (Fades out quickly on scroll, no logo zoom) */}
         <div
           ref={introOverlayRef}
           className="absolute inset-0 z-10 flex flex-col items-center justify-between px-4 sm:px-10 py-6 sm:py-9 bg-[#F6F2E9]/95 pointer-events-none will-change-[opacity]"
@@ -457,7 +457,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
             </span>
           </div>
 
-          {/* Center Hatke Wordmark */}
+          {/* Center Shokh Wordmark */}
           <div
             ref={introLogoRef}
             className="text-center max-w-2xl mx-auto px-4 py-3 will-change-transform"
@@ -465,7 +465,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
             <div className="inline-flex items-center gap-2 px-3 py-1 mb-2">
               <span className="w-2 h-2 rounded-full bg-[#F4A62A]" />
               <span className="text-[11px] font-black uppercase tracking-widest text-[#1F5C3A] font-hatke-body">
-                Har cheez, thoda hatke.
+                Har cheez, thoda shokh.
               </span>
               <span className="w-2 h-2 rounded-full bg-[#F4A62A]" />
             </div>
@@ -473,7 +473,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
             <div className="relative flex justify-center">
               <img
                 src="/brand/wordmark-leaf.png"
-                alt="Hatke"
+                alt="Shokh"
                 className="h-20 sm:h-28 md:h-32 w-auto mx-auto object-contain"
               />
             </div>
@@ -497,7 +497,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
             ref={introCueRef}
             onClick={handleSkipToStore}
             className="mb-3 sm:mb-5 flex flex-col items-center gap-2 pointer-events-auto cursor-pointer group will-change-[transform,opacity]"
-            title="Click to enter Hatke Bazaar"
+            title="Click to enter Shokh Bazaar"
           >
             <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#1A1410] px-4 py-1.5 rounded-full bg-[#F4A62A] border-2 border-[#111827] shadow-[2.5px_2.5px_0px_#111827] group-hover:bg-[#E09214] transition-colors font-hatke-body">
               {lang === 'ml' ? 'അങ്ങാടി കാണാൻ ക്ലിക്ക് ചെയ്യുക / താഴേക്ക് സ്ക്രോൾ ചെയ്യുക' : 'Click to enter bazaar / Scroll down'}
@@ -532,7 +532,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
           />
         </div>
 
-        {/* End-of-Scroll Hatke Coconut (#F6F2E9) Canvas + Official Brand Quote */}
+        {/* End-of-Scroll Shokh Coconut (#F6F2E9) Canvas + Official Brand Quote */}
         <div
           ref={exitOverlayRef}
           className="absolute inset-0 z-30 flex flex-col items-center justify-center px-6 pt-16 pb-10 bg-[#FAF9F6] will-change-[opacity]"
@@ -546,12 +546,12 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
             <div className="flex items-center justify-center gap-3 mb-5">
               <img
                 src="/brand/k-symbol-mango.png"
-                alt="Hatke"
+                alt="Shokh"
                 className="w-10 h-10 object-contain"
               />
               <img
                 src="/brand/wordmark-leaf.png"
-                alt="Hatke"
+                alt="Shokh"
                 className="h-7 sm:h-8 w-auto object-contain"
               />
             </div>
@@ -559,7 +559,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
             <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full bg-[#F4A62A] border-2 border-[#111827] shadow-[3px_3px_0px_#111827]">
               <span className="w-2 h-2 rounded-full bg-[#1F5C3A]" />
               <span className="text-[11px] sm:text-xs font-black uppercase tracking-[0.18em] text-[#1A1410] font-hatke-body">
-                {lang === 'ml' ? 'ഹട്കെ • അല്പം വ്യത്യസ്തം' : 'Har cheez, thoda hatke'}
+                {lang === 'ml' ? 'ഷോഖ് • അല്പം വ്യത്യസ്തം' : 'Har cheez, thoda shokh'}
               </span>
             </div>
 
@@ -570,7 +570,7 @@ export default function HeroSection({ lang = 'en', onProgressUpdate }: HeroSecti
                   <span className="text-[#1F5C3A] underline decoration-[#F4A62A] decoration-4 underline-offset-4">
                     പുഞ്ചിരി സമ്മാനിക്കുന്നവ
                   </span>{' '}
-                  മാത്രമാണ് ഹട്കെ.”
+                  മാത്രമാണ് ഷോഖ്.”
                 </>
               ) : (
                 <>

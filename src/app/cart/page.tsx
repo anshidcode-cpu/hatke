@@ -182,7 +182,7 @@ export default function CartPage() {
           <div className="bg-white rounded-3xl border-2 border-[#111827] shadow-[5px_5px_0px_#111827] p-8 text-center space-y-4">
             <ShoppingBag className="w-10 h-10 mx-auto text-[#1F5C3A]" />
             <h1 className="text-xl sm:text-2xl font-black font-hatke-title">
-              Your Hatke Cart is Empty
+              Your Shokh Cart is Empty
             </h1>
             <p className="text-xs sm:text-sm text-[#1A1410]/70">
               Add everyday kitchen, brass, or storage finds to unlock ₹50 off on Prepaid UPI.

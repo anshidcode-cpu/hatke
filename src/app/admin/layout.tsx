@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Hatke • Admin Hub | അഡ്മിൻ കൺസോൾ',
-  description: 'Everyday finds, a little different. Mobile-first Admin Portal for Hatke Store.',
+  title: 'Shokh • Admin Hub | അഡ്മിൻ കൺസോൾ',
+  description: 'Everyday finds, a little different. Mobile-first Admin Portal for Shokh Store.',
 };
 
 export default function AdminLayout({

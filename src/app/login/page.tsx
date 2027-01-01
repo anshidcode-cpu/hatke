@@ -42,12 +42,12 @@ export default function LoginPage() {
         <div className="flex items-center gap-2">
           <img
             src="/brand/k-symbol-mango.png"
-            alt="Hatke"
+            alt="Shokh"
             className="w-8 h-8 object-contain"
           />
           <img
             src="/brand/wordmark-leaf.png"
-            alt="Hatke"
+            alt="Shokh"
             className="h-6 w-auto object-contain"
           />
         </div>
@@ -60,7 +60,7 @@ export default function LoginPage() {
           <div className="bg-[#FAF9F6] border-b-2 border-[#111827] p-6 text-center">
             <img
               src="/brand/k-symbol-mango.png"
-              alt="Hatke"
+              alt="Shokh"
               className="w-16 h-16 mx-auto object-contain mb-3"
             />
             <h1 className="text-2xl font-black text-[#111827] font-hatke-title tracking-tight">
@@ -197,7 +197,7 @@ export default function LoginPage() {
 
       {/* Simple Footer */}
       <footer className="w-full py-4 text-center text-xs font-bold text-[#1A1410]/60 font-mono">
-        © 2026 Hatke • Har cheez, thoda hatke.
+        © 2026 Shokh • Har cheez, thoda shokh.
       </footer>
     </div>
   );

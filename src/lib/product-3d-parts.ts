@@ -99,7 +99,7 @@ const CATALOG_PARTS: Record<string, Product3DPartSpec[]> = {
       nameMl: 'ഫോറസ്റ്റ് മാറ്റ് ഔട്ടർ ഷെൽ',
       material: 'Powder-Coated Leaf Green Stainless Steel',
       dimensions: '8.6 cm Ø × 26 cm',
-      description: 'Sweat-free matte textured outer jacket in Hatke Leaf Green designed for steady stovetop & travel grip.',
+      description: 'Sweat-free matte textured outer jacket in Shokh Leaf Green designed for steady stovetop & travel grip.',
       descriptionMl: 'തെന്നിപ്പോകാത്ത മാറ്റ് ഫിനിഷ് ഔട്ടർ ബോഡി.',
       explodeOffset: [0, -0.35, 0],
       pinLocal: [0.44, -0.25, 0.25],
@@ -269,7 +269,7 @@ const CATALOG_PARTS: Record<string, Product3DPartSpec[]> = {
     },
     {
       id: 'brass-plate',
-      name: 'Hatke Solid Brass Desk Crest',
+      name: 'Shokh Solid Brass Desk Crest',
       nameMl: 'പിച്ചള ലോഗോ പ്ലേറ്റ്',
       material: 'Brushed Brass Inlay Tag',
       dimensions: '4.5 × 1.6 cm',

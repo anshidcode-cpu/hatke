@@ -568,7 +568,7 @@ export const initialCoupons: Coupon[] = [
 export const initialCampaigns: MarketingCampaign[] = [
   {
     id: 'camp-1',
-    name: 'Instagram Reels • "Har Cheez Thoda Hatke"',
+    name: 'Instagram Reels • "Har Cheez Thoda Shokh"',
     channel: 'Instagram',
     status: 'Active',
     budget: 20000,
@@ -621,7 +621,7 @@ export const initialWhatsAppTemplates: WhatsAppTemplate[] = [
     id: 'wt-1',
     title: 'പാഴ്സൽ വന്നു! • Order Dispatched Alert',
     triggerEvent: 'Dispatched (പാഴ്സൽ വന്നു)',
-    message: 'നമസ്കാരം {{name}}! 📦 നിങ്ങളുടെ Hatke പാർസൽ വണ്ടികയറി. Tracking ID: {{tracking}}. സന്തോഷത്തോടെ സ്വീകരിക്കൂ! ✨',
+    message: 'നമസ്കാരം {{name}}! 📦 നിങ്ങളുടെ Shokh പാർസൽ വണ്ടികയറി. Tracking ID: {{tracking}}. സന്തോഷത്തോടെ സ്വീകരിക്കൂ! ✨',
     sentCount: 312,
     openRate: 94.2,
   },
@@ -629,7 +629,7 @@ export const initialWhatsAppTemplates: WhatsAppTemplate[] = [
     id: 'wt-2',
     title: 'Abandoned Cart Recovery (ബാക്കി വെച്ച ഫൈൻഡ്സ്)',
     triggerEvent: 'Abandoned Cart',
-    message: 'ഹായ് {{name}}! നിങ്ങളുടെ Hatke ബാസ്കറ്റിൽ സാധനങ്ങൾ കാത്തിരിക്കുന്നുണ്ട്. 10% കിഴിവോടെ വാങ്ങാൻ "HATKE10" കോഡ് ഉപയോഗിക്കൂ!',
+    message: 'ഹായ് {{name}}! നിങ്ങളുടെ Shokh ബാസ്കറ്റിൽ സാധനങ്ങൾ കാത്തിരിക്കുന്നുണ്ട്. 10% കിഴിവോടെ വാങ്ങാൻ "HATKE10" കോഡ് ഉപയോഗിക്കൂ!',
     sentCount: 184,
     openRate: 78.5,
   },
@@ -637,13 +637,13 @@ export const initialWhatsAppTemplates: WhatsAppTemplate[] = [
     id: 'wt-3',
     title: 'Order Confirmed & Delivery Promise',
     triggerEvent: 'Order Confirmation',
-    message: 'Nanni {{name}}! Your order #{{orderId}} is confirmed. Our team in Kerala is packing your finds with care. Delivered thoda hatke!',
+    message: 'Nanni {{name}}! Your order #{{orderId}} is confirmed. Our team in Kerala is packing your finds with care. Delivered thoda shokh!',
     sentCount: 418,
     openRate: 98.1,
   },
   {
     id: 'wt-4',
-    title: 'Thoda Sale, Poora Hatke! • Flash Weekend',
+    title: 'Thoda Sale, Poora Shokh! • Flash Weekend',
     triggerEvent: 'Festival Sale',
     message: '🔥 Thoda sale, poora hatke! This weekend only: Up to 30% off on clever everyday finds for your home & kitchen.',
     sentCount: 890,
@@ -653,7 +653,7 @@ export const initialWhatsAppTemplates: WhatsAppTemplate[] = [
 
 export const initialAnnouncementBanner: AnnouncementBanner = {
   text: 'Everyday finds, a little different. Free delivery across Kerala on orders above ₹999 🥥',
-  badge: 'Thoda Hatke',
+  badge: 'Thoda Shokh',
   linkText: 'Shop New Finds',
   linkUrl: '/',
   isEnabled: true,
@@ -676,7 +676,7 @@ export const initialExpenses: BusinessExpense[] = [
     amount: 6200,
     date: '2026-10-25',
     paymentMode: 'UPI',
-    notes: '500 custom mailer boxes with Hatke tilted logo print',
+    notes: '500 custom mailer boxes with Shokh tilted logo print',
   },
   {
     id: 'exp-3',

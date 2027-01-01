@@ -39,7 +39,7 @@ function SearchResultsInner() {
             <Search className="w-5 h-5 text-[#1F5C3A]" />
             <div>
               <h1 className="text-base sm:text-xl font-black font-hatke-title">
-                {query.trim() ? `Results for "${query.trim()}"` : 'Search All Hatke Finds'}
+                {query.trim() ? `Results for "${query.trim()}"` : 'Search All Shokh Finds'}
               </h1>
               <p className="text-xs font-bold text-[#1A1410]/70">{results.length} matching products</p>
             </div>

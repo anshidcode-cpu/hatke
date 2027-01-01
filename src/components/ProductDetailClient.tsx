@@ -163,7 +163,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
       : product.discountPercent || 0;
 
   const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(
-    `Hi Hatke! I want to order / ask about ${product.name} (${selectedVariant.label} - ${formatINR(selectedVariant.price)}).`
+    `Hi Shokh! I want to order / ask about ${product.name} (${selectedVariant.label} - ${formatINR(selectedVariant.price)}).`
   )}`;
 
   return (

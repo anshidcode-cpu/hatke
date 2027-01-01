@@ -82,7 +82,7 @@ export default function CheckoutModal({
         setCompletedOrder(data.order);
         onOrderSuccess(data.order);
 
-        // Fire festive confetti in Hatke Colors (Green, Yellow, White, Black)
+        // Fire festive confetti in Shokh Colors (Green, Yellow, White, Black)
         try {
           confetti({
             particleCount: 140,

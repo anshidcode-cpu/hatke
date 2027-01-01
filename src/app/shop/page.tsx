@@ -41,7 +41,7 @@ export default function ShopPage() {
           <div className="lg:col-span-7 flex flex-col items-start">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4A62A] border-2 border-[#1A1410] text-xs font-hatke-label font-bold uppercase tracking-wider text-[#1A1410] mb-2">
               <Sparkles className="w-3.5 h-3.5" />
-              HAR CHEEZ, THODA HATKE
+              HAR CHEEZ, THODA SHOKH
             </span>
             <h1 className="text-[28px] lg:text-[40px] font-black font-hatke-title text-[#1A1410] leading-[1.1] tracking-[-0.02em]">
               Everyday Indian Finds, Honest Prices
@@ -55,7 +55,7 @@ export default function ShopPage() {
                 style={{ WebkitTapHighlightColor: 'transparent' }}
                 className="w-full lg:w-auto inline-flex flex-col items-center justify-center gap-1 rounded-2xl bg-[#F4A62A] text-[#1A1410] border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] px-8 py-3.5 min-h-[54px] hover:bg-[#f7b74c] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#1A1410] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A]"
               >
-                <span className="text-[22px] sm:text-[24px] font-hatke-utsav-fill font-normal leading-none text-[#1A1410]">
+                <span className="text-[24px] sm:text-[26px] font-hatke-utsav-shadow font-normal leading-none text-[#1F5C3A]">
                   Unfold the story
                 </span>
                 <span className="text-xs font-hatke-label font-bold uppercase tracking-wider text-[#1A1410]/85 leading-none">

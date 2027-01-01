@@ -3,8 +3,8 @@ import LegalPageLayout from '@/components/LegalPageLayout';
 import { MessageCircle, Mail, MapPin, ShieldCheck } from 'lucide-react';
 
 export const metadata = {
-  title: 'Contact Us & Grievance Officer | Hatke',
-  description: 'Reach Hatke support on WhatsApp or email, and view our Consumer Protection E-Commerce Rules Grievance Officer details.',
+  title: 'Contact Us & Grievance Officer | Shokh',
+  description: 'Reach Shokh support on WhatsApp or email, and view our Consumer Protection E-Commerce Rules Grievance Officer details.',
 };
 
 export default function ContactPage() {
@@ -18,7 +18,7 @@ export default function ContactPage() {
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <a
-          href={`https://wa.me/${waNumber}?text=${encodeURIComponent('Hi Hatke! I need help with an order.')}`}
+          href={`https://wa.me/${waNumber}?text=${encodeURIComponent('Hi Shokh! I need help with an order.')}`}
           target="_blank"
           rel="noopener noreferrer"
           className="p-5 rounded-2xl bg-[#1F5C3A] text-white border-2 border-[#111827] shadow-[3px_3px_0px_#111827] flex items-start gap-3 hover:bg-[#14462B] transition-colors"
@@ -50,7 +50,7 @@ export default function ContactPage() {
           <h2>Registered Business Address</h2>
         </div>
         <p className="text-sm text-[#1A1410]/85">
-          <strong>Hatke Bazaar Crafts</strong>
+          <strong>Shokh Bazaar Crafts</strong>
           <br />
           Door No. 42/1890, MG Road, Ernakulam, Kochi, Kerala — 682016, India
         </p>
@@ -62,7 +62,7 @@ export default function ContactPage() {
           <h2>Grievance Officer (Consumer Protection E-Commerce Rules, 2020)</h2>
         </div>
         <p className="text-xs sm:text-sm text-[#111827]/90">
-          <strong>Name:</strong> Grievance Officer — Hatke Bazaar Crafts
+          <strong>Name:</strong> Grievance Officer — Shokh Bazaar Crafts
           <br />
           <strong>Email:</strong> {email} | <strong>Phone/WhatsApp:</strong> +{waNumber}
           <br />

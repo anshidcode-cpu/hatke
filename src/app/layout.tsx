@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Hatke • Everyday finds, a little different | ഹട്കെ',
+  title: 'Shokh • Everyday finds, a little different | ഷോഖ്',
   description: 'Desi at heart. Made for every Indian home. Launching first in Kerala. Useful first, honest prices, real delivery dates shown before you pay.',
-  keywords: ['Hatke', 'Hatke Store', 'Kerala', 'Everyday finds', 'Desi at heart', 'Indian home products', 'Clever finds'],
+  keywords: ['Shokh', 'Shokh Store', 'Kerala', 'Everyday finds', 'Desi at heart', 'Indian home products', 'Clever finds'],
   icons: {
     icon: [
       { url: '/brand/k-symbol-mango.png', type: 'image/png' },

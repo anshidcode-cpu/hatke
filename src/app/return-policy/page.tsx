@@ -2,7 +2,7 @@ import React from 'react';
 import LegalPageLayout from '@/components/LegalPageLayout';
 
 export const metadata = {
-  title: 'Return & Refund Policy | Hatke',
+  title: 'Return & Refund Policy | Shokh',
   description: '7-day easy replacement or refund policy for damaged, defective, or mismatched items.',
 };
 

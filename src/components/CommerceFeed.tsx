@@ -223,7 +223,7 @@ export default function CommerceFeed({
         title={lang === 'ml' ? 'ബസാറിലെ താരങ്ങൾ' : 'Most Loved Across Indian Homes'}
         subtitle={
           lang === 'ml'
-            ? 'കസ്റ്റമേഴ്സ് ഏറ്റവും കൂടുതൽ ഇഷ്ടപ്പെട്ട ഹട്കെ ഉൽപ്പന്നങ്ങൾ'
+            ? 'കസ്റ്റമേഴ്സ് ഏറ്റവും കൂടുതൽ ഇഷ്ടപ്പെട്ട ഷോഖ് ഉൽപ്പന്നങ്ങൾ'
             : 'Handpicked bestsellers ready to dispatch with real courier dates.'
         }
         items={topRatedFinds}

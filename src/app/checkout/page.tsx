@@ -143,11 +143,11 @@ export default function CheckoutPage() {
   const handleApplyCoupon = (e: React.FormEvent) => {
     e.preventDefault();
     const norm = couponInput.trim().toUpperCase();
-    if (['HATKE15', 'KERALA10', 'FIRST100'].includes(norm)) {
+    if (['SHOKH15', 'HATKE15', 'KERALA10', 'FIRST100'].includes(norm)) {
       setAppliedCoupon(norm);
       setCouponMsg(`Code ${norm} applied!`);
     } else {
-      setCouponMsg('Invalid code. Try HATKE15 or KERALA10.');
+      setCouponMsg('Invalid code. Try SHOKH15 or KERALA10.');
     }
   };
 
@@ -240,7 +240,7 @@ export default function CheckoutPage() {
             key: data.razorpayKeyId,
             amount: data.pricing.total * 100,
             currency: 'INR',
-            name: 'Hatke Bazaar',
+            name: 'Shokh Bazaar',
             description: `Order ${data.orderNumber}`,
             order_id: data.razorpayOrderId,
             prefill: {
@@ -330,7 +330,7 @@ export default function CheckoutPage() {
             {confirmedOrder.paymentMethod === 'COD' && (
               <a
                 href={`https://wa.me/919876543210?text=${encodeURIComponent(
-                  `Hi Hatke! Confirming my COD order ${confirmedOrder.orderNumber} for ${formatINR(confirmedOrder.total)} to PIN ${pincode}.`
+                  `Hi Shokh! Confirming my COD order ${confirmedOrder.orderNumber} for ${formatINR(confirmedOrder.total)} to PIN ${pincode}.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -366,7 +366,7 @@ export default function CheckoutPage() {
               href="/shop"
               className="inline-flex min-h-[48px] items-center justify-center px-6 py-3 rounded-2xl bg-[#1F5C3A] text-white border-2 border-[#1A1410] font-black text-sm"
             >
-              Browse Hatke Finds →
+              Browse Shokh Finds →
             </Link>
           </div>
         ) : (
@@ -663,7 +663,7 @@ export default function CheckoutPage() {
                 >
                   <span className="inline-flex items-center gap-1.5">
                     <Tag className="w-3.5 h-3.5" />
-                    Have a coupon code? (Try HATKE15)
+                    Have a coupon code? (Try SHOKH15)
                   </span>
                   {showCoupon ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </button>
@@ -673,7 +673,7 @@ export default function CheckoutPage() {
                       type="text"
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value)}
-                      placeholder="HATKE15"
+                      placeholder="SHOKH15"
                       className="flex-1 min-h-[40px] px-3 rounded-xl border-2 border-[#1A1410] text-xs font-bold uppercase"
                     />
                     <button

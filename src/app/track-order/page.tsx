@@ -59,8 +59,8 @@ export default function TrackOrderPage() {
       <header className="sticky top-0 z-30 bg-[#FFFFFF] border-b-2 border-[#111827] px-4 sm:px-6 py-3">
         <div className="max-w-3xl mx-auto flex items-center justify-between gap-3">
           <Link href="/shop" className="flex items-center gap-2">
-            <img src="/brand/k-symbol-mango.png" alt="Hatke" className="w-8 h-8 object-contain" />
-            <img src="/brand/wordmark-leaf.png" alt="Hatke" className="h-6 w-auto object-contain" />
+            <img src="/brand/k-symbol-mango.png" alt="Shokh" className="w-8 h-8 object-contain" />
+            <span className="font-hatke-title font-extrabold text-2xl leading-none tracking-[-0.02em] text-[#1F5C3A]">Shokh</span>
           </Link>
           <Link
             href="/shop"
@@ -80,7 +80,7 @@ export default function TrackOrderPage() {
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black font-hatke-title text-[#111827]">
-            Track Your Hatke Order
+            Track Your Shokh Order
           </h1>
           <p className="text-xs sm:text-sm text-[#111827]/75 font-medium mt-1 mb-6">
             Enter your Order ID (e.g. HTK-1042) and the 10-digit mobile number used at checkout.

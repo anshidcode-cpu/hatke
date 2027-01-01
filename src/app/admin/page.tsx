@@ -187,7 +187,7 @@ export default function AdminDashboardPage() {
         >
           <div className="flex items-center gap-2 text-[#1F5C3A]">
             <Lock className="w-5 h-5" />
-            <h1 className="text-xl font-black font-hatke-title">Hatke Ops Admin</h1>
+            <h1 className="text-xl font-black font-hatke-title">Shokh Ops Admin</h1>
           </div>
           <p className="text-xs font-semibold text-[#1A1410]/70">
             Protected by Supabase Auth + Server Role Verification.
@@ -242,7 +242,7 @@ export default function AdminDashboardPage() {
           <div className="flex items-center gap-3">
             <ShieldCheck className="w-6 h-6 text-[#1F5C3A]" />
             <div>
-              <h1 className="text-xl font-black font-hatke-title">Hatke Operations Dashboard</h1>
+              <h1 className="text-xl font-black font-hatke-title">Shokh Operations Dashboard</h1>
               <p className="text-xs font-semibold text-[#1A1410]/70">
                 Manage Prepaid &amp; COD orders, AWB tracking, and Razorpay reconciliation.
               </p>
@@ -313,7 +313,7 @@ export default function AdminDashboardPage() {
                 trackingNumber: order.tracking_number || '',
                 trackingUrl: order.tracking_url || '',
               };
-              const waMsg = `Namaskaram ${order.customer_name}! Confirming your Hatke COD order ${order.order_number} (${formatINR(
+              const waMsg = `Namaskaram ${order.customer_name}! Confirming your Shokh COD order ${order.order_number} (${formatINR(
                 order.total_inr
               )}) to ${order.city}, PIN ${order.pincode}. Reply YES to dispatch today.`;
               const waUrl = `https://wa.me/91${order.customer_phone.replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(

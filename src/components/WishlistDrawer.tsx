@@ -86,7 +86,7 @@ export default function WishlistDrawer({
                   </span>
                 </h2>
                 <p className="text-[11px] font-bold text-[#111827]/60">
-                  {lang === 'ml' ? 'നിങ്ങളുടെ പ്രിയപ്പെട്ട ഹട്കെ ഉൽപ്പന്നങ്ങൾ' : 'Your saved Hatke everyday finds'}
+                  {lang === 'ml' ? 'നിങ്ങളുടെ പ്രിയപ്പെട്ട ഷോഖ് ഉൽപ്പന്നങ്ങൾ' : 'Your saved Shokh everyday finds'}
                 </p>
               </div>
             </div>
@@ -120,7 +120,7 @@ export default function WishlistDrawer({
                   onClick={onClose}
                   className="px-5 py-2.5 rounded-full bg-[#FACC15] hover:bg-[#EAB308] border-2 border-[#111827] shadow-[2.5px_2.5px_0px_#111827] text-[#111827] text-xs font-black active:translate-x-[1px] active:translate-y-[1px] cursor-pointer"
                 >
-                  {lang === 'ml' ? 'അങ്ങാടി കാണുക' : 'Explore Hatke Bazaar'}
+                  {lang === 'ml' ? 'അങ്ങാടി കാണുക' : 'Explore Shokh Bazaar'}
                 </button>
               </div>
             ) : (
