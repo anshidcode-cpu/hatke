@@ -63,9 +63,9 @@ export default function ProductCard({ product }: ProductCardProps) {
           loading="lazy"
         />
 
-        {/* Top-Left CSS Pill Badge (12px min floor, zero % OFF duplication) */}
+        {/* Top-Left CSS Pill Badge (zero % OFF duplication) */}
         <span
-          className={`absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-xs font-black tracking-[0.06em] uppercase border-2 border-[#1A1410] leading-tight ${
+          className={`absolute top-2 left-2 px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-black tracking-[0.04em] sm:tracking-[0.06em] uppercase border-2 border-[#1A1410] leading-tight ${
             badge.isMango
               ? 'bg-[#F4A62A] text-[#1A1410]'
               : 'bg-[#1F5C3A] text-[#F6F2E9]'
@@ -116,18 +116,21 @@ export default function ProductCard({ product }: ProductCardProps) {
           )}
         </div>
 
-        {/* Row 3: Rating pill + count + delivery cue (12px floor) */}
-        <div className="flex items-center gap-1.5 text-xs leading-none whitespace-nowrap overflow-hidden">
-          <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#1F5C3A] text-[#F6F2E9] text-xs font-black tabular-nums shrink-0">
+        {/* Row 3: Rating pill + count + delivery cue */}
+        <div className="flex items-center gap-1 text-[11px] sm:text-xs leading-none whitespace-nowrap overflow-hidden">
+          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#1F5C3A] text-[#F6F2E9] text-[11px] sm:text-xs font-black tabular-nums shrink-0">
             <span>{product.rating.toFixed(1)}</span>
-            <Star className="w-3 h-3 fill-[#F4A62A] text-[#F4A62A]" />
+            <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-[#F4A62A] text-[#F4A62A]" />
           </span>
           <span className="font-semibold text-[#1A1410]/65 tabular-nums shrink-0">
             ({product.reviewCount})
           </span>
           <span className="font-bold text-[#1A1410]/80 truncate">
             {product.price >= FREE_SHIPPING_THRESHOLD_INR ? (
-              'Free delivery'
+              <>
+                <span className="sm:hidden">Free ship</span>
+                <span className="hidden sm:inline">Free delivery</span>
+              </>
             ) : (
               <>
                 <span className="sm:hidden">Fast ship</span>
