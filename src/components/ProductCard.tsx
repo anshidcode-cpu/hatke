@@ -65,7 +65,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         {/* Top-Left CSS Pill Badge (zero % OFF duplication) */}
         <span
-          className={`absolute top-2 left-2 px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-black tracking-[0.04em] sm:tracking-[0.06em] uppercase border-2 border-[#1A1410] leading-tight ${
+          className={`font-hatke-label absolute top-2 left-2 px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-bold tracking-[0.04em] sm:tracking-[0.06em] uppercase border-2 border-[#1A1410] leading-tight ${
             badge.isMango
               ? 'bg-[#F4A62A] text-[#1A1410]'
               : 'bg-[#1F5C3A] text-[#F6F2E9]'
