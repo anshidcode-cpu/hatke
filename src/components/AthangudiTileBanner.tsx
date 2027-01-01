@@ -11,7 +11,7 @@ export default function AthangudiTileBanner({ className = '', height = 28 }: Ath
   const tileWidth = Math.round(height * 16);
   return (
     <div
-      className={`w-full overflow-hidden bg-[#1F5C3A] select-none ${className}`}
+      className={`w-full overflow-hidden border-y border-[#1A1410] bg-[#1F5C3A] select-none ${className}`}
       style={{ height: `${height}px` }}
       aria-hidden="true"
     >

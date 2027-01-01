@@ -24,6 +24,20 @@ function getBadgeStyle(product: Product): { label: string; isMango: boolean } {
   return { label: 'POPULAR', isMango: false };
 }
 
+function getProductShadowColor(product: Product): string {
+  const key = `${product.id} ${product.image}`.toLowerCase();
+  if (key.includes('masala-dabba') || key.includes('brass-diya') || key.includes('desk-caddy') || key.includes('woven-basket')) {
+    return '#F7DC94';
+  }
+  if (key.includes('chai-flask') || key.includes('brass-hooks') || key.includes('kitchen-rack')) {
+    return '#CFE3B0';
+  }
+  if (key.includes('airfryer') || key.includes('headphones')) {
+    return '#C7D8EE';
+  }
+  return '#E8DFCE';
+}
+
 export default function ProductCard({ product }: ProductCardProps) {
   const [wishlisted, setWishlisted] = useState(false);
 
@@ -47,15 +61,19 @@ export default function ProductCard({ product }: ProductCardProps) {
       : product.discountPercent || 0;
 
   const badge = getBadgeStyle(product);
+  const shadowTint = getProductShadowColor(product);
 
   return (
     <Link
       href={`/product/${getProductSlug(product)}`}
-      className="group rounded-[24px] bg-[#FFFFFF] border-2 border-[#1A1410] p-2.5 sm:p-3 flex flex-col transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A]"
-      style={{ WebkitTapHighlightColor: 'transparent' }}
+      className="group rounded-[24px] bg-[#FFFFFF] border border-[#1A1410] p-2.5 sm:p-3 flex flex-col transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5C3A]"
+      style={{
+        WebkitTapHighlightColor: 'transparent',
+        boxShadow: `3px 3px 0px ${shadowTint}, 4px 4px 0px #1A1410`,
+      }}
     >
-      {/* Inner Photo Frame: 12px radius + 2px black border + 4px 4px 0 #1A1410 hard offset drop shadow (concentric with 24px outer) */}
-      <div className="relative aspect-[4/3] w-full rounded-xl bg-[#FAF8F0] border-2 border-[#1A1410] shadow-[4px_4px_0px_#1A1410] overflow-hidden">
+      {/* Inner Photo Frame: 12px radius + 1px black border (concentric with 24px outer) */}
+      <div className="relative aspect-[4/3] w-full rounded-xl bg-[#FAF8F0] border border-[#1A1410] overflow-hidden">
         <img
           src={product.image}
           alt={product.name}
@@ -65,7 +83,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         {/* Top-Left CSS Pill Badge (zero % OFF duplication) */}
         <span
-          className={`font-hatke-label absolute top-2 left-2 px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-bold tracking-[0.04em] sm:tracking-[0.06em] uppercase border-2 border-[#1A1410] leading-tight ${
+          className={`font-hatke-label absolute top-2 left-2 px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-bold tracking-[0.04em] sm:tracking-[0.06em] uppercase border border-[#1A1410] leading-tight ${
             badge.isMango
               ? 'bg-[#F4A62A] text-[#1A1410]'
               : 'bg-[#1F5C3A] text-[#F6F2E9]'
@@ -82,7 +100,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           className="absolute top-0.5 right-0.5 w-11 h-11 flex items-center justify-center cursor-pointer"
           style={{ WebkitTapHighlightColor: 'transparent' }}
         >
-          <span className="w-8 h-8 rounded-full bg-[#FFFFFF] border-2 border-[#1A1410] flex items-center justify-center text-[#1A1410] hover:bg-[#F4A62A] transition-colors">
+          <span className="w-8 h-8 rounded-full bg-[#FFFFFF] border border-[#1A1410] flex items-center justify-center text-[#1A1410] hover:bg-[#F4A62A] transition-colors">
             <Heart
               className={`w-4 h-4 ${
                 wishlisted ? 'fill-[#1F5C3A] text-[#1F5C3A]' : 'text-[#1A1410]'
